@@ -45,8 +45,8 @@ and load its reference files only as it directs.
 | File | Used when |
 |---|---|
 | `SKILL.md` | Always: ground rules, how to survey the package, which references to load, how to report. |
-| `references/code-checklist.md` | Always: the [checklist for preparing code](/preparing-replication-package.qmd). |
-| `references/readme.md`, `data-citations.md`, `code-completeness.md`, `package-structure.md` | README, data citations, missing code, or layout need work ([What goes into a replication package](/preparing-for-data-deposit.qmd)). |
+| `references/code-checklist.md`, `readme.md` | Always: the [checklist for preparing code](/preparing-replication-package.qmd), and [README requirements](/prepare-readme.qmd). |
+| `references/data-citations.md`, `code-completeness.md`, `package-structure.md` | Data citations, missing code, or layout need work ([What goes into a replication package](/preparing-for-data-deposit.qmd)). |
 | `references/main-file.md`, `paths.md`, `dependencies.md`, `displays.md`, `testing.md` | The corresponding [checklist step](/preparing-replication-package.qmd) needs work. |
 | `references/restricted-data.md`, `separate-deposits.md`, `licensing.md` | Restricted or licensed data, separate deposits, licenses. |
 | `references/deposit-openicpsr.md`, `deposit-other-repositories.md`, `pandp.md`, `after-submission.md` | Depositing, P&P, and after submission. |
