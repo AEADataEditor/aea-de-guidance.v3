@@ -14,3 +14,112 @@ blockquote { word-wrap: break-word; overflow-wrap: break-word; }
 
 /* Footer license badge: as high as the surrounding text */
 .nav-footer img { height: 1em; width: auto; max-height: 1em; vertical-align: text-bottom; }
+
+/* ---------------------------------------------------------------------------
+   Landing page (index.qmd): no sidebar, hero + intro + tiles, after the TRACE
+   site (transparency-certified.github.io). Everything is scoped to .de-landing.
+   --------------------------------------------------------------------------- */
+.de-landing { max-width: 1140px; margin: 0 auto; }
+
+/* Hero: AEA maroon gradient; white text keeps > 7:1 contrast (WCAG 1.4.3). */
+.de-hero {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  padding: 4rem 1.5rem 3rem;
+  margin: 1rem 0 2.5rem;
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255,255,255,0.10), transparent 45%),
+    linear-gradient(135deg, #4a1d22 0%, #7a3239 55%, #924046 100%);
+}
+.de-hero p { margin: 0; }
+.de-hero-eyebrow {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f7d9dc;
+}
+.de-hero h1.de-hero-title,
+.de-hero .de-hero-title {
+  color: #fff;
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0.75rem 0 0.75rem;
+  border: 0;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+.de-hero-lead { display: block; font-size: 1.25rem; max-width: 40rem; margin: 0 auto; }
+.de-hero-links { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+.de-hero-links p { display: contents; }
+.de-hero .btn-light { color: #7a3239; font-weight: 600; }
+.de-hero .btn-outline-light:hover { color: #7a3239; }
+@media (max-width: 640px) {
+  .de-hero { padding: 2.75rem 1rem 2.25rem; }
+  .de-hero .de-hero-title { font-size: 2rem; }
+}
+
+/* Intro: text beside the process-flow diagram. */
+.de-intro { align-items: center; margin-bottom: 2rem; }
+.de-intro-text p { font-size: 1.05rem; }
+.de-intro-image img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 1rem;
+  border: 1px solid #e9dfe0;
+  background: #fff;
+  padding: 0.75rem;
+}
+
+/* Sections: centered heading and lead. */
+.de-section { text-align: center; margin: 2.5rem 0; }
+.de-section > h2 { font-size: 2rem; border: 0; margin-bottom: 0.5rem; }
+.de-section > p { max-width: 44rem; margin: 0 auto 1rem; }
+.de-closing p { color: #444; }
+
+/* Tiles: rounded, lifted cards with a round icon chip; the whole tile is
+   the link (Bootstrap .stretched-link on the title). */
+.de-tiles { margin-top: 1rem; text-align: center; }
+.de-tile {
+  position: relative;
+  border: 1px solid rgba(146, 64, 70, 0.22);
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  padding: 1.25rem 1.25rem 1rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  background: #fff;
+}
+.de-tile:hover,
+.de-tile:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+  border-color: rgba(146, 64, 70, 0.6);
+}
+.de-tile p { margin: 0.25rem 0; }
+.de-tile a.stretched-link { color: #222; text-decoration: none; font-size: 1.15rem; }
+.de-tile a.stretched-link:focus-visible { outline: none; }
+.de-tile:focus-within { outline: 2px solid #924046; outline-offset: 2px; }
+.de-tile img.de-tile-icon {
+  width: 3rem;
+  height: 3rem;
+  margin: 0.25rem auto 0.5rem;
+  padding: 0.7rem;
+  border-radius: 9999px;
+  background: rgba(146, 64, 70, 0.10);
+  box-sizing: content-box;
+  object-fit: contain;
+}
+@media (prefers-reduced-motion: reduce) {
+  .de-tile { transition: none; }
+  .de-tile:hover, .de-tile:focus-within { transform: none; }
+}
+
+/* Quarto still emits the title block on a website page; the hero carries the
+   page's <h1>, so drop the duplicate, and the "next page" link at the bottom. */
+body:has(.de-landing) #title-block-header,
+body:has(.de-landing) nav.page-navigation { display: none; }
