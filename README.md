@@ -22,12 +22,41 @@ website/
 ├── faq.qmd         # FAQ landing page: searchable grid listing of faq/*.qmd
 ├── faq/*.qmd       # one file per FAQ
 ├── images/         # static images
-├── scripts/sync_chrome.py  # pre-render: top menu + footer from the main site
+├── scripts/sync_chrome.py        # pre-render: top menu + footer from the main site
+├── scripts/build_agent_skill.py  # post-render: agent skill references, published under agents/
 ├── mytheme.scss, styles.css
 └── _site/          # generated output (not committed)
+skills/aea-replication-package/
+├── SKILL.md        # agent skill core (hand-written)
+└── references/     # generated from the pages; do not edit
 ```
 
 New pages must be added to the `sidebar` in `_quarto.yml`.
+
+## Page hierarchy
+
+Long pages are split into an overview page (an "In this section" box, plus the
+sections that stay on it) and subpages, nested under it in the sidebar. For
+example, `preparing-for-data-deposit.qmd` is the overview for `prepare-*.qmd`,
+`data-deposit-aea.qmd` for `deposit-aea-*.qmd`, and
+`guidelines-other-repositories.qmd` for `other-repos-*.qmd`. Each overview
+page carries a small script that forwards old links to sections that moved
+(`page.html#anchor`) to the new subpage. This structure differs from
+`_guidance` on the main site, so changes there have to be applied here by
+hand, to the page that now holds the section.
+
+## Agent skill
+
+`skills/aea-replication-package/` is an [Agent Skills](https://agentskills.io/)
+skill that lets an AI assistant check and help prepare a replication package
+(see `website/agents.qmd`). `SKILL.md` is short and written by hand: it says how
+to survey the package, and which reference file to load under which condition.
+The files in `references/` are generated from the pages by
+`website/scripts/build_agent_skill.py` (the mapping of pages to reference files
+is at the top of that script). Rendering the site regenerates them and
+publishes the skill under `agents/` on the site, with a ZIP file; commit the
+regenerated files. The build workflow fails if they are out of date
+(`python3 website/scripts/build_agent_skill.py --check`).
 
 ## Top menu and footer
 

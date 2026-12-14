@@ -64,7 +64,7 @@ There are some minor changes that will need to be made to manuscript and/or repl
   - incomplete data provenance information (update the README)
   - missing information on software (update the README and any setup files)
 
-Authors are expected to fix the issues on ICPSR in a timely manner, [submit an updated replication package](/data-deposit-aea.qmd#submitting-to-the-data-editor) on ICPSR, and to reply to the Data Editor with a brief description of any changes made.
+Authors are expected to fix the issues on ICPSR in a timely manner, [submit an updated replication package](/deposit-aea-submit.qmd#submitting-to-the-data-editor) on ICPSR, and to reply to the Data Editor with a brief description of any changes made.
 :::
 
 ::: {#conditional-accept .callout-note collapse="true" icon=false title="Conditional Accept"}
@@ -75,7 +75,7 @@ There are major changes needed to achieve compliance with the [AEA's Data and Co
 Authors are expected to 
 
 - make all changes to the replication package in the existing ICPSR deposit in a timely manner, 
-- [submit the updated replication package](/data-deposit-aea.qmd#submitting-to-the-data-editor) on ICPSR, 
+- [submit the updated replication package](/deposit-aea-submit.qmd#submitting-to-the-data-editor) on ICPSR, 
 - re-submit manuscript and a letter to the Editor and the Data Editor outlining changes made in a detailed fashion. The manuscript and letter should be submitted on ScholarOne (not ICPSR). 
 
 Once received, the AEA Data Editor will check compliance with any requests, and creates a revised report. 

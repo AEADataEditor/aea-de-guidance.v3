@@ -1,0 +1,87 @@
+---
+title: "Uploading files"
+description: "Importing from ZIP, and important caveats and tips."
+---
+
+[◀ Back to Depositing at the AEA Data and Code Repository](/data-deposit-aea.qmd)
+
+## Uploading
+
+::: {#checklist-for-uploading .callout-note collapse="true" icon=false title="Checklist for Uploading"}
+Once the metadata is completed, authors can upload files. 
+
+Upload files in the way you expect the files to be organized in order to run the code. 
+
+- [ ] README is in PDF or TXT format 
+- [ ] Do not upload a ZIP file - [IMPORT IT](#importing-zip-files)! 
+- [ ] Do not upload manuscripts, appendices, responses to editors, etc.
+- [ ] Directory structure does not contain redundant/ superfluous directories
+- [ ] Do not upload data that you do not have the rights to publish! (This includes PII that is not authorized by your IRB)
+- [ ] Do not upload confidential data!
+:::
+
+## Some important caveats and tips
+
+::: {#importing-zip-files .callout-note collapse="true" icon=false title="Importing ZIP files"}
+We said it above: 
+
+> **Do not upload a ZIP file** - IMPORT IT! 
+
+![screenshot of upload and import options](/images/upload-import-icpsr.png)
+
+- It is possible to **IMPORT a ZIP file** (do **NOT** upload a ZIP file - no ZIP files should be visible in the deposit). Replicators will be downloading a ZIP file that preserves the directory structure.
+  - See the [tutorial](https://www.youtube.com/watch?v=wRytQcotLGc?t=135)
+  - A well prepared ZIP file has NO folder in the root
+  - macOS users should [see our FAQ on this topic](/faq/macosx-folder.qmd)
+  - Instructional videos: [macOS](https://www.youtube.com/watch?v=fCfVu55YsJg), [Windows](https://www.youtube.com/watch?v=wRytQcotLGc?t=135)
+- The Import functionality can handle ZIP files, but cannot handle other compression formats (RAR,7z, etc.). Please convert to ZIP before importing.
+:::
+
+::: {#file-size-and-count .callout-note collapse="true" icon=false title="File size and count"}
+- If the **UNCOMPRESSED** contents of the deposit (the **UNZIPPED** size of the ZIP file) are larger than **30GB**, please send an email to the AEA Data Editor to request an increase in the quota. Reasonable requests will be authorized, though we may also suggest other, more suitable repositories. Size of the deposit is **never** a reason not to provide materials, as we have found solutions for every single case so far.
+- If you have **more than 1,000 files** in your deposit, please read [the guidance in the previous Step 1](/preparing-for-data-deposit.qmd), and if that doesn't solve it, [talk to us](/step-2.qmd#assistance) before uploading, 
+:::
+
+::: {#restricted-access-data .callout-note collapse="true" icon=false title="Restricted-access data"}
+> **DO NOT UPLOAD data that you do not want published!** 
+
+- **Contact the AEA Data Editor** if you are able to share data for reproducibility checks that cannot be published.
+
+> - Consult the [Sharing restricted-access data with the AEA Data Editor](/sharing-restricted-data.qmd) page.
+> - See [instructions in previous Step 1](/preparing-for-data-deposit.qmd)
+> - Be sure to only include PII data that you are allowed to publish (f.i., politicians' names, etc.). We recommend using the J-PAL maintained PII-Scan for R <https://github.com/J-PAL/PII-Scan> or PII-Scan for Stata <https://github.com/J-PAL/stata_PII_scan> to get an idea of potential PII in your dataset.
+
+⚠️ 📢 You remain ultimately responsible for ensuring that no **unauthorized** PII is included in the published replication package.
+
+- If you can share the data more broadly, but want to control access, you **must** create a separate deposit for the parts of the data that are sensitive  while keeping the code, and any non-sensitive data, in the "primary" deposit as described on the present page. Your README must describe how to combine the two deposits.
+
+> - Consult the [Creating separate linked data archives](/creating-separate-data-deposit.qmd) page for details on how and where to create a separate data deposit.
+> - See the "[Depositing Data for the Greater Good](https://social-science-data-editors.github.io/guidance/sample-depositing-data-for-greater-good.html)" page at the Social Science Data Editors website.
+> - Consult the [Accessing Restricted Data Through openICPSR](https://www.openicpsr.org/openicpsr/accessRD) page about the process at openICPSR, but other repositories may be acceptable.
+:::
+
+::: {#tips .callout-note collapse="true" icon=false title="Tips"}
+- Please upload the README (in PDF or TXT) as the very first file - ensuring that it can be found easily by browsers of the archive.
+  - It is OK to upload Markdown or Word documents in addition to, but not instead of the PDF or TXT version
+- Please upload the README to the root of the repository - any data and code can be in subdirectories, but it is easier to find the README if it is not in subdirectories.
+  - There should be no duplicate README files in the repository
+:::
+
+::: {#ideal-structure .callout-note collapse="true" icon=false title="Ideal structure"}
+Your deposit should have
+
+- [ ] no redundant directories: the first thing you should see is the README and any subdirectories
+- [ ] there should be no ZIP files!
+- [ ] the structure should be as you last ran the code
+
+> [NOTE] The AEA staff will not re-arrange or otherwise restructure your deposit in any way. What you see in the deposit interface is what others will see once it is published.
+
+You should see something like this:
+```
+data_directory/
+prog_directory/
+README.pdf
+LICENSE.txt
+```
+(the `LICENSE.txt` is optional if you want to adopt one of the standard openICPSR licenses upon publication. See [our licensing guidance](/Licensing_guidance.qmd) for other options).
+:::

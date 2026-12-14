@@ -1,0 +1,42 @@
+---
+title: "Writing the README"
+description: "What the README must contain, and where to put it."
+---
+
+[◀ Back to What goes into a replication package](/preparing-for-data-deposit.qmd)
+
+
+Every replication package requires a document outlining where the data comes from, what data is provided, what requirements are needed to run the code in the replication package, how to run the code, what results to expect, and where to find the results. This is conventionally called the "README". 
+
+- The AEA requires that the README contain a number of information elements.  A convenient way to ensure that these elements are present is to use the [template README for social science replication packages v1.1](https://social-science-data-editors.github.io/template_README/); however, you are free to provide this information in a format of your choice as well.
+
+<div style="page-break-after: always;"></div>
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.7293838.svg)](https://doi.org/10.5281/zenodo.7293838)
+
+![template README](/images/template-readme-700x433.png)
+
+The following information is **required** in the README (unless a modifier indicates otherwise):
+
+- [ ] [Data Availability and Provenance Statements](https://social-science-data-editors.github.io/template_README/template-README.html#data-availability-and-provenance-statements)
+  - [ ] Statement about Rights
+  - [ ] License for Data (optional, but recommended)
+  - [ ] Details on each Data Source
+- [ ] [Dataset list](https://social-science-data-editors.github.io/template_README/template-README.html#dataset-list)
+- [ ] [Computational requirements](https://social-science-data-editors.github.io/template_README/template-README.html#computational-requirements)
+  - [ ] Software Requirements
+  - [ ] Controlled Randomness (as necessary)
+  - [ ] Memory, Runtime, and Storage Requirements
+- [ ] [Description of programs/code](https://social-science-data-editors.github.io/template_README/template-README.html#description-ofprogramscode)
+  - [ ] License for Code (Optional, but recommended) 
+- [ ] [Instructions to Replicators](https://social-science-data-editors.github.io/template_README/template-README.html#instructions-to-replicators)
+  - [ ] Details (as necessary)
+- [ ] [List of tables and programs](https://social-science-data-editors.github.io/template_README/template-README.html#list-of-tables-and-programs)
+- [ ] [References (Optional, but recommended)](https://social-science-data-editors.github.io/template_README/template-README.html#references)
+
+Some more information is provided below, a full discussion is available at the [template README for social science replication packages](https://social-science-data-editors.github.io/template_README/).
+
+The README should be in a format that is easily readable online, such as a PDF or a TXT file. You can provide a Word or LaTeX source for the README as well, but that is not required.
+
+Provide the README as part of your replication package, **ideally in the root directory.**
+<div style="page-break-after: always;"></div>

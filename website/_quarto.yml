@@ -4,6 +4,9 @@ project:
     - "*.qmd"
   # Top menu and footer are taken from the main AEA Data Editor site
   pre-render: scripts/sync_chrome.py
+  # Agent skill: regenerate skills/aea-replication-package/references/ from the
+  # pages, and publish the skill under agents/ (see agents.qmd)
+  post-render: scripts/build_agent_skill.py
 
 website:
   title: "Guidance by the AEA Data Editor"
@@ -52,19 +55,54 @@ website:
       - section: "Step 1 - Prepare"
         href: step-1.qmd
         contents:
-          - preparing-for-data-deposit.qmd
-          - sharing-restricted-data.qmd
-          - Licensing_guidance.qmd
-          - guidelines-other-repositories.qmd
+          - section: "What goes into a replication package"
+            href: preparing-for-data-deposit.qmd
+            contents:
+              - prepare-readme.qmd
+              - prepare-data-citations.qmd
+              - prepare-code.qmd
+              - prepare-structure.qmd
+              - prepare-replicator.qmd
+          - section: "Preparing your code for computational verification"
+            href: preparing-replication-package.qmd
+            contents:
+              - preparing-replication-package-details.qmd
+              - preparing-replication-package-step1.qmd
+              - preparing-replication-package-step2.qmd
+              - preparing-replication-package-step3.qmd
+              - preparing-replication-package-step4.qmd
+              - section: "Step 5: Testing in containers"
+                href: preparing-replication-package-step5.qmd
+                contents:
+                  - preparing-replication-package-step5-docker.qmd
+              - preparing-replication-package-finalize.qmd
+              - preparing-replication-package-submit.qmd
+          - section: "Restricted data and licensing"
+            contents:
+              - sharing-restricted-data.qmd
+              - Licensing_guidance.qmd
       - section: "Step 2 - Upload"
         href: step-2.qmd
         contents:
-          - data-deposit-aea.qmd
-          - sharing-openicpsr.qmd
-          - creating-datalumos-deposit.qmd
-          - creating-restricted-data-deposit-icpsr.qmd
-          - creating-restricted-data-deposit-icpsr-old.qmd
-          - creating-separate-data-deposit.qmd
+          - section: "AEA Data and Code Repository"
+            href: data-deposit-aea.qmd
+            contents:
+              - deposit-aea-metadata.qmd
+              - deposit-aea-upload.qmd
+              - deposit-aea-submit.qmd
+              - sharing-openicpsr.qmd
+          - section: "Separate and restricted-access deposits"
+            contents:
+              - creating-separate-data-deposit.qmd
+              - creating-restricted-data-deposit-icpsr.qmd
+              - creating-restricted-data-deposit-icpsr-old.qmd
+              - creating-datalumos-deposit.qmd
+          - section: "Other trusted repositories"
+            href: guidelines-other-repositories.qmd
+            contents:
+              - other-repos-metadata.qmd
+              - other-repos-specific.qmd
+              - other-repos-publishing.qmd
       - text: "Step 3 - Submit"
         href: https://www.aeaweb.org/journals
       - preparing-for-pandp.qmd
@@ -73,17 +111,6 @@ website:
           - reproducibility-checks.qmd
           - sample-report.qmd
           - sample-report-3rd-1.qmd
-      - section: "Preparing your code for computational verification"
-        href: preparing-replication-package.qmd
-        contents:
-          - preparing-replication-package-details.qmd
-          - preparing-replication-package-step1.qmd
-          - preparing-replication-package-step2.qmd
-          - preparing-replication-package-step3.qmd
-          - preparing-replication-package-step4.qmd
-          - preparing-replication-package-step5.qmd
-          - preparing-replication-package-finalize.qmd
-          - preparing-replication-package-submit.qmd
       - section: "Various templates"
         contents:
           - template_inquiry_about_DOI_by_editor.qmd
@@ -95,6 +122,7 @@ website:
           - replication-comment.qmd
           - using_codeocean.qmd
           - LICENSE-template.qmd
+          - agents.qmd
       - text: "Frequently Asked Questions"
         href: faq.qmd
       - disclaimer.qmd

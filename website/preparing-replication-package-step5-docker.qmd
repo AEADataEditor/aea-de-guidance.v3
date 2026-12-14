@@ -1,0 +1,81 @@
+---
+title: "Step 5 (advanced): Testing with Docker locally"
+description: "Run the authorized containers on your own computer, if SIVACOR does not work for you."
+---
+
+[◀ Back to Step 5: Testing in containers](/preparing-replication-package-step5.qmd)
+
+
+If SIVACOR does not work for you, you can either attempt to run it in Docker on your own computer, or skip this step entirely and revert back to the standard (manual) verification process. Installing and running Docker on your computer is straightforward (undergraduate students in the AEA Data Editor team have done this in under half an hour), but may not meet everybody's needs, or your institution's IT policies. 
+
+> ⚠️❗ **IMPORTANT:** If you do not have Docker installed on your computer, do not have the rights to install Docker on your computer, or do not have access otherwise to Docker, please do not attempt this, and skip straight [to the alternative approach](/preparing-replication-package-step5.qmd#fallback-run-on-a-different-computer).
+
+> ⚠️❗ **IMPORTANT:** Do not provide us with a custom container that is not on the [list of authorized containers](/preparing-replication-package-step5.qmd#authorized-containers). Transparency requires that the container be built, using a `Dockerfile` or `apptainer.def` file, from publicly available sources. While we will happily use your container, it must be built from one of those sources, or well-known "standard" sources, such as "Docker Official Images" in the Dockerhub `library` space (e.g., <https://hub.docker.com/_/python>).
+
+### Steps
+
+- Install the software necessary for running containers.
+  - For Windows, install [Docker Desktop for Windows](https://docs.docker.com/desktop/install/windows-install/).
+  - For Mac, install [Docker Desktop for Mac](https://docs.docker.com/desktop/install/mac-install/) or [OrbStack](https://orbstack.dev).
+  - For Linux, install Docker engine,  [Podman](https://podman.io/getting-started/installation), or use [Apptainer](https://apptainer.org/). These can all also be installed on Windows under Windows Subsystem for Linux (WSL).
+- All example commands below are from a Bash or Zsh terminal, which are standard on Mac and Linux, as well as on Windows if using WSL. If you do not have WSL on Windows and are using the Powershell, the same principles apply, but the syntax may be different.
+
+> When code has been adjusted as in Steps 1-4, no complex adjustment of containers is necessary.
+
+- Run the container, mounting your project directory into the container. For example, if your project is in `/my/computer/users/me/project`, you would use a command such as this (example for Stata):
+
+### Preliminaries
+
+(may need some adjustment, depending on your license)
+
+```bash
+VERSION=18_5
+TAG=2025-02-26
+MYHUBID=dataeditors
+MYIMG=stata${VERSION}
+CONTAINER=$MYHUBID/${MYIMG}-${TYPE}:${TAG}
+TYPE=mp
+STATALIC=/path/to/your/stata/stata.lic
+```
+
+Explanations:
+
+- `VERSION`: This is the Stata version. StataNow is referenced with a `_5` suffix, otherwise, this corresponds to your (major) Stata version number.
+- `TAG`: This is the date the container was built, in `YYYY-MM-DD` format. Recent Stata containers do not (on purpose) have a `latest` tag, but older ones (that are no longer maintained) do, and can replace the date with `latest`.
+- `CONTAINER`:  is the fully qualified name of the container to be used. It is built from various components. For Stata images, these are maintained by `dataeditors` on Dockerhub. All available Stata containers and tags can be viewed on <https://hub.docker.com/u/dataeditors>. The precise way to call the container may depend on the version. For instance, for versions prior to `18`, the `-${TYPE}` suffix is not used.
+- `STATALIC`: Is the path (in the notation used by the terminal you are using) to your Stata license file `stata.lic`. You need to have a valid Stata license file for the version of Stata you are using.
+
+> If you have only an older license, or a non-MP license, you may need to replace `VERSION`, `TAG`, and `TYPE` accordingly. For instance, if you have a Stata 16 SE license, you would set `VERSION=16`, `TAG=2023-06-13`, and `TYPE=se`, and remove `-${TYPE}` from the `CONTAINER` definition.
+
+### Test the container
+
+```bash
+docker run -it --rm \
+  --volume ${STATALIC}:/usr/local/stata/stata.lic \
+  --entrypoint stata-${TYPE} \
+  ${CONTAINER}
+```
+
+You should see the usual Stata prompt. Type `exit` to leave Stata.
+
+### Run the container
+
+```bash
+docker run -it --rm \
+  --volume ${STATALIC}:/usr/local/stata/stata.lic \
+  --volume $(pwd):/project \
+  --workdir /project \
+  --entrypoint stata-${TYPE} \
+  ${CONTAINER} -b main.do
+```
+
+if using a **Scenario B** setup. If using a **Scenario A** setup, use
+
+```bash
+docker run -it --rm \
+  --volume ${STATALIC}:/usr/local/stata/stata.lic \
+  --volume $(pwd):/project \
+  --workdir /project/code \
+  --entrypoint stata-${TYPE} \
+  ${CONTAINER} -b main.do
+```

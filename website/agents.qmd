@@ -1,0 +1,54 @@
+---
+title: "Using an AI assistant"
+description: "An agent skill that checks and helps prepare your replication package, using this guidance."
+---
+
+You can let an AI coding assistant (Claude Code, Codex, GitHub Copilot, Cursor, and others) check your replication package against this guidance and help you fix it. The guidance is packaged as an **agent skill**: a short core file, plus reference files that the assistant reads only when they apply to *your* package. For example, it reads the guidance on Stata packages only if your package uses Stata, and the guidance on restricted data only if your README mentions restricted data.
+
+The assistant works in your local copy of the package. It reports what is missing, with links to the relevant pages of this site, and suggests changes. It should change files only after you agree, and it never uploads anything: depositing remains your job.
+
+::: {.callout-important title="Restricted and confidential data"}
+Do not run an AI assistant on a computer or in a folder that holds data you are not allowed to share with the assistant's provider. The skill tells the assistant not to open restricted data, but the safest approach is to run it on a copy of the package without such data.
+:::
+
+## Install the skill
+
+The skill follows the open [Agent Skills](https://agentskills.io/) format.
+
+- **Download** [aea-replication-package.zip](agents/aea-replication-package.zip) and unpack it.
+- **Claude Code**: put the `aea-replication-package` folder into `.claude/skills/` inside your project (or into `~/.claude/skills/` for all projects).
+- **Other assistants that support Agent Skills**: put the folder where your assistant looks for skills (see its documentation).
+- The source is in the [`skills/` folder of this site's repository](https://github.com/AEADataEditor/aea-de-guidance.v3/tree/main/skills/aea-replication-package).
+
+Then ask, from the root of your replication package:
+
+> Use the aea-replication-package skill to review my replication package and help me prepare it for submission to the AEA Data Editor.
+
+## Without installing
+
+If your assistant can read web pages, point it at the skill directly; it can fetch the reference files from the same location:
+
+> Follow the instructions at <https://aeadataeditor.github.io/aea-de-guidance.v3/agents/aea-replication-package/SKILL.md> to review the replication package in this folder and help me prepare it for submission to the AEA Data Editor.
+
+Or add this to the `AGENTS.md` (or `CLAUDE.md`) file of your project:
+
+```markdown
+## AEA replication package
+This project will be submitted to an AEA journal. When asked to check or prepare
+the replication package, follow
+https://aeadataeditor.github.io/aea-de-guidance.v3/agents/aea-replication-package/SKILL.md
+and load its reference files only as it directs.
+```
+
+## What the skill contains
+
+| File | Used when |
+|---|---|
+| `SKILL.md` | Always: ground rules, how to survey the package, which references to load, how to report. |
+| `references/code-checklist.md` | Always: the [checklist for preparing code](/preparing-replication-package.qmd). |
+| `references/readme.md`, `data-citations.md`, `code-completeness.md`, `package-structure.md` | README, data citations, missing code, or layout need work ([What goes into a replication package](/preparing-for-data-deposit.qmd)). |
+| `references/main-file.md`, `paths.md`, `dependencies.md`, `displays.md`, `testing.md` | The corresponding [checklist step](/preparing-replication-package.qmd) needs work. |
+| `references/restricted-data.md`, `separate-deposits.md`, `licensing.md` | Restricted or licensed data, separate deposits, licenses. |
+| `references/deposit-openicpsr.md`, `deposit-other-repositories.md`, `pandp.md`, `after-submission.md` | Depositing, P&P, and after submission. |
+
+The reference files are generated from the pages of this site each time it is built, so they always match what you read here.

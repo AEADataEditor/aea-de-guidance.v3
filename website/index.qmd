@@ -143,6 +143,8 @@ Searchable answers to the questions authors ask most often.
 
 If these guidelines do not answer your question, contact us through the AEA's [contact form](https://www.aeaweb.org/contact), on [Bluesky](https://bsky.app/profile/aeadata.bsky.social) or [Mastodon](https://mstdn.social/@aeadata), or ask the editor handling your paper.
 
+Working with an AI coding assistant? Let it check your package against this guidance: [Using an AI assistant](/agents.qmd).
+
 :::::
 
 :::::::
