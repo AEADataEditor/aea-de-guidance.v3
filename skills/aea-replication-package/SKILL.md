@@ -18,11 +18,11 @@ You help an author make their replication package meet the [AEA Data and Code Av
 
 ## 1. Survey the package (always, read-only)
 
-From the package root, collect these signals; they decide what to load next.
+From the package root, collect these signals; they decide what to load next. Run every check listed (each one has caught real problems), not only the ones that seem relevant.
 
 **What kind of folder is this?**
 
-- *SIVACOR output* (`tro/` with `.jsonld`/`.sig`/`.tsr`, `stdout-*`, `stderr-*`, `.sivacorignore`): the author's package is the project folder inside. Filled output folders and logs are expected here, not a defect. Read `stdout`/`stderr` and the logs for errors (`r(`, `Error`, `not found`, `cannot open`); files listed in `.sivacorignore` were withheld (treat them as restricted data).
+- *SIVACOR output* (`tro/` with `.jsonld`/`.sig`/`.tsr`, `stdout-*`, `stderr-*`, `.sivacorignore`): the author's package is the project folder inside. Filled output folders and logs are expected here, not a defect. Read `stdout`/`stderr` and the logs for errors (`r(`, `Error`, `cannot open`; Stata's `(file ... not found)` just before a file is first saved is normal). Files listed in `.sivacorignore` were withheld (treat them as restricted data). A certified run is evidence that the code runs: findings on dependencies (no `ado/` folder, no lock file) and displays rank as "recommended".
 - *Already processed by a replicator* (`REPLICATION.md`, `logs_replicator/`, comments mentioning a replicator, a `config.do` from the AEA template): tell the author, and review the author's own material.
 
 **README** (usually PDF or DOCX: use `pdftotext -layout`, or `pandoc -t plain`, or `unzip -p file.docx word/document.xml`; text extracted from PDFs can garble file names, so do not report a name mismatch on extraction evidence alone).
@@ -55,11 +55,11 @@ From the package root, collect these signals; they decide what to load next.
 - Data downloaded by the replicator from elsewhere (DOIs, URLs, APIs), and manual download or unzip steps.
 - Possible personal information (PII) in data the authors will publish: check only variable names (the header line of CSV files; variable lists in codebooks or code) for names, addresses, birth dates, IDs, phone numbers, e-mails, exact coordinates. Do not read data rows.
 
-**Context**: stage (preparing, conditionally accepted, revising after a report), journal (P&P?), repository and deposit title, whether restricted data can be shared privately with the Data Editor, and the manuscript. **Ask the author for what you cannot infer, in one short message, before section 2**; if they cannot answer, assume "conditionally accepted, depositing at openICPSR", say so, and continue.
+**Context**: stage (preparing, conditionally accepted, revising after a report), journal (P&P?), repository and deposit title, whether restricted data can be shared privately with the Data Editor, and the manuscript. **Ask the author for what you cannot infer, in one short message, before section 2**; if they cannot answer, assume "conditionally accepted, depositing at openICPSR; deposit title and metadata not yet checked", say so, and continue.
 
 ## 2. Load references by condition
 
-Always load `references/code-checklist.md` (the AEA checklist) and `references/readme.md` (README requirements). Then load only what applies:
+Always load `references/code-checklist.md` (the AEA checklist) and `references/readme.md` (README requirements). Then load only what applies, and **read each file you load in full**: the details are what you report against.
 
 | If the survey shows ... | Load |
 |---|---|
@@ -73,7 +73,7 @@ Always load `references/code-checklist.md` (the AEA checklist) and `references/r
 | Package ready to test; SIVACOR output; questions about SIVACOR, Docker, containers, or what to submit after testing | `references/testing.md` |
 | Restricted, confidential, licensed, or proprietary data; data on a server or in an enclave; files withheld via `.sivacorignore` | `references/restricted-data.md` and `references/package-structure.md` (layout and preservation for confidential data) |
 | Data from other deposits (DOIs) the replicator must download; restricted data deposited elsewhere (e.g. ICPSR restricted, PSID); data with their own license or independent value; DataLumos | `references/separate-deposits.md` |
-| The package redistributes data the authors did not create; the LICENSE file is missing but the README names one, or the author wants a non-default license | `references/licensing.md` |
+| The package redistributes data the authors did not create; the LICENSE file is missing, or named differently than the README says, or the author wants a non-default license | `references/licensing.md` |
 | Stage is conditional acceptance or later; deposit title or metadata in question; changing a deposit at openICPSR | `references/deposit-openicpsr.md` |
 | Depositing at Zenodo, Dataverse, Code Ocean, or reusing an existing deposit elsewhere | `references/deposit-other-repositories.md` |
 | AEA Papers and Proceedings | `references/pandp.md` |
