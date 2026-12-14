@@ -203,7 +203,7 @@ def build_references():
         for page in pages:
             src = WEBSITE / f"{page}.qmd"
             title, md, page_checks = qmd_to_md(src.read_text(encoding="utf-8"), ref)
-            checks += page_checks
+            checks += [f"{c} (source: <{SITE}{page}.html>)" for c in page_checks]
             # demote page headings by one level, so the page title is ##
             md = re.sub(r"^(#{1,5}) ", r"#\1 ", md, flags=re.M)
             body.append(f"\n## {title}\n\nSource: <{SITE}{page}.html>\n\n{md}\n")

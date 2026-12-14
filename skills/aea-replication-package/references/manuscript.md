@@ -8,16 +8,16 @@ What the manuscript must contain (data citations, citation of the package, ethic
 
 The details are in the sections below.
 
-- The Data and Code Availability Form is submitted with the manuscript files.
-- The manuscript cites all data in its reference list, and cites the replication package in the text (needs the manuscript).
-- If the paper uses data on people: ethics/IRB approval or exemption in the title-page footnote (needs the manuscript).
-- Signals that the paper uses data on people: surveys, experiments, interviews (including qualitative), field work, individual-level administrative or employment records, scraped personal data, PII-like variable names.
-- If so: the manuscript's title-page footnote names the ethics board/IRB, its home institution, and the protocol number, or states that the study was determined to be exempt (needs the manuscript).
-- The README is consistent with the approval: consent and IRB terms that restrict sharing are reflected in the data availability statement.
-- No unauthorized personal information in the files to be published.
-- Every action item in the Data Editor's report is addressed in the deposit or the manuscript.
-- Changes to the manuscript (other than citations or bibliography) are described in a response letter to the Editor and the Data Editor, with their impact on key estimates.
-- The updated deposit is re-submitted on openICPSR.
+- The Data and Code Availability Form is submitted with the manuscript files. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/step-3.html>)
+- The manuscript cites all data in its reference list, and cites the replication package in the text (needs the manuscript). (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/step-3.html>)
+- If the paper uses data on people: ethics/IRB approval or exemption in the title-page footnote (needs the manuscript). (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/step-3.html>)
+- Signals that the paper uses data on people: surveys, experiments, interviews (including qualitative), field work, individual-level administrative or employment records, scraped personal data, PII-like variable names. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-ethics.html>)
+- If so: the manuscript's title-page footnote names the ethics board/IRB, its home institution, and the protocol number, or states that the study was determined to be exempt (needs the manuscript). (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-ethics.html>)
+- The README is consistent with the approval: consent and IRB terms that restrict sharing are reflected in the data availability statement. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-ethics.html>)
+- No unauthorized personal information in the files to be published. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-ethics.html>)
+- Every action item in the Data Editor's report is addressed in the deposit or the manuscript. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/submit-revisions.html>)
+- Changes to the manuscript (other than citations or bibliography) are described in a response letter to the Editor and the Data Editor, with their impact on key estimates. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/submit-revisions.html>)
+- The updated deposit is re-submitted on openICPSR. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/submit-revisions.html>)
 
 
 ## Step 3 - Submit

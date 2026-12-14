@@ -8,9 +8,9 @@ Directory structure, more than 1,000 files, confidential-data layout, separate d
 
 The details are in the sections below.
 
-- Data and code in separate folders; confidential and public data in separate folders.
-- No ZIP files in the deposit unless there are more than 1,000 files; no clutter (__MACOSX, .DS_Store, .Rhistory, editor or tool files).
-- Data provided or to be downloaded are in a trusted repository, not on personal websites, Dropbox, Google Drive, or computing platforms; links work.
+- Data and code in separate folders; confidential and public data in separate folders. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-structure.html>)
+- No ZIP files in the deposit unless there are more than 1,000 files; no clutter (__MACOSX, .DS_Store, .Rhistory, editor or tool files). (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-structure.html>)
+- Data provided or to be downloaded are in a trusted repository, not on personal websites, Dropbox, Google Drive, or computing platforms; links work. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-structure.html>)
 
 
 ## Structure of a replication package

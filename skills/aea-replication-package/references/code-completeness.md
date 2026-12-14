@@ -8,11 +8,11 @@ All code must be included (raw data to displays), native formats, no manual step
 
 The details are in the sections below.
 
-- Code for every step: reading raw data, cleaning, analysis, every table and figure, maps, surveys and experiments, data anonymization.
-- Every function or module called is included or installed; every input file read is provided or created by included code (including code run in an enclave or in other software).
-- Compiled code has source and build instructions (compiler, version, flags, Makefile).
-- Steps run on cloud platforms or web services: platform listed in the README, code included, outputs deposited.
-- No manual steps beyond setting a root path; no numbers or tables entered or edited by hand.
+- Code for every step: reading raw data, cleaning, analysis, every table and figure, maps, surveys and experiments, data anonymization. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-code.html>)
+- Every function or module called is included or installed; every input file read is provided or created by included code (including code run in an enclave or in other software). (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-code.html>)
+- Compiled code has source and build instructions (compiler, version, flags, Makefile). (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-code.html>)
+- Steps run on cloud platforms or web services: platform listed in the README, code included, outputs deposited. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-code.html>)
+- No manual steps beyond setting a root path; no numbers or tables entered or edited by hand. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-code.html>)
 
 
 ## Code to include

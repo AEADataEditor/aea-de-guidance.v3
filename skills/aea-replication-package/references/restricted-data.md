@@ -8,12 +8,12 @@ Data that cannot be provided (confidential, licensed, very large): README requir
 
 The details are in the sections below.
 
-- For each dataset not in the package: who provides it, how to apply, cost, time to obtain access, minimum access period, restrictions (residency, location, VPN), and the project identifier the authors used.
-- How long the data will be preserved in the restricted-access location, by whom, and the provider's preservation policy if known.
-- An affirmation that the authors will preserve data and code for at least five years after publication and provide reasonable assistance for replication checks.
-- A codebook or data dictionary for the data that are not provided.
-- Code that reads and processes the data that are not provided is included.
-- The README says which results can be reproduced without these data, and from what.
+- For each dataset not in the package: who provides it, how to apply, cost, time to obtain access, minimum access period, restrictions (residency, location, VPN), and the project identifier the authors used. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-data-not-provided.html>)
+- How long the data will be preserved in the restricted-access location, by whom, and the provider's preservation policy if known. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-data-not-provided.html>)
+- An affirmation that the authors will preserve data and code for at least five years after publication and provide reasonable assistance for replication checks. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-data-not-provided.html>)
+- A codebook or data dictionary for the data that are not provided. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-data-not-provided.html>)
+- Code that reads and processes the data that are not provided is included. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-data-not-provided.html>)
+- The README says which results can be reproduced without these data, and from what. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-data-not-provided.html>)
 
 
 ## When some data cannot be provided

@@ -8,11 +8,11 @@ Required README contents (template README), and finalizing the README with compu
 
 The details are in the sections below.
 
-- One README at the root, in PDF, TXT, or Markdown (a DOCX, RTF, or LaTeX source may accompany it, not replace it); no README information delegated to separate documents; no unfinished notes.
-- Every required element of the template README is present and specific (software versions, hardware, runtime, storage, seeds).
-- Instructions match what the package can do: if some results need data that are not provided, the README says which results can be reproduced, from what.
-- Expected numerical discrepancies (randomness, solver tolerance, hardware) are documented.
-- The list of tables and programs covers every table, figure, and in-text number not taken from a table, and names programs that exist.
+- One README at the root, in PDF, TXT, or Markdown (a DOCX, RTF, or LaTeX source may accompany it, not replace it); no README information delegated to separate documents; no unfinished notes. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
+- Every required element of the template README is present and specific (software versions, hardware, runtime, storage, seeds). (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
+- Instructions match what the package can do: if some results need data that are not provided, the README says which results can be reproduced, from what. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
+- Expected numerical discrepancies (randomness, solver tolerance, hardware) are documented. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
+- The list of tables and programs covers every table, figure, and in-text number not taken from a table, and names programs that exist. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
 
 
 ## Writing the README

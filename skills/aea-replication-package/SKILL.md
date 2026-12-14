@@ -18,7 +18,7 @@ You help an author make their replication package meet the [AEA Data and Code Av
 
 ## 1. Survey the package (always, read-only)
 
-From the package root, collect these signals; they decide what to load next. Run every check listed (each one has caught real problems), not only the ones that seem relevant.
+From the package root, collect these signals; they decide what to load next. **Start by running `bash scripts/survey.sh <package root>`** (in this skill's folder; read-only): it runs the mechanical checks below (layout, README candidates, paths, installs, hidden and duplicate files, large files, ...) and prints a count for each, so none is skipped. Then do the reading and the cross-checks, which the script cannot do. Every check below has caught real problems.
 
 **What kind of folder is this?**
 
@@ -58,6 +58,7 @@ From the package root, collect these signals; they decide what to load next. Run
 - Data files and sizes; files over 100 MB and over 2 GB; zero-byte or tiny files (likely placeholders: "cannot tell", ask).
 - Duplicates (`find . -type f -exec md5sum {} + | sort | uniq -w32 -D`), `__MACOSX`, `.DS_Store`, `.Rhistory`, editor backups, large log files.
 - Hidden files anywhere in the tree (`find . -name '.*' -type f`): `.Rhistory`, `.DS_Store`, tool folders such as `.github/` or AI-assistant instruction files.
+- Probably obsolete files: programs that no main file calls and the README does not list, copies of input files in code folders, old versions (`_old`, `copy`, `v2`), AI-assistant or tool files. Ask the author; report them as "delete before depositing" if obsolete.
 - Anything the README or code calls restricted, confidential, proprietary, licensed, "not included", "available on request", or that sits on a server or in an enclave; well-known restricted sources (RDC/FSRDC, national statistical offices' registers, IPUMS restricted, PSID restricted, Compustat, CRSP, WRDS, Bloomberg, Orbis, administrative data).
 - Data downloaded by the replicator from elsewhere (DOIs, URLs, APIs), and manual download or unzip steps. Is each location a trusted repository or the provider's archive (not a personal website, Dropbox, Google Drive, GitHub without an archived release, or a computing platform)? Do the links look current?
 - Data on people (surveys, experiments, interviews, field work, individual-level records): ethics/IRB approval must be in the manuscript's title-page footnote.
@@ -89,15 +90,17 @@ Always load `references/code-checklist.md` (the AEA checklist), `references/read
 
 Notices in the references that address website readers ("pilot project", "you should only be seeing this page if you were asked by the Data Editor") do not limit your review.
 
+**Links**: cite only URLs that appear in the references (the `Source:` lines and the links in the text). Never build a URL from a reference file name: `paths.md` does not correspond to a page `paths.html`.
+
 **Restricted data**: the README must still let a replicator get the data and run the code: access (who, how, cost, time, minimum access period, restrictions, project identifier), how long the data are preserved in the restricted-access location, an affirmation of support for replication checks (AEA policy: preserve data and code at least five years, provide reasonable assistance), a codebook, and which results can be reproduced without the data. When code can run only inside an enclave or on a secure server, steps 2-4 of the checklist still apply but rank as "recommended", unless the Data Editor asked for them; Step 5 is not possible, and the author says so when submitting.
 
 `references/README.md` lists every file with its source pages. For anything else, see the FAQ: <https://aeadataeditor.github.io/aea-de-guidance.v3/faq.html>.
 
 ## 3. Report
 
-Give the author a short report in this order: README (including the cross-checks); data citations and availability; restricted data; code completeness and structure; checklist steps 1 (main file), 2 (paths), 3 (dependencies), 4 (displays), 5 (testing); hygiene (duplicates, clutter, large files, possible PII); license; deposit. For each item: **status** (OK / needs work / cannot tell), **evidence** (`file:line`, or what is missing), **fix**, and the guidance URL. Put "must fix before submission" before "recommended". End with what you could not verify (for example: code not run, data or manuscript not available, restricted data not inspected, openICPSR metadata not seen).
+Start the report with a **summary of at most five items**: the changes that matter most for acceptance, in the Data Editor's order of severity (below). Then give the details in this order: README (including the cross-checks); data citations and availability; restricted data; code completeness and structure; checklist steps 1 (main file), 2 (paths), 3 (dependencies), 4 (displays), 5 (testing); hygiene (duplicates, clutter, large files, possible PII); license; deposit. For each item: **status** (OK / needs work / cannot tell), **evidence** (`file:line`, or what is missing), **fix**, and the guidance URL. Put "must fix before submission" before "recommended". End with what you could not verify (for example: code not run, data or manuscript not available, restricted data not inspected, openICPSR metadata not seen).
 
-**Severity**, as in the Data Editor's reports: README and data documentation (data availability, access, preservation, citations, codebooks), missing code or data-preparation code, and data outside trusted repositories are "must fix". Checklist steps 1-4 (main file, paths, dependencies, displays) are "must fix" only if they would stop the code from running on another computer (an absolute path to the author's drive, a package that is used but never installed) or the Data Editor asked for them; otherwise "recommended". A missing license is "recommended". Do not rank speculation: if evidence is indirect (garbled PDF text, absent data), say "cannot tell".
+**Severity**, as in the Data Editor's reports: README and data documentation (data availability, access, preservation, citations, codebooks), missing code or data-preparation code, and data outside trusted repositories are "must fix". Checklist steps 1-4 (main file, paths, dependencies, displays) are "must fix" only if they would stop the code from running on another computer (an absolute path to the author's drive, a package that is used but never installed) or the Data Editor asked for them; otherwise "recommended". A missing license is "recommended". Do not rank speculation: if evidence is indirect (garbled PDF text, absent data), say "cannot tell". Keep "must fix" short: a long list of must-fix items hides the ones that block acceptance.
 
 **Always end the report with two checklists for the author** to complete themselves, since you cannot see these:
 
