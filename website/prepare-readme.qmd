@@ -1,6 +1,12 @@
 ---
 title: "Writing the README"
 description: "What the README must contain, and where to put it."
+agent-checks:
+  - "One README at the root, in PDF, TXT, or Markdown (a DOCX, RTF, or LaTeX source may accompany it, not replace it); no README information delegated to separate documents; no unfinished notes."
+  - "Every required element of the template README is present and specific (software versions, hardware, runtime, storage, seeds)."
+  - "Instructions match what the package can do: if some results need data that are not provided, the README says which results can be reproduced, from what."
+  - "Expected numerical discrepancies (randomness, solver tolerance, hardware) are documented."
+  - "The list of tables and programs covers every table, figure, and in-text number not taken from a table, and names programs that exist."
 ---
 
 [◀ Back to What goes into a replication package](/preparing-for-data-deposit.qmd)
@@ -36,7 +42,27 @@ The following information is **required** in the README (unless a modifier indic
 
 Some more information is provided below, a full discussion is available at the [template README for social science replication packages](https://social-science-data-editors.github.io/template_README/).
 
-The README should be in a format that is easily readable online, such as a PDF or a TXT file. You can provide a Word or LaTeX source for the README as well, but that is not required.
+## One README, in an accepted format
 
-Provide the README as part of your replication package, **ideally in the root directory.**
+- Provide **one README**, as part of your replication package, **ideally in the root directory.**
+- The README must be in a format that is easily readable online: **PDF, plain text (TXT), or Markdown**. You can additionally provide a Word, RTF, or LaTeX source for the README, but these do not replace the PDF, TXT, or Markdown version.
+- All the required information goes **into the README itself**. Do not distribute it across separate documents (for instance, a separate "Data Availability Statement" file); if you have such documents, merge them into the README.
+- The README describes the final package. Remove notes to yourself or co-authors, and placeholders.
+
+## If some data are not provided
+
+If some data used in the paper are not part of the replication package (confidential, licensed, or too large), the README must include additional information on access, preservation, support for replication checks, and documentation. See [When some data cannot be provided](/prepare-data-not-provided.qmd).
+
+## Partial reproduction {#partial-reproduction}
+
+If some results cannot be reproduced from the provided materials alone (for instance, because raw data are confidential, or because a step was run on a platform others cannot use), the instructions must say so precisely:
+
+- which tables, figures, and numbers can be reproduced with the materials in the package, and starting from which (intermediate) data;
+- which steps require data or platforms that are not provided, and how a replicator who obtains access would run them.
+
+Do not write "to reproduce all results, run `main`" if that is only true for someone with access to data that are not in the package.
+
+## Expected discrepancies {#expected-discrepancies}
+
+If results can legitimately differ from those in the manuscript when the code is re-run (for instance, because of randomness that cannot be fully controlled, numerical tolerances of solvers, parallel computation, or differences in hardware or software versions), say so in the README: which results are affected, why, and by how much they may differ. Set seeds wherever possible (see the template README's section on controlled randomness). Discrepancies that are not explained will be reported in the Data Editor's report, and you will be asked to fix the code or explain them.
 <div style="page-break-after: always;"></div>

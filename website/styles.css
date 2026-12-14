@@ -123,3 +123,6 @@ blockquote { word-wrap: break-word; overflow-wrap: break-word; }
    page's <h1>, so drop the duplicate, and the "next page" link at the bottom. */
 body:has(.de-landing) #title-block-header,
 body:has(.de-landing) nav.page-navigation { display: none; }
+
+/* Temporary review page (review-new-text.qmd): mark quoted new text */
+.review-block { border-left: 4px solid #2e7d32; background: #f3faf3; padding: 0.5rem 1rem; margin: 0.5rem 0 1.5rem; }

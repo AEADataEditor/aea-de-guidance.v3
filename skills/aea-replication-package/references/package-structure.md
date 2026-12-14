@@ -4,6 +4,14 @@
 
 Directory structure, more than 1,000 files, confidential-data layout, separate deposits, __MACOSX folders.
 
+## What to check
+
+The details are in the sections below.
+
+- Data and code in separate folders; confidential and public data in separate folders.
+- No ZIP files in the deposit unless there are more than 1,000 files; no clutter (__MACOSX, .DS_Store, .Rhistory, editor or tool files).
+- Data provided or to be downloaded are in a trusted repository, not on personal websites, Dropbox, Google Drive, or computing platforms; links work.
+
 
 ## Structure of a replication package
 
@@ -119,6 +127,14 @@ In situations where the data has a different license, or where the data you incl
  - [Guidelines for depositing at other repositories](deposit-other-repositories.md)
  - [Special case: PSID](https://www.aeaweb.org/journals/data/faq#psid)
  - [Special case: confidential data](https://social-science-data-editors.github.io/guidance/Requested_information_hosting.html#challenges-in-hosting-of-data-and-code-at-restricted-access-data-centers)
+
+**Where the data must be**
+
+Data that you provide, or that replicators are told to download, must be **preserved in a trusted repository**: your replication package itself, a separate deposit in a [trusted repository](https://social-science-data-editors.github.io/guidance/Requested_information_hosting.html), or the archive of the original data provider.
+
+- Personal or lab websites, Dropbox, Google Drive, OneDrive, GitHub repositories (without an archived release), and computing platforms such as Google Earth Engine are **not** trusted repositories: their content can change or disappear. Data you obtained or created there must be deposited in a trusted repository, if the license allows it (see [Creating a separate data deposit](separate-deposits.md)).
+- For data from third-party sources, check that the links in the README still work, and record when you accessed the data. If a source is not persistent and you are allowed to redistribute the data, deposit a copy.
+- Very large data (for instance, terabytes of processed rasters) can be deposited at repositories that accept them, sometimes after requesting a larger quota; code can then download them through the repository's API. See [Repository-specific guidance](deposit-other-repositories.md).
 
 
 ## Should we keep the data and directory structure as we used it ourselves or should we set up the files in a way that would make replication as straightforward as possible?

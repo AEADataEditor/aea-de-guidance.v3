@@ -1,0 +1,318 @@
+---
+title: "Review: new and changed text"
+search: false
+sidebar: false
+toc: true
+---
+
+::: {.callout-warning}
+**Temporary page for review; delete before merging.** It lists all text added since commit `ad3a39c`: new pages in full, then the passages added to existing pages, then the additions to the agent skill's `SKILL.md`. Links go to the pages themselves.
+:::
+
+# New pages
+
+## When some data cannot be provided
+
+[`website/prepare-data-not-provided.qmd`](/prepare-data-not-provided.qmd)
+
+::: {.callout-note collapse="true" title="For agents: what to check (front matter `agent-checks`)"}
+- For each dataset not in the package: who provides it, how to apply, cost, time to obtain access, minimum access period, restrictions (residency, location, VPN), and the project identifier the authors used.
+- How long the data will be preserved in the restricted-access location, by whom, and the provider's preservation policy if known.
+- An affirmation that the authors will preserve data and code for at least five years after publication and provide reasonable assistance for replication checks.
+- A codebook or data dictionary for the data that are not provided.
+- Code that reads and processes the data that are not provided is included.
+- The README says which results can be reproduced without these data, and from what.
+:::
+
+::: {.review-block}
+**Read this page if some of the data used in your paper are not part of your public replication package**: confidential or restricted-access data (administrative records, data in a research data center or other secure enclave), licensed or purchased data you may not redistribute, data collected under consent terms that do not allow publication, or data too large to deposit.
+
+Not providing the data does not mean not documenting them. A replicator, and the Data Editor, must still be able to understand what the data are, obtain them under the same conditions as you did, and run your code on them. The [template README](https://social-science-data-editors.github.io/template_README/) has a section for each of the items below.
+
+#### Access: how others can obtain the data
+
+For each dataset that is not provided, the README's data availability statement must describe:
+
+- who provides the data, and the source location (name of the research data center, enclave, or provider);
+- how others can apply for access, and to whom;
+- approximate **cost** and the **time** it takes to obtain access;
+- any **minimum access period**, and restrictions such as required residency, physical location, access only from within a country or through a VPN;
+- the **project identifier** you used (for instance the research data center project number, or a project short code), so that others can request access to the same files;
+- how *you* obtained access, if that differs from how others would.
+
+Examples of such statements are in the template README and in the [examples for data availability statements](https://social-science-data-editors.github.io/guidance/Requested_information_dcas.html).
+
+#### Preservation
+
+State **how long the data will be preserved in the restricted-access location**, and by whom. If you know the preservation policy of the original data provider, describe it. Data under your own control must be preserved for at least five years following publication.
+
+The template README includes a statement for this purpose:
+
+> Confidential data used in this paper and not provided as part of the public replication package will be preserved for ___ years after publication, in accordance with journal policies.
+
+If the data cannot leave a secure enclave, the code and intermediate files should nevertheless be archived where the confidential data are kept. See [How can I ensure that the confidential data is preserved?](https://social-science-data-editors.github.io/guidance/FAQ/ensure-confidential-preservation.html).
+
+#### Affirmation of support for replication checks
+
+The README must affirm your commitment to support replication. The [AEA Data and Code Availability Policy](https://www.aeaweb.org/journals/data/data-code-policy) states that if providing the data publicly is not possible, authors must "(i) commit to preserving data and code for a period of no less than five years following publication of the manuscript, (ii) commit to providing reasonable assistance to requests for clarification and replication, (iii) make the code publicly available, and (iv) publicly document the source of the data, including appropriate contact information." For example:
+
+> The authors will preserve the data and code for at least five years following publication, and will provide reasonable assistance to requests for clarification and replication.
+
+#### Codebook
+
+Provide a **codebook** (data dictionary) for the data that are not provided: variable names, labels, and the meaning of values, as used by your code. You can include it in the package (list the file name in the README) or point to a public codebook. This matters most for data that cannot be distributed, because it is the only way for others to see what your code works with. See [sample codebooks](https://social-science-data-editors.github.io/guidance/Samples/sample-codebooks-for-data.html).
+
+#### Code and structure
+
+- Include **all code**, including the code that reads and processes the confidential data, and the code that produced any intermediate files you do provide (for instance, programs run inside the secure enclave that create the analysis files). See [Code to include](/prepare-code.qmd).
+- Keep the confidential and the public data in separate folders. See [Structure in the presence of confidential data](/prepare-structure.qmd#structure-in-the-presence-of-confidential-unpublished-data).
+- Say in the README which results can be reproduced without the confidential data, and from what (see [Partial reproduction](/prepare-readme.qmd#partial-reproduction)).
+- Consider providing synthetic or simulated data that let others run the code, even if the results are not meaningful (see [guidance on synthetic data](https://social-science-data-editors.github.io/guidance/Guidance/synthetic-fake-data-guidance.html)).
+
+#### Related pages
+
+- [Privately sharing restricted-access data with the AEA Data Editor](/sharing-restricted-data.qmd), if you can give the Data Editor access for the reproducibility check.
+- [Creating separate linked data archives](/creating-separate-data-deposit.qmd), if the data can be deposited elsewhere under a different license or with access controls.
+- [Ethics and IRB approval](/prepare-ethics.qmd), if the data are about people.
+:::
+
+## Ethics and IRB approval
+
+[`website/prepare-ethics.qmd`](/prepare-ethics.qmd)
+
+::: {.callout-note collapse="true" title="For agents: what to check (front matter `agent-checks`)"}
+- Signals that the paper uses data on people: surveys, experiments, interviews (including qualitative), field work, individual-level administrative or employment records, scraped personal data, PII-like variable names.
+- If so: the manuscript's title-page footnote names the ethics board/IRB, its home institution, and the protocol number, or states that the study was determined to be exempt (needs the manuscript).
+- The README is consistent with the approval: consent and IRB terms that restrict sharing are reflected in the data availability statement.
+- No unauthorized personal information in the files to be published.
+:::
+
+::: {.review-block}
+**Read this page if your paper reports on a survey, an experiment, interviews, field work, or otherwise uses data on people**, including individual-level administrative records or personal information collected from the web. As part of the reproducibility check, the Data Editor verifies how ethics approval is documented.
+
+#### In the manuscript: the title-page footnote
+
+If the data collection or use had ethics/IRB approval, provide the approval information **in the title-page footnote** of the manuscript, including
+
+- the **name and home institution** of the ethics board/IRB, and
+- the **protocol number**.
+
+If the study was reviewed and determined to be **exempt** from ethics approval, state so in the title-page footnote. If several boards were involved (for instance, at several co-authors' institutions, or in the country where the data were collected), list each.
+
+Mentioning the approval only in a cover letter, or in the README, is not sufficient: it must be in the title-page footnote of the manuscript. The [AEA's disclosure policy](https://www.aeaweb.org/journals/policies/disclosure-policy) describes other disclosures that go in the same footnote.
+
+#### In the replication package
+
+- The terms of the approval and of participants' consent often determine what data you may publish. Describe any resulting restrictions in the README's data availability statement, and see [When some data cannot be provided](/prepare-data-not-provided.qmd).
+- Do not include personal information (PII) that your approval does not allow you to publish. Before uploading, scan your data for PII (see the [caveats on uploading](/deposit-aea-upload.qmd#some-important-caveats-and-tips)).
+- For experiments and surveys, include the instruments: questionnaires, instructions, stimuli, and the code that runs the experiment (see [Code to include](/prepare-code.qmd)).
+- For randomized controlled trials, see [Aligning the AEA RCT Registry and the AEA Data and Code Repository](/faq/rct-registry-alignment.qmd).
+:::
+
+## Step 3 - Submit
+
+[`website/step-3.qmd`](/step-3.qmd)
+
+::: {.callout-note collapse="true" title="For agents: what to check (front matter `agent-checks`)"}
+- The Data and Code Availability Form is submitted with the manuscript files.
+- The manuscript cites all data in its reference list, and cites the replication package in the text (needs the manuscript).
+- If the paper uses data on people: ethics/IRB approval or exemption in the title-page footnote (needs the manuscript).
+:::
+
+::: {.review-block}
+Once your replication package is deposited, submit the manuscript native files together with the [Data and Code Availability Form](https://www.aeaweb.org/journals/forms/data-code-availability), as instructed by your journal (for example, the [AER guidelines](https://www.aeaweb.org/journals/aer/submissions/accepted-articles/styleguide)). Verification checks start only once these materials have been received by the editorial office.
+
+#### What the manuscript must contain
+
+The Data Editor also checks the manuscript. Before submitting, make sure that
+
+- [ ] **all data are cited** in the manuscript's reference list, not only in the README: see [Data citations](/prepare-data-citations.qmd);
+- [ ] your **replication package is cited** in the text, ideally where you first mention the data you collected: see [Citing your deposit](/deposit-aea-submit.qmd#citing-your-deposit);
+- [ ] if the paper uses data on people, the **ethics/IRB approval** (board, home institution, protocol number) or exemption is stated **in the title-page footnote**: see [Ethics and IRB approval](/prepare-ethics.qmd).
+
+#### After you submit
+
+- [What to expect next](/next.qmd): the reproducibility check and the replication report.
+- [Revisions after the Data Editor's report](/submit-revisions.qmd): updating the deposit, describing changes to the manuscript, and confirming changes at the proof stage.
+
+[**Go to the AEA journals' submission pages** »](https://www.aeaweb.org/journals){.btn .btn-outline-primary}
+:::
+
+## Revisions after the Data Editor's report
+
+[`website/submit-revisions.qmd`](/submit-revisions.qmd)
+
+::: {.callout-note collapse="true" title="For agents: what to check (front matter `agent-checks`)"}
+- Every action item in the Data Editor's report is addressed in the deposit or the manuscript.
+- Changes to the manuscript (other than citations or bibliography) are described in a response letter to the Editor and the Data Editor, with their impact on key estimates.
+- The updated deposit is re-submitted on openICPSR.
+:::
+
+::: {.review-block}
+The Data Editor's report lists **action items**, separately for the manuscript and for the replication package (the openICPSR deposit), marked as required or suggested. See [Guidance on testing replicability](/reproducibility-checks.qmd) for what the possible outcomes mean.
+
+#### Updating the replication package
+
+Make all changes in the existing openICPSR deposit (do not create a new one), then [re-submit it](/deposit-aea-submit.qmd#submitting-to-the-data-editor). If you cannot upload or edit files, see [this FAQ](/faq/modify-repository-locked.qmd).
+
+#### Changes to the manuscript: response letter
+
+If you make changes to the manuscript other than to citations or the bibliography, describe in a **response letter to the Editor and the Data Editor** any deviations from the conditionally accepted version, as approved by the Editor, and their impact, in particular on key estimates or outcomes. Briefly describe the changes made to the replication package as well.
+
+#### At the proof stage
+
+When returning proofs, **confirm that all requested changes to the replication package**, as listed in the action items for the openICPSR deposit, **have been completed**. The DOI of your replication package is assigned when it is published; see [this FAQ](/faq/doi-openicpsr-deposit.qmd) for how to cite it before then.
+:::
+
+# Text added to existing pages
+
+## Using an AI assistant
+
+[`website/agents.qmd`](/agents.qmd)
+
+::: {.review-block}
+| `references/code-checklist.md`, `readme.md`, `manuscript.md` | Always: the [checklist for preparing code](/preparing-replication-package.qmd), [README requirements](/prepare-readme.qmd), and [what the manuscript must contain](/step-3.qmd). |
+| `references/template-readme.md` | When checking or drafting README text: a bundled copy of the [template README](https://social-science-data-editors.github.io/template_README/) (CC BY-NC 4.0). |
+:::
+
+::: {.review-block}
+| `references/restricted-data.md`, `separate-deposits.md`, `licensing.md` | [Data that cannot be provided](/prepare-data-not-provided.qmd), separate deposits, licenses. |
+:::
+
+## Guidance by the AEA Data Editor
+
+[`website/index.qmd`](/index.qmd)
+
+::: {.review-block}
+[**Submit**](/step-3.qmd){.stretched-link}
+:::
+
+## Code to include
+
+[`website/prepare-code.qmd`](/prepare-code.qmd)
+
+::: {.callout-note collapse="true" title="For agents: what to check (front matter `agent-checks`)"}
+- Code for every step: reading raw data, cleaning, analysis, every table and figure, maps, surveys and experiments, data anonymization.
+- Every function or module called is included or installed; every input file read is provided or created by included code (including code run in an enclave or in other software).
+- Compiled code has source and build instructions (compiler, version, flags, Makefile).
+- Steps run on cloud platforms or web services: platform listed in the README, code included, outputs deposited.
+- No manual steps beyond setting a root path; no numbers or tables entered or edited by hand.
+:::
+
+::: {.review-block}
+
+::: {#complete-runnable-code .callout-note collapse="true" icon=false title="Complete, runnable code"}
+The code must run as provided, on another computer. Before depositing, check that
+
+- [ ] every **function, script, or module that your code calls** is included or installed by the code: MATLAB functions in their own `.m` files, R helper scripts that are `source()`d, Python modules, Stata programs in `.ado` files;
+- [ ] every **input file that your code reads is either provided or created by code in the package**. If an intermediate file (for instance a `.dta`, `.mat`, or `.csv` file) was created by a program that is not in the package, add that program, including programs that were run inside a secure enclave or in a different software (for instance, SAS code that creates Stata files from confidential data);
+- [ ] **compiled code** (Fortran, C, C++, ...) comes with its source code and **build instructions**: the compiler and its version, compilation flags, and ideally a `Makefile` or build script. See also [Considering the replicator](/prepare-replicator.qmd) on free compilers;
+- [ ] the code runs from start to finish **without errors** in a fresh environment (see [Considering the replicator](/prepare-replicator.qmd#re-run-your-replication-package)).
+:::
+
+::: {#cloud-platforms .callout-note collapse="true" icon=false title="Code run on cloud platforms or web services"}
+Some steps may be run on platforms that are not part of the package: Google Earth Engine, cloud notebooks, web APIs, or online survey tools. These platforms change, and may disappear. Therefore
+
+- [ ] list each such platform in the README's **computational requirements**, including any account, registration, or cost needed to use it;
+- [ ] include **all code that was run on the platform** in the replication package (for instance, Earth Engine scripts), even if it cannot be run elsewhere;
+- [ ] deposit the **outputs** of those steps (the data your other code reads) in a trusted repository, so that the remaining steps can be reproduced without the platform (see [Where the data must be](/prepare-structure.qmd#where-the-data-must-be));
+- [ ] say in the README which results can be reproduced without the platform (see [Partial reproduction](/prepare-readme.qmd#partial-reproduction)).
+:::
+:::
+
+## Writing the README
+
+[`website/prepare-readme.qmd`](/prepare-readme.qmd)
+
+::: {.callout-note collapse="true" title="For agents: what to check (front matter `agent-checks`)"}
+- One README at the root, in PDF, TXT, or Markdown (a DOCX, RTF, or LaTeX source may accompany it, not replace it); no README information delegated to separate documents; no unfinished notes.
+- Every required element of the template README is present and specific (software versions, hardware, runtime, storage, seeds).
+- Instructions match what the package can do: if some results need data that are not provided, the README says which results can be reproduced, from what.
+- Expected numerical discrepancies (randomness, solver tolerance, hardware) are documented.
+- The list of tables and programs covers every table, figure, and in-text number not taken from a table, and names programs that exist.
+:::
+
+::: {.review-block}
+#### One README, in an accepted format
+:::
+
+::: {.review-block}
+- Provide **one README**, as part of your replication package, **ideally in the root directory.**
+- The README must be in a format that is easily readable online: **PDF, plain text (TXT), or Markdown**. You can additionally provide a Word, RTF, or LaTeX source for the README, but these do not replace the PDF, TXT, or Markdown version.
+- All the required information goes **into the README itself**. Do not distribute it across separate documents (for instance, a separate "Data Availability Statement" file); if you have such documents, merge them into the README.
+- The README describes the final package. Remove notes to yourself or co-authors, and placeholders.
+
+#### If some data are not provided
+
+If some data used in the paper are not part of the replication package (confidential, licensed, or too large), the README must include additional information on access, preservation, support for replication checks, and documentation. See [When some data cannot be provided](/prepare-data-not-provided.qmd).
+
+#### Partial reproduction {#partial-reproduction}
+
+If some results cannot be reproduced from the provided materials alone (for instance, because raw data are confidential, or because a step was run on a platform others cannot use), the instructions must say so precisely:
+
+- which tables, figures, and numbers can be reproduced with the materials in the package, and starting from which (intermediate) data;
+- which steps require data or platforms that are not provided, and how a replicator who obtains access would run them.
+
+Do not write "to reproduce all results, run `main`" if that is only true for someone with access to data that are not in the package.
+
+#### Expected discrepancies {#expected-discrepancies}
+
+If results can legitimately differ from those in the manuscript when the code is re-run (for instance, because of randomness that cannot be fully controlled, numerical tolerances of solvers, parallel computation, or differences in hardware or software versions), say so in the README: which results are affected, why, and by how much they may differ. Set seeds wherever possible (see the template README's section on controlled randomness). Discrepancies that are not explained will be reported in the Data Editor's report, and you will be asked to fix the code or explain them.
+:::
+
+## Structure of a replication package
+
+[`website/prepare-structure.qmd`](/prepare-structure.qmd)
+
+::: {.callout-note collapse="true" title="For agents: what to check (front matter `agent-checks`)"}
+- Data and code in separate folders; confidential and public data in separate folders.
+- No ZIP files in the deposit unless there are more than 1,000 files; no clutter (__MACOSX, .DS_Store, .Rhistory, editor or tool files).
+- Data provided or to be downloaded are in a trusted repository, not on personal websites, Dropbox, Google Drive, or computing platforms; links work.
+:::
+
+::: {.review-block}
+
+::: {#where-the-data-must-be .callout-note collapse="true" icon=false title="Where the data must be"}
+Data that you provide, or that replicators are told to download, must be **preserved in a trusted repository**: your replication package itself, a separate deposit in a [trusted repository](https://social-science-data-editors.github.io/guidance/Requested_information_hosting.html), or the archive of the original data provider.
+
+- Personal or lab websites, Dropbox, Google Drive, OneDrive, GitHub repositories (without an archived release), and computing platforms such as Google Earth Engine are **not** trusted repositories: their content can change or disappear. Data you obtained or created there must be deposited in a trusted repository, if the license allows it (see [Creating a separate data deposit](/creating-separate-data-deposit.qmd)).
+- For data from third-party sources, check that the links in the README still work, and record when you accessed the data. If a source is not persistent and you are allowed to redistribute the data, deposit a copy.
+- Very large data (for instance, terabytes of processed rasters) can be deposited at repositories that accept them, sometimes after requesting a larger quota; code can then download them through the repository's API. See [Repository-specific guidance](/other-repos-specific.qmd).
+:::
+:::
+
+## What goes into a replication package
+
+[`website/preparing-for-data-deposit.qmd`](/preparing-for-data-deposit.qmd)
+
+::: {.review-block}
+- [**When some data cannot be provided**](/prepare-data-not-provided.qmd): *If applicable.* Access, preservation, support for replication checks, and codebooks for confidential, licensed, or very large data.
+- [**Ethics and IRB approval**](/prepare-ethics.qmd): *If applicable.* Data on people: the title-page footnote, and consequences for the package.
+:::
+
+# Agent skill: additions to SKILL.md
+
+Lines added or rewritten in `SKILL.md` (shown as source; the full file is in `skills/aea-replication-package/`).
+
+```markdown
+- One README in PDF, TXT, or Markdown (DOCX/RTF/LaTeX only as an additional source)? README information spread over separate documents (e.g. a separate data availability statement)?
+- Do the instructions claim more than the package can do ("run main to reproduce all results" when some data are not provided)? Are expected numerical discrepancies documented?
+- Every function, script, or module the code calls (MATLAB functions, `source()`d R files, Python modules, Stata programs) is present or installed.
+- Every input file the code reads is either provided or created by a program in the package (including intermediate `.dta`/`.mat`/`.csv` files made in an enclave or in other software, e.g. SAS).
+- Compiled code (Fortran, C, C++): source, compiler and version, build instructions or `Makefile`.
+- Steps run on cloud platforms or web services (Google Earth Engine, cloud notebooks, APIs, survey platforms): listed as requirements? their code included? their outputs deposited?
+- Hidden files anywhere in the tree (`find . -name '.*' -type f`): `.Rhistory`, `.DS_Store`, tool folders such as `.github/` or AI-assistant instruction files.
+- Data downloaded by the replicator from elsewhere (DOIs, URLs, APIs), and manual download or unzip steps. Is each location a trusted repository or the provider's archive (not a personal website, Dropbox, Google Drive, GitHub without an archived release, or a computing platform)? Do the links look current?
+- Data on people (surveys, experiments, interviews, field work, individual-level records): ethics/IRB approval must be in the manuscript's title-page footnote.
+- Possible personal information (PII) in data the authors will publish: check only variable names (the header line of CSV files; variable lists in codebooks or code) for names, addresses, birth dates, IDs, phone numbers, e-mails, exact coordinates. Do not read data rows. If the data are not present, report PII as "cannot tell", not as "none found".
+Always load `references/code-checklist.md` (the AEA checklist), `references/readme.md` (README requirements), and `references/manuscript.md` (what the manuscript must contain). Load `references/template-readme.md` (the template README, with instructions and examples for each section) when you check README content in detail or draft README text. Then load only what applies. **Every reference starts with a "What to check" list: apply all of it**, and read the sections it points to before reporting on them.
+| Data not in the package: restricted, confidential, licensed, proprietary, too large, on a server or in an enclave, or withheld via `.sivacorignore` | `references/restricted-data.md` (access, preservation, affirmation of support, codebook) and `references/package-structure.md` |
+**Restricted data**: the README must still let a replicator get the data and run the code: access (who, how, cost, time, minimum access period, restrictions, project identifier), how long the data are preserved in the restricted-access location, an affirmation of support for replication checks (AEA policy: preserve data and code at least five years, provide reasonable assistance), a codebook, and which results can be reproduced without the data. When code can run only inside an enclave or on a secure server, steps 2-4 of the checklist still apply but rank as "recommended", unless the Data Editor asked for them; Step 5 is not possible, and the author says so when submitting.
+**Severity**, as in the Data Editor's reports: README and data documentation (data availability, access, preservation, citations, codebooks), missing code or data-preparation code, and data outside trusted repositories are "must fix". Checklist steps 1-4 (main file, paths, dependencies, displays) are "must fix" only if they would stop the code from running on another computer (an absolute path to the author's drive, a package that is used but never installed) or the Data Editor asked for them; otherwise "recommended". A missing license is "recommended". Do not rank speculation: if evidence is indirect (garbled PDF text, absent data), say "cannot tell".
+
+**Always end the report with two checklists for the author** to complete themselves, since you cannot see these:
+
+- *Manuscript*: all data cited in the reference list; the replication package cited in the text; if data on people, ethics/IRB approval (board, home institution, protocol number) or exemption in the title-page footnote; changes since conditional acceptance described in a response letter.
+- *Deposit (openICPSR)*: title "Data and Code for: *title of paper*"; authors and affiliations in the same order as the manuscript; no ZIP files visible; README in PDF, TXT, or Markdown; metadata fields marked "suggested" filled in; no restricted data or unauthorized PII uploaded.
+
+```

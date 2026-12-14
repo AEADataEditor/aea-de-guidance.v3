@@ -70,7 +70,7 @@ Provide metadata and upload the replication package. The same deposit serves ver
 ::: {.g-col-12 .g-col-md-4 .de-tile}
 ![](/images/noun_three_2010367.png){.de-tile-icon fig-alt="Number 3"}
 
-[**Submit**](https://www.aeaweb.org/journals/){.stretched-link}
+[**Submit**](/step-3.qmd){.stretched-link}
 
 Send the Data and Code Availability Form with your manuscript files, as instructed by your journal. Verification starts once these are received.
 :::

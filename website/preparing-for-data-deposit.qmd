@@ -11,6 +11,8 @@ This page and the pages below describe **what goes into a replication package**:
 - [**Code to include**](/prepare-code.qmd): All code, from raw data to tables and figures, in native form, with no manual steps.
 - [**Structure of a replication package**](/prepare-structure.qmd): Directory layout, more than 1,000 files, confidential data, separate data deposits.
 - [**Considering the replicator**](/prepare-replicator.qmd): What you can and cannot assume about the person running your code, and re-running it yourself.
+- [**When some data cannot be provided**](/prepare-data-not-provided.qmd): *If applicable.* Access, preservation, support for replication checks, and codebooks for confidential, licensed, or very large data.
+- [**Ethics and IRB approval**](/prepare-ethics.qmd): *If applicable.* Data on people: the title-page footnote, and consequences for the package.
 :::
 
 ### Choosing a license

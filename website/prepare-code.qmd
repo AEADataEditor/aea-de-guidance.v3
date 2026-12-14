@@ -1,6 +1,12 @@
 ---
 title: "Code to include"
 description: "All code, from raw data to tables and figures, in native form, with no manual steps."
+agent-checks:
+  - "Code for every step: reading raw data, cleaning, analysis, every table and figure, maps, surveys and experiments, data anonymization."
+  - "Every function or module called is included or installed; every input file read is provided or created by included code (including code run in an enclave or in other software)."
+  - "Compiled code has source and build instructions (compiler, version, flags, Makefile)."
+  - "Steps run on cloud platforms or web services: platform listed in the README, code included, outputs deposited."
+  - "No manual steps beyond setting a root path; no numbers or tables entered or edited by hand."
 ---
 
 [◀ Back to What goes into a replication package](/preparing-for-data-deposit.qmd)
@@ -40,4 +46,22 @@ The replication package should reproduce the tables and figures, as well as any 
 > The only exception to this rule is a single change to set a small number of program and data directory paths.
 
 While running a small number of distinct programs separately  is acceptable (in some cases even desirable), it is **not acceptable** to require replicators to manually enter numbers, or configure parameter files, in order to reproduce the tables and figures in the paper. Nevertheless, it should be clear from the manuscript and the code how a replicator might deviate from the tables and figures in the paper. 
+:::
+
+::: {#complete-runnable-code .callout-note collapse="true" icon=false title="Complete, runnable code"}
+The code must run as provided, on another computer. Before depositing, check that
+
+- [ ] every **function, script, or module that your code calls** is included or installed by the code: MATLAB functions in their own `.m` files, R helper scripts that are `source()`d, Python modules, Stata programs in `.ado` files;
+- [ ] every **input file that your code reads is either provided or created by code in the package**. If an intermediate file (for instance a `.dta`, `.mat`, or `.csv` file) was created by a program that is not in the package, add that program, including programs that were run inside a secure enclave or in a different software (for instance, SAS code that creates Stata files from confidential data);
+- [ ] **compiled code** (Fortran, C, C++, ...) comes with its source code and **build instructions**: the compiler and its version, compilation flags, and ideally a `Makefile` or build script. See also [Considering the replicator](/prepare-replicator.qmd) on free compilers;
+- [ ] the code runs from start to finish **without errors** in a fresh environment (see [Considering the replicator](/prepare-replicator.qmd#re-run-your-replication-package)).
+:::
+
+::: {#cloud-platforms .callout-note collapse="true" icon=false title="Code run on cloud platforms or web services"}
+Some steps may be run on platforms that are not part of the package: Google Earth Engine, cloud notebooks, web APIs, or online survey tools. These platforms change, and may disappear. Therefore
+
+- [ ] list each such platform in the README's **computational requirements**, including any account, registration, or cost needed to use it;
+- [ ] include **all code that was run on the platform** in the replication package (for instance, Earth Engine scripts), even if it cannot be run elsewhere;
+- [ ] deposit the **outputs** of those steps (the data your other code reads) in a trusted repository, so that the remaining steps can be reproduced without the platform (see [Where the data must be](/prepare-structure.qmd#where-the-data-must-be));
+- [ ] say in the README which results can be reproduced without the platform (see [Partial reproduction](/prepare-readme.qmd#partial-reproduction)).
 :::

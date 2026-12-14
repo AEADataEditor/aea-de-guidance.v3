@@ -1,0 +1,63 @@
+---
+title: "When some data cannot be provided"
+description: "Confidential, licensed, or very large data: what the README must say about access, preservation, support for replication checks, and documentation."
+agent-checks:
+  - "For each dataset not in the package: who provides it, how to apply, cost, time to obtain access, minimum access period, restrictions (residency, location, VPN), and the project identifier the authors used."
+  - "How long the data will be preserved in the restricted-access location, by whom, and the provider's preservation policy if known."
+  - "An affirmation that the authors will preserve data and code for at least five years after publication and provide reasonable assistance for replication checks."
+  - "A codebook or data dictionary for the data that are not provided."
+  - "Code that reads and processes the data that are not provided is included."
+  - "The README says which results can be reproduced without these data, and from what."
+---
+
+[◀ Back to What goes into a replication package](/preparing-for-data-deposit.qmd)
+
+**Read this page if some of the data used in your paper are not part of your public replication package**: confidential or restricted-access data (administrative records, data in a research data center or other secure enclave), licensed or purchased data you may not redistribute, data collected under consent terms that do not allow publication, or data too large to deposit.
+
+Not providing the data does not mean not documenting them. A replicator, and the Data Editor, must still be able to understand what the data are, obtain them under the same conditions as you did, and run your code on them. The [template README](https://social-science-data-editors.github.io/template_README/) has a section for each of the items below.
+
+## Access: how others can obtain the data
+
+For each dataset that is not provided, the README's data availability statement must describe:
+
+- who provides the data, and the source location (name of the research data center, enclave, or provider);
+- how others can apply for access, and to whom;
+- approximate **cost** and the **time** it takes to obtain access;
+- any **minimum access period**, and restrictions such as required residency, physical location, access only from within a country or through a VPN;
+- the **project identifier** you used (for instance the research data center project number, or a project short code), so that others can request access to the same files;
+- how *you* obtained access, if that differs from how others would.
+
+Examples of such statements are in the template README and in the [examples for data availability statements](https://social-science-data-editors.github.io/guidance/Requested_information_dcas.html).
+
+## Preservation
+
+State **how long the data will be preserved in the restricted-access location**, and by whom. If you know the preservation policy of the original data provider, describe it. Data under your own control must be preserved for at least five years following publication.
+
+The template README includes a statement for this purpose:
+
+> Confidential data used in this paper and not provided as part of the public replication package will be preserved for ___ years after publication, in accordance with journal policies.
+
+If the data cannot leave a secure enclave, the code and intermediate files should nevertheless be archived where the confidential data are kept. See [How can I ensure that the confidential data is preserved?](https://social-science-data-editors.github.io/guidance/FAQ/ensure-confidential-preservation.html).
+
+## Affirmation of support for replication checks
+
+The README must affirm your commitment to support replication. The [AEA Data and Code Availability Policy](https://www.aeaweb.org/journals/data/data-code-policy) states that if providing the data publicly is not possible, authors must "(i) commit to preserving data and code for a period of no less than five years following publication of the manuscript, (ii) commit to providing reasonable assistance to requests for clarification and replication, (iii) make the code publicly available, and (iv) publicly document the source of the data, including appropriate contact information." For example:
+
+> The authors will preserve the data and code for at least five years following publication, and will provide reasonable assistance to requests for clarification and replication.
+
+## Codebook
+
+Provide a **codebook** (data dictionary) for the data that are not provided: variable names, labels, and the meaning of values, as used by your code. You can include it in the package (list the file name in the README) or point to a public codebook. This matters most for data that cannot be distributed, because it is the only way for others to see what your code works with. See [sample codebooks](https://social-science-data-editors.github.io/guidance/Samples/sample-codebooks-for-data.html).
+
+## Code and structure
+
+- Include **all code**, including the code that reads and processes the confidential data, and the code that produced any intermediate files you do provide (for instance, programs run inside the secure enclave that create the analysis files). See [Code to include](/prepare-code.qmd).
+- Keep the confidential and the public data in separate folders. See [Structure in the presence of confidential data](/prepare-structure.qmd#structure-in-the-presence-of-confidential-unpublished-data).
+- Say in the README which results can be reproduced without the confidential data, and from what (see [Partial reproduction](/prepare-readme.qmd#partial-reproduction)).
+- Consider providing synthetic or simulated data that let others run the code, even if the results are not meaningful (see [guidance on synthetic data](https://social-science-data-editors.github.io/guidance/Guidance/synthetic-fake-data-guidance.html)).
+
+## Related pages
+
+- [Privately sharing restricted-access data with the AEA Data Editor](/sharing-restricted-data.qmd), if you can give the Data Editor access for the reproducibility check.
+- [Creating separate linked data archives](/creating-separate-data-deposit.qmd), if the data can be deposited elsewhere under a different license or with access controls.
+- [Ethics and IRB approval](/prepare-ethics.qmd), if the data are about people.

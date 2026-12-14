@@ -1,0 +1,31 @@
+---
+title: "Ethics and IRB approval"
+description: "When data are about people: ethics/IRB approval or exemption in the title-page footnote, and its consequences for the replication package."
+agent-checks:
+  - "Signals that the paper uses data on people: surveys, experiments, interviews (including qualitative), field work, individual-level administrative or employment records, scraped personal data, PII-like variable names."
+  - "If so: the manuscript's title-page footnote names the ethics board/IRB, its home institution, and the protocol number, or states that the study was determined to be exempt (needs the manuscript)."
+  - "The README is consistent with the approval: consent and IRB terms that restrict sharing are reflected in the data availability statement."
+  - "No unauthorized personal information in the files to be published."
+---
+
+[◀ Back to What goes into a replication package](/preparing-for-data-deposit.qmd)
+
+**Read this page if your paper reports on a survey, an experiment, interviews, field work, or otherwise uses data on people**, including individual-level administrative records or personal information collected from the web. As part of the reproducibility check, the Data Editor verifies how ethics approval is documented.
+
+## In the manuscript: the title-page footnote
+
+If the data collection or use had ethics/IRB approval, provide the approval information **in the title-page footnote** of the manuscript, including
+
+- the **name and home institution** of the ethics board/IRB, and
+- the **protocol number**.
+
+If the study was reviewed and determined to be **exempt** from ethics approval, state so in the title-page footnote. If several boards were involved (for instance, at several co-authors' institutions, or in the country where the data were collected), list each.
+
+Mentioning the approval only in a cover letter, or in the README, is not sufficient: it must be in the title-page footnote of the manuscript. The [AEA's disclosure policy](https://www.aeaweb.org/journals/policies/disclosure-policy) describes other disclosures that go in the same footnote.
+
+## In the replication package
+
+- The terms of the approval and of participants' consent often determine what data you may publish. Describe any resulting restrictions in the README's data availability statement, and see [When some data cannot be provided](/prepare-data-not-provided.qmd).
+- Do not include personal information (PII) that your approval does not allow you to publish. Before uploading, scan your data for PII (see the [caveats on uploading](/deposit-aea-upload.qmd#some-important-caveats-and-tips)).
+- For experiments and surveys, include the instruments: questionnaires, instructions, stimuli, and the code that runs the experiment (see [Code to include](/prepare-code.qmd)).
+- For randomized controlled trials, see [Aligning the AEA RCT Registry and the AEA Data and Code Repository](/faq/rct-registry-alignment.qmd).

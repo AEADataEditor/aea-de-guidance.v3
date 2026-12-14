@@ -63,6 +63,8 @@ website:
               - prepare-code.qmd
               - prepare-structure.qmd
               - prepare-replicator.qmd
+              - prepare-data-not-provided.qmd
+              - prepare-ethics.qmd
           - section: "Preparing your code for computational verification"
             href: preparing-replication-package.qmd
             contents:
@@ -103,8 +105,10 @@ website:
               - other-repos-metadata.qmd
               - other-repos-specific.qmd
               - other-repos-publishing.qmd
-      - text: "Step 3 - Submit"
-        href: https://www.aeaweb.org/journals
+      - section: "Step 3 - Submit"
+        href: step-3.qmd
+        contents:
+          - submit-revisions.qmd
       - preparing-for-pandp.qmd
       - section: "Guidance on testing replicability of code"
         contents:

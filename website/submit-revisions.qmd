@@ -1,0 +1,24 @@
+---
+title: "Revisions after the Data Editor's report"
+description: "Updating the deposit, describing manuscript changes in a response letter, and confirming changes at the proof stage."
+agent-checks:
+  - "Every action item in the Data Editor's report is addressed in the deposit or the manuscript."
+  - "Changes to the manuscript (other than citations or bibliography) are described in a response letter to the Editor and the Data Editor, with their impact on key estimates."
+  - "The updated deposit is re-submitted on openICPSR."
+---
+
+[◀ Back to Step 3 - Submit](/step-3.qmd)
+
+The Data Editor's report lists **action items**, separately for the manuscript and for the replication package (the openICPSR deposit), marked as required or suggested. See [Guidance on testing replicability](/reproducibility-checks.qmd) for what the possible outcomes mean.
+
+## Updating the replication package
+
+Make all changes in the existing openICPSR deposit (do not create a new one), then [re-submit it](/deposit-aea-submit.qmd#submitting-to-the-data-editor). If you cannot upload or edit files, see [this FAQ](/faq/modify-repository-locked.qmd).
+
+## Changes to the manuscript: response letter
+
+If you make changes to the manuscript other than to citations or the bibliography, describe in a **response letter to the Editor and the Data Editor** any deviations from the conditionally accepted version, as approved by the Editor, and their impact, in particular on key estimates or outcomes. Briefly describe the changes made to the replication package as well.
+
+## At the proof stage
+
+When returning proofs, **confirm that all requested changes to the replication package**, as listed in the action items for the openICPSR deposit, **have been completed**. The DOI of your replication package is assigned when it is published; see [this FAQ](/faq/doi-openicpsr-deposit.qmd) for how to cite it before then.

@@ -29,6 +29,8 @@ From the package root, collect these signals; they decide what to load next. Run
 
 - Present at the root? Which required sections are present: data availability and provenance (with statement about rights), dataset list, computational requirements (software and versions, packages, controlled randomness, memory, storage, runtime), description of programs, instructions to replicators, list of tables and programs, references.
 - Sections that are present but thin count as missing: runtime without hardware, "any modern Stata", a dataset list without file names.
+- One README in PDF, TXT, or Markdown (DOCX/RTF/LaTeX only as an additional source)? README information spread over separate documents (e.g. a separate data availability statement)?
+- Do the instructions claim more than the package can do ("run main to reproduce all results" when some data are not provided)? Are expected numerical discrepancies documented?
 
 **Cross-checks** (these find the most concrete problems):
 
@@ -37,6 +39,8 @@ From the package root, collect these signals; they decide what to load next. Run
 - Programs the README's "list of tables and programs" names against the program files present and the calls in the main file.
 - Tables and figures in the manuscript against that list: **ask the author for the manuscript (PDF)**; it is also where data citations must appear.
 - Every user-written command used in the code (`reghdfe`, `esttab`, `ivreg2`, ...) against an install step.
+- Every function, script, or module the code calls (MATLAB functions, `source()`d R files, Python modules, Stata programs) is present or installed.
+- Every input file the code reads is either provided or created by a program in the package (including intermediate `.dta`/`.mat`/`.csv` files made in an enclave or in other software, e.g. SAS).
 
 **Code**
 
@@ -46,20 +50,24 @@ From the package root, collect these signals; they decide what to load next. Run
 - Dependencies: `ssc install`/`net install` (also commented out), an `ado/` folder, `library()`/`install.packages()`, `renv.lock`, Python imports without a requirements file, commercial or custom software.
 - Outputs: tables and figures written to files (`graph export`, `esttab`, `ggsave`, `savefig`, ...)? Output folder already filled with the authors' results? Tables assembled by hand (Excel workbooks, hand-edited `.tex`)?
 - Code files that are empty or contain only whitespace (also check for old-Mac `\r` line endings: `tr '\r' '\n'`).
+- Compiled code (Fortran, C, C++): source, compiler and version, build instructions or `Makefile`.
+- Steps run on cloud platforms or web services (Google Earth Engine, cloud notebooks, APIs, survey platforms): listed as requirements? their code included? their outputs deposited?
 
 **Data and hygiene**
 
 - Data files and sizes; files over 100 MB and over 2 GB; zero-byte or tiny files (likely placeholders: "cannot tell", ask).
 - Duplicates (`find . -type f -exec md5sum {} + | sort | uniq -w32 -D`), `__MACOSX`, `.DS_Store`, `.Rhistory`, editor backups, large log files.
+- Hidden files anywhere in the tree (`find . -name '.*' -type f`): `.Rhistory`, `.DS_Store`, tool folders such as `.github/` or AI-assistant instruction files.
 - Anything the README or code calls restricted, confidential, proprietary, licensed, "not included", "available on request", or that sits on a server or in an enclave; well-known restricted sources (RDC/FSRDC, national statistical offices' registers, IPUMS restricted, PSID restricted, Compustat, CRSP, WRDS, Bloomberg, Orbis, administrative data).
-- Data downloaded by the replicator from elsewhere (DOIs, URLs, APIs), and manual download or unzip steps.
-- Possible personal information (PII) in data the authors will publish: check only variable names (the header line of CSV files; variable lists in codebooks or code) for names, addresses, birth dates, IDs, phone numbers, e-mails, exact coordinates. Do not read data rows.
+- Data downloaded by the replicator from elsewhere (DOIs, URLs, APIs), and manual download or unzip steps. Is each location a trusted repository or the provider's archive (not a personal website, Dropbox, Google Drive, GitHub without an archived release, or a computing platform)? Do the links look current?
+- Data on people (surveys, experiments, interviews, field work, individual-level records): ethics/IRB approval must be in the manuscript's title-page footnote.
+- Possible personal information (PII) in data the authors will publish: check only variable names (the header line of CSV files; variable lists in codebooks or code) for names, addresses, birth dates, IDs, phone numbers, e-mails, exact coordinates. Do not read data rows. If the data are not present, report PII as "cannot tell", not as "none found".
 
 **Context**: stage (preparing, conditionally accepted, revising after a report), journal (P&P?), repository and deposit title, whether restricted data can be shared privately with the Data Editor, and the manuscript. **Ask the author for what you cannot infer, in one short message, before section 2**; if they cannot answer, assume "conditionally accepted, depositing at openICPSR; deposit title and metadata not yet checked", say so, and continue.
 
 ## 2. Load references by condition
 
-Always load `references/code-checklist.md` (the AEA checklist) and `references/readme.md` (README requirements). Then load only what applies, and **read each file you load in full**: the details are what you report against.
+Always load `references/code-checklist.md` (the AEA checklist), `references/readme.md` (README requirements), and `references/manuscript.md` (what the manuscript must contain). Load `references/template-readme.md` (the template README, with instructions and examples for each section) when you check README content in detail or draft README text. Then load only what applies. **Every reference starts with a "What to check" list: apply all of it**, and read the sections it points to before reporting on them.
 
 | If the survey shows ... | Load |
 |---|---|
@@ -71,7 +79,7 @@ Always load `references/code-checklist.md` (the AEA checklist) and `references/r
 | User-written Stata packages (even if installs are commented out), R or Python packages without a lock file, custom or commercial software | `references/dependencies.md` |
 | Displays only shown on screen; an output folder that already holds the authors' results (except in SIVACOR output) | `references/displays.md` |
 | Package ready to test; SIVACOR output; questions about SIVACOR, Docker, containers, or what to submit after testing | `references/testing.md` |
-| Restricted, confidential, licensed, or proprietary data; data on a server or in an enclave; files withheld via `.sivacorignore` | `references/restricted-data.md` and `references/package-structure.md` (layout and preservation for confidential data) |
+| Data not in the package: restricted, confidential, licensed, proprietary, too large, on a server or in an enclave, or withheld via `.sivacorignore` | `references/restricted-data.md` (access, preservation, affirmation of support, codebook) and `references/package-structure.md` |
 | Data from other deposits (DOIs) the replicator must download; restricted data deposited elsewhere (e.g. ICPSR restricted, PSID); data with their own license or independent value; DataLumos | `references/separate-deposits.md` |
 | The package redistributes data the authors did not create; the LICENSE file is missing, or named differently than the README says, or the author wants a non-default license | `references/licensing.md` |
 | Stage is conditional acceptance or later; deposit title or metadata in question; changing a deposit at openICPSR | `references/deposit-openicpsr.md` |
@@ -81,13 +89,20 @@ Always load `references/code-checklist.md` (the AEA checklist) and `references/r
 
 Notices in the references that address website readers ("pilot project", "you should only be seeing this page if you were asked by the Data Editor") do not limit your review.
 
-**Restricted data**: the README must still let a replicator get the data and run the code. Check for the access procedure (who to contact, cost, time to access), where and for how long the data are preserved, a codebook or variable list, which results can be reproduced without the data, and whether the data can be shared privately with the Data Editor. When code can run only inside an enclave or on a secure server, steps 2-4 of the checklist still apply but rank as "recommended", unless the Data Editor asked for them; Step 5 is not possible, and the author says so when submitting.
+**Restricted data**: the README must still let a replicator get the data and run the code: access (who, how, cost, time, minimum access period, restrictions, project identifier), how long the data are preserved in the restricted-access location, an affirmation of support for replication checks (AEA policy: preserve data and code at least five years, provide reasonable assistance), a codebook, and which results can be reproduced without the data. When code can run only inside an enclave or on a secure server, steps 2-4 of the checklist still apply but rank as "recommended", unless the Data Editor asked for them; Step 5 is not possible, and the author says so when submitting.
 
 `references/README.md` lists every file with its source pages. For anything else, see the FAQ: <https://aeadataeditor.github.io/aea-de-guidance.v3/faq.html>.
 
 ## 3. Report
 
 Give the author a short report in this order: README (including the cross-checks); data citations and availability; restricted data; code completeness and structure; checklist steps 1 (main file), 2 (paths), 3 (dependencies), 4 (displays), 5 (testing); hygiene (duplicates, clutter, large files, possible PII); license; deposit. For each item: **status** (OK / needs work / cannot tell), **evidence** (`file:line`, or what is missing), **fix**, and the guidance URL. Put "must fix before submission" before "recommended". End with what you could not verify (for example: code not run, data or manuscript not available, restricted data not inspected, openICPSR metadata not seen).
+
+**Severity**, as in the Data Editor's reports: README and data documentation (data availability, access, preservation, citations, codebooks), missing code or data-preparation code, and data outside trusted repositories are "must fix". Checklist steps 1-4 (main file, paths, dependencies, displays) are "must fix" only if they would stop the code from running on another computer (an absolute path to the author's drive, a package that is used but never installed) or the Data Editor asked for them; otherwise "recommended". A missing license is "recommended". Do not rank speculation: if evidence is indirect (garbled PDF text, absent data), say "cannot tell".
+
+**Always end the report with two checklists for the author** to complete themselves, since you cannot see these:
+
+- *Manuscript*: all data cited in the reference list; the replication package cited in the text; if data on people, ethics/IRB approval (board, home institution, protocol number) or exemption in the title-page footnote; changes since conditional acceptance described in a response letter.
+- *Deposit (openICPSR)*: title "Data and Code for: *title of paper*"; authors and affiliations in the same order as the manuscript; no ZIP files visible; README in PDF, TXT, or Markdown; metadata fields marked "suggested" filled in; no restricted data or unauthorized PII uploaded.
 
 ## 4. Help fix (after the author agrees)
 
