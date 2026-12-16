@@ -37,8 +37,8 @@ ARCHIVE_EXT = {".zip", ".7z", ".tar", ".gz", ".tgz", ".rar", ".bz2", ".xz"}
 LOG_EXT = {".log", ".smcl", ".rout"}
 DEP_DIRS = re.compile(r"(^|/)(ado|plus|personal|stata_packages|site-packages|renv|venv|node_modules)(/|$)", re.I)
 SKIP_DIRS = {".git", ".svn", ".hg"}
-# compiled, platform-specific files (package plugins, shared libraries, MATLAB mex, Python extensions)
-BINARY_RX = re.compile(r"\.(plugin|dll|so(\.\d+)*|dylib|mex\w*|pyd|o|a|lib|jnilib|exe)$", re.I)
+# compiled, platform-specific files (shared libraries, MATLAB mex, Python extensions, executables); Stata .plugin files are allowed
+BINARY_RX = re.compile(r"\.(dll|so(\.\d+)*|dylib|mex\w*|pyd|o|a|lib|jnilib|exe)$", re.I)
 MANUSCRIPT_RX = re.compile(r"(paper|manuscript|draft|article|submission|revision|accepted|main|appendix|online.?appendix)", re.I)
 
 RX = {
@@ -231,6 +231,14 @@ def main():
     hits("package folders included in the package (count folder)", [f"{n:6d} {d}/" for d, n in dep_dirs.most_common()])
     hits("compiled, platform-specific files (of packages: do not include, the setup program installs them; of own code: source and build instructions required)",
          [f"{rel(p, root)} ({human(sizes[p])})" for p in files if BINARY_RX.search(p.name) or (not p.suffix and is_executable(p))])
+    compiled_src = [p for p in files if ext(p) in {".f", ".f90", ".f95", ".f03", ".f08", ".for", ".c", ".cc", ".cpp", ".cxx", ".cu"}
+                    and not DEP_DIRS.search(rel(p, root))]
+    build = [p for p in files if p.name.lower() in {"makefile", "gnumakefile", "cmakelists.txt", "meson.build"}
+             or re.match(r"(build|compile|make)\w*\.(sh|bat|cmd|ps1)$", p.name, re.I)]
+    src_dirs = Counter(p.parent for p in compiled_src)
+    hits("folders with compiled source code (Fortran, C, C++, CUDA) (count folder)",
+         [f"{n:6d} {rel(d, root)}/  build: {', '.join(rel(b, root) for b in build if b.parent == d or b.parent in d.parents) or 'NONE (Makefile or build script required)'}"
+          for d, n in src_dirs.most_common()])
     if dep and len(dep) * 5 > len(files):
         out(f"    NOTE: {len(dep)} of {len(files)} files are in package folders")
 

@@ -10,7 +10,7 @@ The details are in the sections below.
 
 - Code for every step: reading raw data, cleaning, analysis, every table and figure, maps, surveys and experiments, data anonymization. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-code.html>)
 - Every function or module called is included or installed; every input file read is provided or created by included code (including code run in an enclave or in other software). (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-code.html>)
-- Compiled code has source and build instructions (compiler, version, flags, Makefile). (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-code.html>)
+- Compiled code (Fortran, C, C++, CUDA) has its source code and a Makefile or build script that compiles it (compiler and version, flags, libraries such as LAPACK, OpenMP, MPI); no compiled executables or object files are included. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-code.html>)
 - Steps run on cloud platforms or web services: platform listed in the README, code included, outputs deposited. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-code.html>)
 - No manual steps beyond setting a root path; no numbers or tables entered or edited by hand. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-code.html>)
 
@@ -61,8 +61,18 @@ The code must run as provided, on another computer. Before depositing, check tha
 
 - [ ] every **function, script, or module that your code calls** is included or installed by the code: MATLAB functions in their own `.m` files, R helper scripts that are `source()`d, Python modules, Stata programs in `.ado` files;
 - [ ] every **input file that your code reads is either provided or created by code in the package**. If an intermediate file (for instance a `.dta`, `.mat`, or `.csv` file) was created by a program that is not in the package, add that program, including programs that were run inside a secure enclave or in a different software (for instance, SAS code that creates Stata files from confidential data);
-- [ ] **compiled code** (Fortran, C, C++, ...) comes with its source code and **build instructions**: the compiler and its version, compilation flags, and ideally a `Makefile` or build script. See also Considering the replicator on free compilers;
+- [ ] **compiled code** (Fortran, C, C++, ...) comes with its source code and a **`Makefile` or build script** (see *Compiled code* below);
 - [ ] the code runs from start to finish **without errors** in a fresh environment (see [Considering the replicator](#re-run-your-replication-package)).
+
+**Compiled code (Fortran, C, C++)**
+
+If part of your code is compiled (Fortran, C, C++, CUDA, ...), the replicator must be able to build it from source. Provide
+
+- the **source code** of every program and module, including code you obtained from others;
+- a **`Makefile`** (or a build script, such as `build.sh` or `build.bat`) that compiles everything, in the right order, with the options you used: compiler and version (for instance, `gfortran` 13.2 or Intel `ifx` 2024.1), compilation flags (optimization level, `-fopenmp`), and the libraries it links (LAPACK, BLAS, MPI, ...). Compiling by hand from instructions in the README is error-prone, and in Fortran the order of modules matters;
+- in the README, the compiler, the libraries, and how to run the build (the main program can run the build itself).
+
+Do **not** include compiled executables, object files (`.o`, `.mod`), or libraries: they work on one platform only. See also Considering the replicator on free compilers.
 
 **Code run on cloud platforms or web services**
 
