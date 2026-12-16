@@ -58,7 +58,10 @@ website:
           - section: "What goes into a replication package"
             href: preparing-for-data-deposit.qmd
             contents:
-              - prepare-readme.qmd
+              - section: "Writing the README"
+                href: prepare-readme.qmd
+                contents:
+                  - prepare-readme-auxiliary.qmd
               - prepare-data-citations.qmd
               - prepare-code.qmd
               - prepare-structure.qmd

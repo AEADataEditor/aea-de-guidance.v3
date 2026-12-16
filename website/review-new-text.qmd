@@ -164,6 +164,43 @@ If you make changes to the manuscript other than to citations or the bibliograph
 When returning proofs, **confirm that all requested changes to the replication package**, as listed in the action items for the openICPSR deposit, **have been completed**. The DOI of your replication package is assigned when it is published; see [this FAQ](/faq/doi-openicpsr-deposit.qmd) for how to cite it before then.
 :::
 
+## Additional documents next to the README
+
+[`website/prepare-readme-auxiliary.qmd`](/prepare-readme-auxiliary.qmd)
+
+::: {.callout-note collapse="true" title="For agents: what to check (front matter `agent-checks`)"}
+- Exactly one README carries the required information. Other README files are only identical copies in another format (e.g. the Word source of the PDF), or READMEs in subfolders that add detail.
+- Documents that hold README information on their own (a separate data availability statement, a separate instructions file) are flagged: their core content must be in the README.
+- Each additional document is named in the README by file name, with a summary of what matters (for access: that an application is needed, to whom, approximate cost and time), and is in PDF, TXT, or Markdown.
+:::
+
+::: {.review-block}
+**The rule: one README.** A replicator, and the Data Editor, must find all the [required information](/prepare-readme.qmd) in a single README. This page describes the exception: additional documents that give **more detail** than the README needs, or detail **too long or complicated** to put in the README.
+
+#### When an additional document is appropriate
+
+- **Complex access procedures.** If obtaining the data takes two pages to explain (how to apply, what to write in the application, which forms to sign, how much to pay, how long it takes), put the full procedure in a separate document.
+- **Codebooks and data dictionaries**, survey instruments, and experimental instructions (see [When some data cannot be provided](/prepare-data-not-provided.qmd#codebook) and [Ethics and IRB approval](/prepare-ethics.qmd)).
+- **Detailed technical instructions** that only some replicators need: setting up a computing cluster or a secure environment, step-by-step instructions for software with a graphical interface, the construction of a complicated variable.
+- **READMEs in subfolders**, for instance describing the files of one data source, as long as the main README covers what the subfolder contains.
+
+#### What the README must still say
+
+The additional document adds detail; it does not replace any part of the README. The README must still contain every required element, **in summary**, and name the document by its file name. For example, in the data availability statement:
+
+> The tax records are confidential and held by the national statistical office. Access requires an application to the office's research data center, including a project description and a data security plan; approval takes about six months and there is a fee of about €2,000 per year. Access is only possible on site. The full procedure, with the application forms, is described in `docs/access-tax-records.pdf`.
+
+Not acceptable:
+
+- A README that only says "see `Data Availability Statement.docx`" for where the data come from: the data availability statement is part of the README. Merge it into the README.
+- Two READMEs with different content (for instance a `README.md` and a `README.pdf` that were updated separately, or a "Replication instructions" document next to the README). Keep one; if you provide a copy in another format, it must be identical.
+
+#### Format and location
+
+- Additional documents must also be readable online: **PDF, TXT, or Markdown** (a Word or LaTeX source may accompany them).
+- Put them in a clearly named folder, such as `docs/`, and list them in the README's description of the package contents.
+:::
+
 # Text added to existing pages
 
 ## Using an AI assistant
@@ -226,7 +263,7 @@ Some steps may be run on platforms that are not part of the package: Google Eart
 [`website/prepare-readme.qmd`](/prepare-readme.qmd)
 
 ::: {.callout-note collapse="true" title="For agents: what to check (front matter `agent-checks`)"}
-- One README at the root, in PDF, TXT, or Markdown (a DOCX, RTF, or LaTeX source may accompany it, not replace it); no README information delegated to separate documents; no unfinished notes.
+- One README at the root, in PDF, TXT, or Markdown (a DOCX, RTF, or LaTeX source may accompany it, not replace it); no README information delegated to separate documents (additional documents only add detail, and the README summarizes them); no unfinished notes.
 - Every required element of the template README is present and specific (software versions, hardware, runtime, storage, seeds).
 - Instructions match what the package can do: if some results need data that are not provided, the README says which results can be reproduced, from what.
 - Expected numerical discrepancies (randomness, solver tolerance, hardware) are documented.
@@ -241,6 +278,7 @@ Some steps may be run on platforms that are not part of the package: Google Eart
 - Provide **one README**, as part of your replication package, **ideally in the root directory.**
 - The README must be in a format that is easily readable online: **PDF, plain text (TXT), or Markdown**. You can additionally provide a Word, RTF, or LaTeX source for the README, but these do not replace the PDF, TXT, or Markdown version.
 - All the required information goes **into the README itself**. Do not distribute it across separate documents (for instance, a separate "Data Availability Statement" file); if you have such documents, merge them into the README.
+- **Additional documents are the exception**: they may give more detail than the README needs, or detail that is too long to include (a complex access procedure, a codebook). The README must still summarize what matters and name the document. See [Additional documents next to the README](/prepare-readme-auxiliary.qmd).
 - The README describes the final package. Remove notes to yourself or co-authors, and placeholders.
 
 #### If some data are not provided
@@ -287,6 +325,10 @@ Data that you provide, or that replicators are told to download, must be **prese
 [`website/preparing-for-data-deposit.qmd`](/preparing-for-data-deposit.qmd)
 
 ::: {.review-block}
+  - [Additional documents next to the README](/prepare-readme-auxiliary.qmd): When detail may go into a separate document, and what the README must still say.
+:::
+
+::: {.review-block}
 - [**When some data cannot be provided**](/prepare-data-not-provided.qmd): *If applicable.* Access, preservation, support for replication checks, and codebooks for confidential, licensed, or very large data.
 - [**Ethics and IRB approval**](/prepare-ethics.qmd): *If applicable.* Data on people: the title-page footnote, and consequences for the package.
 :::
@@ -303,7 +345,7 @@ python scripts/survey.py <package root>        (on Windows, if `python` is not f
 ```
 
 It runs the mechanical checks below (layout, README candidates, paths, installs, hidden, duplicate and large files, the data flow, links found) and prints a count for each, so none is skipped. If no Python is available, do the same checks with your own file and search tools, check by check, and say so in the report. Then do the reading and the cross-checks, which the script cannot do. Every check below has caught real problems.
-- One README in PDF, TXT, or Markdown (DOCX/RTF/LaTeX only as an additional source)? README information spread over separate documents (e.g. a separate data availability statement)?
+- **One README** in PDF, TXT, or Markdown (DOCX/RTF/LaTeX only as an additional source of the same text). The survey flags several README files near the root, and other documents whose names suggest README content (a separate data availability statement, replication instructions, data access). Rule: the README alone holds every required element; another README is only an identical copy in another format, or a subfolder README that adds detail. Additional documents are acceptable only for detail beyond what the README needs, or too long to include (a multi-page access procedure, a codebook); the README must then **summarize** what matters (for access: an application is needed, to whom, approximate cost and time) and name the document. Read flagged documents before judging: the signed AEA Data and Code Availability Form is a submission form, not README content. A README that delegates required content ("see the data availability statement") is "must fix": merge the content, or summarize it and keep the document as detail (`references/readme.md`, section on additional documents).
 - Do the instructions claim more than the package can do ("run main to reproduce all results" when some data are not provided)? Are expected numerical discrepancies documented?
 - Every function, script, or module the code calls (MATLAB functions, `source()`d R files, Python modules, Stata programs) is present or installed.
 - **Data provenance (always; the most important cross-check: missing data-preparation code is a major barrier to acceptance).** The survey's "Data flow" section lists (a) inputs the code reads that are neither in the package nor created by any program, and (b) inputs provided in the package that no program creates. Go through **every** entry; confirm it in the code first (the script is heuristic: temporary files and names built at run time can be false hits). For each:

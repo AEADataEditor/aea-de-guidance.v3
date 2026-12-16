@@ -39,7 +39,7 @@ REFERENCES = {
         ["preparing-replication-package", "preparing-replication-package-details"]),
     "readme.md": (
         "Required README contents (template README), and finalizing the README with computational requirements and runtime.",
-        ["prepare-readme", "preparing-replication-package-finalize"]),
+        ["prepare-readme", "prepare-readme-auxiliary", "preparing-replication-package-finalize"]),
     "data-citations.md": (
         "What and where to cite, data availability statements, citing your own deposit, many data sources.",
         ["prepare-data-citations", "faq/cite-own-data-code", "faq/many-data-sources-citations", "faq/doi-openicpsr-deposit"]),

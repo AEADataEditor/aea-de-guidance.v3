@@ -35,6 +35,7 @@ DATA_EXT = {".dta", ".csv", ".rds", ".rda", ".rdata", ".parquet", ".xlsx", ".xls
             ".sas7bdat", ".mat", ".shp", ".tif", ".tiff", ".json", ".feather", ".gpkg", ".nc"}
 ARCHIVE_EXT = {".zip", ".7z", ".tar", ".gz", ".tgz", ".rar", ".bz2", ".xz"}
 LOG_EXT = {".log", ".smcl", ".rout"}
+DEP_DIRS = re.compile(r"(^|/)(ado|plus|personal|stata_packages|site-packages|renv|venv|node_modules)(/|$)", re.I)
 SKIP_DIRS = {".git", ".svn", ".hg"}
 
 RX = {
@@ -185,6 +186,17 @@ def main():
     section("README")
     readmes = [p for p in files if "readme" in p.name.lower().replace("_", "").replace("-", "") and len(p.relative_to(root).parts) <= 3]
     hits("README candidates", [f"{rel(p, root)} ({human(sizes[p])})" for p in readmes])
+    top = [p for p in readmes if len(p.relative_to(root).parts) <= 2 and ext(p) in {".md", ".txt", ".pdf", ".docx", ".doc", ".rtf", ".tex", ".html", ""}]
+    if len(top) > 1:
+        out(f"    NOTE: {len(top)} README files near the root: only one README is allowed; others must be identical copies in another format")
+    if readmes and not any(ext(p) in {".md", ".txt", ".pdf"} for p in readmes):
+        out("    NOTE: no README in PDF, TXT, or Markdown (other formats may only accompany one of these)")
+    readme_like = re.compile(r"(data.?availab|\bdas\b|dcas|availability.?statement|replication.?(instructions|guide|notes)|instructions|how.?to.?(run|replicate)|"
+                             r"data.?(access|sources?)|access.?(procedure|instructions)|computational.?requirements|run.?order)", re.I)
+    hits("other documents that may hold README information (core content must be in the README)",
+         [f"{rel(p, root)} ({human(sizes[p])})" for p in files if p not in readmes and ext(p) in {".md", ".txt", ".pdf", ".docx", ".doc", ".rtf", ".html", ".tex"}
+          and readme_like.search(p.stem.replace("_", " ")) and not DEP_DIRS.search(rel(p, root))
+          and not any(part.startswith(".") for part in p.relative_to(root).parts)])
     hits("SIVACOR artifacts", [rel(p, root) for p in files if p.name == ".sivacorignore" or p.name.startswith(("stdout-", "stderr-")) or "tro" in p.relative_to(root).parts[:1]])
     hits("replicator artifacts", [rel(p, root) for p in files if p.name in ("REPLICATION.md", "config.do") or "logs_replicator" in p.parts])
     hits("LICENSE files", [rel(p, root) for p in files if p.name.lower().startswith("licen") and len(p.relative_to(root).parts) <= 2])

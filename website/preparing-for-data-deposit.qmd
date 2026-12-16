@@ -7,6 +7,7 @@ This page and the pages below describe **what goes into a replication package**:
 
 ::: {.callout-tip icon=false title="In this section"}
 - [**Writing the README**](/prepare-readme.qmd): What the README must contain, and where to put it.
+  - [Additional documents next to the README](/prepare-readme-auxiliary.qmd): When detail may go into a separate document, and what the README must still say.
 - [**Data citations**](/prepare-data-citations.qmd): What to cite, where to cite it, and when a data availability statement is needed.
 - [**Code to include**](/prepare-code.qmd): All code, from raw data to tables and figures, in native form, with no manual steps.
 - [**Structure of a replication package**](/prepare-structure.qmd): Directory layout, more than 1,000 files, confidential data, separate data deposits.

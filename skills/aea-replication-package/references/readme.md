@@ -8,11 +8,14 @@ Required README contents (template README), and finalizing the README with compu
 
 The details are in the sections below.
 
-- One README at the root, in PDF, TXT, or Markdown (a DOCX, RTF, or LaTeX source may accompany it, not replace it); no README information delegated to separate documents; no unfinished notes. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
+- One README at the root, in PDF, TXT, or Markdown (a DOCX, RTF, or LaTeX source may accompany it, not replace it); no README information delegated to separate documents (additional documents only add detail, and the README summarizes them); no unfinished notes. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
 - Every required element of the template README is present and specific (software versions, hardware, runtime, storage, seeds). (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
 - Instructions match what the package can do: if some results need data that are not provided, the README says which results can be reproduced, from what. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
 - Expected numerical discrepancies (randomness, solver tolerance, hardware) are documented. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
 - The list of tables and programs covers every table, figure, and in-text number not taken from a table, and names programs that exist. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
+- Exactly one README carries the required information. Other README files are only identical copies in another format (e.g. the Word source of the PDF), or READMEs in subfolders that add detail. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme-auxiliary.html>)
+- Documents that hold README information on their own (a separate data availability statement, a separate instructions file) are flagged: their core content must be in the README. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme-auxiliary.html>)
+- Each additional document is named in the README by file name, with a summary of what matters (for access: that an application is needed, to whom, approximate cost and time), and is in PDF, TXT, or Markdown. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme-auxiliary.html>)
 
 
 ## Writing the README
@@ -50,6 +53,7 @@ Some more information is provided below, a full discussion is available at the [
 - Provide **one README**, as part of your replication package, **ideally in the root directory.**
 - The README must be in a format that is easily readable online: **PDF, plain text (TXT), or Markdown**. You can additionally provide a Word, RTF, or LaTeX source for the README, but these do not replace the PDF, TXT, or Markdown version.
 - All the required information goes **into the README itself**. Do not distribute it across separate documents (for instance, a separate "Data Availability Statement" file); if you have such documents, merge them into the README.
+- **Additional documents are the exception**: they may give more detail than the README needs, or detail that is too long to include (a complex access procedure, a codebook). The README must still summarize what matters and name the document. See Additional documents next to the README.
 - The README describes the final package. Remove notes to yourself or co-authors, and placeholders.
 
 ### If some data are not provided
@@ -72,6 +76,36 @@ Do not write "to reproduce all results, run `main`" if that is only true for som
 ### Expected discrepancies
 
 If results can legitimately differ from those in the manuscript when the code is re-run (for instance, because of randomness that cannot be fully controlled, numerical tolerances of solvers, parallel computation, or differences in hardware or software versions), say so in the README: which results are affected, why, and by how much they may differ. Set seeds wherever possible (see the template README's section on controlled randomness). Discrepancies that are not explained will be reported in the Data Editor's report, and you will be asked to fix the code or explain them.
+
+
+## Additional documents next to the README
+
+Source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme-auxiliary.html>
+
+**The rule: one README.** A replicator, and the Data Editor, must find all the required information in a single README. This page describes the exception: additional documents that give **more detail** than the README needs, or detail **too long or complicated** to put in the README.
+
+### When an additional document is appropriate
+
+- **Complex access procedures.** If obtaining the data takes two pages to explain (how to apply, what to write in the application, which forms to sign, how much to pay, how long it takes), put the full procedure in a separate document.
+- **Codebooks and data dictionaries**, survey instruments, and experimental instructions (see [When some data cannot be provided](restricted-data.md#codebook) and [Ethics and IRB approval](manuscript.md)).
+- **Detailed technical instructions** that only some replicators need: setting up a computing cluster or a secure environment, step-by-step instructions for software with a graphical interface, the construction of a complicated variable.
+- **READMEs in subfolders**, for instance describing the files of one data source, as long as the main README covers what the subfolder contains.
+
+### What the README must still say
+
+The additional document adds detail; it does not replace any part of the README. The README must still contain every required element, **in summary**, and name the document by its file name. For example, in the data availability statement:
+
+> The tax records are confidential and held by the national statistical office. Access requires an application to the office's research data center, including a project description and a data security plan; approval takes about six months and there is a fee of about €2,000 per year. Access is only possible on site. The full procedure, with the application forms, is described in `docs/access-tax-records.pdf`.
+
+Not acceptable:
+
+- A README that only says "see `Data Availability Statement.docx`" for where the data come from: the data availability statement is part of the README. Merge it into the README.
+- Two READMEs with different content (for instance a `README.md` and a `README.pdf` that were updated separately, or a "Replication instructions" document next to the README). Keep one; if you provide a copy in another format, it must be identical.
+
+### Format and location
+
+- Additional documents must also be readable online: **PDF, TXT, or Markdown** (a Word or LaTeX source may accompany them).
+- Put them in a clearly named folder, such as `docs/`, and list them in the README's description of the package contents.
 
 
 ## Finalize README

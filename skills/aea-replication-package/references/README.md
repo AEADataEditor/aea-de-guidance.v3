@@ -7,7 +7,7 @@ Generated from the AEA Data Editor guidance at <https://aeadataeditor.github.io/
 | File | Contents | Source pages |
 |---|---|---|
 | [code-checklist.md](code-checklist.md) | The AEA checklist for preparing code for computational verification (steps 1-5, finalize, submit), with the detailed overview. | preparing-replication-package, preparing-replication-package-details |
-| [readme.md](readme.md) | Required README contents (template README), and finalizing the README with computational requirements and runtime. | prepare-readme, preparing-replication-package-finalize |
+| [readme.md](readme.md) | Required README contents (template README), and finalizing the README with computational requirements and runtime. | prepare-readme, prepare-readme-auxiliary, preparing-replication-package-finalize |
 | [data-citations.md](data-citations.md) | What and where to cite, data availability statements, citing your own deposit, many data sources. | prepare-data-citations, faq/cite-own-data-code, faq/many-data-sources-citations, faq/doi-openicpsr-deposit |
 | [code-completeness.md](code-completeness.md) | All code must be included (raw data to displays), native formats, no manual steps; what to assume about the replicator. | prepare-code, prepare-replicator |
 | [package-structure.md](package-structure.md) | Directory structure, more than 1,000 files, confidential-data layout, separate deposits, __MACOSX folders. | prepare-structure, faq/keep-directory-structure, faq/more-than-1000-files, faq/macosx-folder |
