@@ -32,13 +32,29 @@ JL_READ = re.compile(r"\b(CSV\.read|CSV\.File|load|readdlm|read_dta|readstat|Arr
 JL_WRITE = re.compile(r"\b(CSV\.write|save|savefig|writedlm|matwrite|Arrow\.write)\s*\(", re.I)
 SAS_READ = re.compile(r"\b(?:set|merge)\s+(\w+\.\w+)|\bdatafile\s*=\s*(['\"][^'\"]+['\"])", re.I)
 SAS_WRITE = re.compile(r"^\s*data\s+(\w+\.\w+)|\boutfile\s*=\s*(['\"][^'\"]+['\"])", re.I)
+# installed packages (Stata ado/plus, R renv, Python environments, ...): not the authors' code
 DEP_DIR = re.compile(r"(^|/)(ado|plus|personal|stata_packages|site-packages|renv|venv|\.venv|node_modules|libraries)(/|$)", re.I)
+MAIN_RX = re.compile(r"(^0+_|main|master|run_?all|runall|^make|^run\b)", re.I)   # use with .search() on file names
+COMMENT = {".do": ("*", "//"), ".ado": ("*", "//"), ".r": ("#",), ".rmd": ("#",), ".qmd": ("#",), ".py": ("#",), ".ipynb": ("#",),
+           ".jl": ("#",), ".m": ("%",), ".sas": ()}
+# R, Python, MATLAB, Julia: (read call, write call); the file is the call's first argument
+CALLS = {".r": (R_READ, R_WRITE), ".rmd": (R_READ, R_WRITE), ".qmd": (R_READ, R_WRITE),
+         ".py": (PY_READ, PY_WRITE), ".ipynb": (PY_READ, PY_WRITE), ".m": (M_READ, M_WRITE), ".jl": (JL_READ, JL_WRITE)}
+STATA_OPTION_WRITE = re.compile(r"\b(?:saving|save\w*|out\w*|export\w*)\s*\(\s*\"?([^\",)]+?)\"?\s*[,)]", re.I)  # saving(), savedata(), outfile(), ...
+STATA_POST = re.compile(PFX + r"(postfile|regsave|parmest|postutil)\b(.*)", re.I)
+PY_OPEN = re.compile(r"\bopen\s*\(")
+PY_OPEN_WRITE = re.compile(r",\s*(mode\s*=\s*)?['\"][wa]")
+M_CMD = re.compile(r"^\s*(load|save)\s+([^\s;(-][^\s;]*)")                       # command syntax: load setup
+USING = re.compile(r"\busing\s+(.*)", re.I)
+WORDCHAR = re.compile(r"[A-Za-z0-9_]")
+FILE_EXT = re.compile(r"\.[A-Za-z0-9]{1,8}$")
+NOT_FILES = {"data", "file", "x", "df", "date"}
 QUOTED = re.compile(r"`\"(.*?)\"'|\"((?:[^\"\\]|\\.)*)\"|'((?:[^'\\]|\\.)*)'")
 DYNAMIC = re.compile(r"`[^']*'|\$\{?\w+\}?|\{[^}]*\}|%\w+%?|\$\w+")
 
 
 def program_text(p, raw):
-    """Source text; for notebooks, only the code cells."""
+    """Source text; for notebooks, only the code cells. survey.py converts every program once with this."""
     if p.suffix.lower() == ".ipynb":
         try:
             nb = json.loads(raw)
@@ -48,7 +64,7 @@ def program_text(p, raw):
     return raw
 
 
-def stem(name, default_ext=""):
+def stem(name):
     """Comparison key: lower-case base name without extension; run-time parts become '*'."""
     name = DYNAMIC.sub("*", name.strip())
     name = name.strip("\"'`").replace("\\", "/")
@@ -62,7 +78,7 @@ def stem(name, default_ext=""):
 
 def first_arg_stata(rest):
     """Stata: the file after `using`, or the first token/quoted string."""
-    m = re.search(r"\busing\s+(.*)", rest, re.I)
+    m = USING.search(rest)
     rest = (m.group(1) if m else rest).strip()
     q = QUOTED.match(rest)
     if q:
@@ -98,13 +114,13 @@ def as_pattern(arg):
         between = arg[pos:m.start()]
         if between.strip().endswith(","):
             parts.append("/")                 # file.path(dir, "x.csv"), fullfile(...), os.path.join(...)
-        elif re.search(r"[A-Za-z0-9_]", between.split("(")[-1] if "(" in between else between):
+        elif WORDCHAR.search(between.split("(")[-1]):
             parts.append("*")
         parts.append(next(g for g in m.groups() if g is not None))
         pos = m.end()
     if not parts:
         return None
-    if re.search(r"[A-Za-z0-9_]", arg[pos:].replace(")", "").replace("]", "")):
+    if WORDCHAR.search(arg[pos:].replace(")", "").replace("]", "")):
         parts.append("*")
     return "".join(parts)
 
@@ -116,79 +132,55 @@ def file_args(rest):
     if pat and re.search(r"[A-Za-z0-9]", pat):
         return pat
     strings = [next(g for g in m.groups() if g is not None) for m in QUOTED.finditer(rest[:400])]
-    files = [s for s in strings if re.search(r"\.[A-Za-z0-9]{1,8}$", s) and not s.startswith("-")]
+    files = [s for s in strings if FILE_EXT.search(s) and not s.startswith("-")]
     return (files or [None])[-1]
 
 
-def analyse(programs, root):
-    """programs: {Path: text}. Returns reads, writes, calls as {stem: [where, ...]}."""
+def analyse(programs, rel):
+    """programs: {Path: program text}. Returns reads, writes as {stem: [where, ...]}."""
     reads, writes = defaultdict(list), defaultdict(list)
-    for p, raw in programs.items():
+    for p, text in programs.items():
         ext = p.suffix.lower()
-        text = program_text(p, raw)
-        relp = p.relative_to(root).as_posix()
+        relp = rel(p)
         if DEP_DIR.search(relp):
             continue
+        comment = COMMENT.get(ext, ("*", "//", "#", "%"))
         for i, line in enumerate(text.splitlines(), 1):
             s = line.strip()
-            if not s or s.startswith(("*", "//", "#", "%")) and ext not in (".sas",):
+            if not s or (comment and s.startswith(comment)):
                 continue
-            where = f"{relp}:{i}"
             found_r, found_w = [], []
             if ext in (".do", ".ado"):
-                for sv in re.finditer(r"\b(?:saving|save\w*|out\w*|export\w*)\s*\(\s*\"?([^\",)]+?)\"?\s*[,)]", line, re.I):   # saving(), savedata(), savetitle(), outfile(), ...
-                    found_w.append((sv.group(1), ".dta"))
-                m = re.match(PFX + r"(postfile|regsave|parmest|postutil)\b(.*)", line, re.I)
+                found_w += [sv.group(1) for sv in STATA_OPTION_WRITE.finditer(line)]
+                m = STATA_POST.match(line)
                 if m and "using" in m.group(2):
-                    found_w.append((first_arg_stata(m.group(2)), ".dta"))
+                    found_w.append(first_arg_stata(m.group(2)))
                 m = STATA_WRITE.match(line)
                 if m:
-                    found_w.append((first_arg_stata(m.group(2)), ".dta" if m.group(1).lower().startswith("save") else ""))
+                    found_w.append(first_arg_stata(m.group(2)))
                 else:
                     m = STATA_READ.match(line)
                     if m:
-                        found_r.append((first_arg_stata(m.group(2)), ".dta"))
-            elif ext in (".r", ".rmd", ".qmd"):
-                for m in R_WRITE.finditer(line):
-                    found_w.append((file_args(line[m.end():]), ""))
-                for m in R_READ.finditer(line):
-                    found_r.append((file_args(line[m.end():]), ""))
-            elif ext in (".py", ".ipynb"):
-                for m in re.finditer(r"\bopen\s*\(", line):
-                    arg = file_args(line[m.end():])
-                    (found_w if re.search(r",\s*(mode\s*=\s*)?['\"][wa]", line[m.end():]) else found_r).append((arg, ""))
-                for m in PY_WRITE.finditer(line):
-                    found_w.append((file_args(line[m.end():]), ""))
-                for m in PY_READ.finditer(line):
-                    found_r.append((file_args(line[m.end():]), ""))
-            elif ext == ".m":
-                for m in M_WRITE.finditer(line):
-                    found_w.append((file_args(line[m.end():]), ""))
-                for m in M_READ.finditer(line):
-                    found_r.append((file_args(line[m.end():]), ""))
-                m = re.match(r"^\s*load\s+([^\s;(-][^\s;]*)", line)          # command syntax: load setup
-                if m:
-                    found_r.append((m.group(1), ".mat"))
-                m = re.match(r"^\s*save\s+([^\s;(-][^\s;]*)", line)
-                if m:
-                    found_w.append((m.group(1), ".mat"))
-            elif ext == ".jl":
-                for m in JL_WRITE.finditer(line):
-                    found_w.append((file_args(line[m.end():]), ""))
-                for m in JL_READ.finditer(line):
-                    found_r.append((file_args(line[m.end():]), ""))
+                        found_r.append(first_arg_stata(m.group(2)))
+            elif ext in CALLS:
+                read_rx, write_rx = CALLS[ext]
+                found_w += [file_args(line[m.end():]) for m in write_rx.finditer(line)]
+                found_r += [file_args(line[m.end():]) for m in read_rx.finditer(line)]
+                if ext in (".py", ".ipynb"):
+                    for m in PY_OPEN.finditer(line):
+                        (found_w if PY_OPEN_WRITE.search(line[m.end():]) else found_r).append(file_args(line[m.end():]))
+                elif ext == ".m":
+                    m = M_CMD.match(line)
+                    if m:
+                        (found_r if m.group(1) == "load" else found_w).append(m.group(2))
             elif ext == ".sas":
-                for m in SAS_WRITE.finditer(line):
-                    found_w.append(((m.group(1) or m.group(2)).split(".")[-1] if m.group(1) else m.group(2), ""))
-                for m in SAS_READ.finditer(line):
-                    found_r.append(((m.group(1) or "").split(".")[-1] if m.group(1) else m.group(2), ""))
-            for name, _ in found_w:
-                k = stem(name) if name else None
-                if k:
-                    writes[k].append(where)
-            for name, _ in found_r:
-                k = stem(name) if name else None
-                if k and k not in ("data", "file", "x", "df", "date") and specific(k) and ":" not in k:
+                found_w += [m.group(1).split(".")[-1] if m.group(1) else m.group(2) for m in SAS_WRITE.finditer(line)]
+                found_r += [m.group(1).split(".")[-1] if m.group(1) else m.group(2) for m in SAS_READ.finditer(line)]
+            where = f"{relp}:{i}"
+            for k in filter(None, (stem(n) for n in found_w if n)):
+                writes[k].append(where)
+            for k in filter(None, (stem(n) for n in found_r if n)):
+                if k not in NOT_FILES and specific(k) and ":" not in k:
                     reads[k].append(where)
     return reads, writes
 
@@ -198,78 +190,94 @@ def specific(pattern):
     return len(pattern.replace("*", "").replace("_", "")) >= 4
 
 
-def matches(key, keys):
-    """Does key (possibly with '*') match any of keys (possibly with '*')?"""
-    for k in keys:
-        if key == k or ("*" in k and specific(k) and fnmatch.fnmatch(key, k)) \
-                or ("*" in key and specific(key) and fnmatch.fnmatch(k, key)):
+class Names:
+    """A set of names, some with '*': does a name (possibly with '*') match one of them?"""
+
+    def __init__(self, keys):
+        self.keys = set(keys)
+        self.patterns = [re.compile(fnmatch.translate(k)) for k in self.keys if "*" in k and specific(k)]
+
+    def __contains__(self, key):
+        if key in self.keys or any(rx.match(key) for rx in self.patterns):
             return True
-    return False
+        if "*" in key and specific(key):
+            rx = re.compile(fnmatch.translate(key))
+            return any(rx.match(k) for k in self.keys)
+        return False
 
 
-def called_programs(programs, root, readme_texts):
-    """Programs referenced from another program (do/run/source/include/import/shell) or from a README."""
-    names = {p: p.name.lower() for p in programs}
-    stems = {p: p.stem.lower() for p in programs}
+IDENT = re.compile(r"[A-Za-z0-9_]+")
+SOURCE_ARGS = re.compile(r"(?:source|include|sys\.source)\s*\(([^)]*)", re.I)
+PY_IMPORT = re.compile(r"^\s*(?:from|import)\s[^\n]*", re.M)
+
+
+def called_programs(programs, rel, readme_texts):
+    """Programs referenced from another program (do/run/source/include/import, or by name) or from a README."""
+    own = {p: t for p, t in programs.items() if not DEP_DIR.search(rel(p))}
+    low = {q: t.lower() for q, t in own.items()}
+    words = {q: set(IDENT.findall(t)) for q, t in low.items()}
+    stata_calls = {q: set(IDENT.findall(" ".join(l for l in t.splitlines() if STATA_CALL.match(l))))
+                   for q, t in low.items() if q.suffix.lower() in (".do", ".ado")}
+    py_imports = {q: set(IDENT.findall(" ".join(PY_IMPORT.findall(t)))) for q, t in low.items() if q.suffix.lower() in (".py", ".ipynb")}
+    sourced = {q: " ".join(SOURCE_ARGS.findall(t)) for q, t in low.items()}
+    docs = "\n".join(readme_texts).lower()
+    doc_words = set(IDENT.findall(docs))
+
+    def mentions(text, text_words, st):
+        """st appears as a whole word (a regex only when st is not a plain identifier)."""
+        if IDENT.fullmatch(st):
+            return st in text_words
+        return re.search(r"(?<![a-z0-9_])" + re.escape(st) + r"(?![a-z0-9_])", text) is not None
+
     called, in_readme = set(), set()
-    alltext = {p: program_text(p, t) for p, t in programs.items()}
-    for p in programs:
-        nm, st = names[p], stems[p]
-        word = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(st) + r"(?![A-Za-z0-9_])", re.I)
-        for q, t in alltext.items():
+    for p in own:
+        nm, st, ext = p.name.lower(), p.stem.lower(), p.suffix.lower()
+        for q in own:
             if q == p:
                 continue
-            low = t.lower()
-            if nm in low:
+            if (nm in low[q]
+                    or (ext in (".do", ".ado") and st in stata_calls.get(q, ()))
+                    or (ext == ".ado" and mentions(low[q], words[q], st))                     # ado programs are called by name
+                    or (ext == ".py" and st in py_imports.get(q, ()))
+                    or (ext == ".m" and q.suffix.lower() == ".m" and mentions(low[q], words[q], st))   # MATLAB functions too
+                    or (ext in (".r", ".jl") and st in sourced[q])):
                 called.add(p)
                 break
-            ext = p.suffix.lower()
-            if ext in (".do", ".ado") and any(STATA_CALL.match(l) and word.search(l) for l in t.splitlines()):
-                called.add(p); break
-            if ext == ".ado" and word.search(t):            # ado programs are called by name
-                called.add(p); break
-            if ext == ".py" and re.search(r"^\s*(from|import)\s[^\n]*\b" + re.escape(st) + r"\b", t, re.M | re.I):
-                called.add(p); break
-            if ext == ".m" and q.suffix.lower() == ".m" and word.search(t):   # MATLAB functions are called by name
-                called.add(p); break
-            if ext in (".r", ".jl") and re.search(r"(source|include|sys\.source)\s*\([^)]*" + re.escape(st), t, re.I):
-                called.add(p); break
-        if any(nm in t.lower() or re.search(r"(?<![A-Za-z0-9_])" + re.escape(st) + r"(?![A-Za-z0-9_])", t, re.I)
-               for t in readme_texts):
+        if nm in docs or mentions(docs, doc_words, st):
             in_readme.add(p)
     return called, in_readme
 
 
-def report(programs, root, data_files, readme_texts, main_re, hits, rel):
-    reads, writes = analyse(programs, root)
+OUTPUT_DIR = re.compile(r"(^|/)(outputs?|results?|figures?|tables?|logs?|graphs?|plots?)(/|$)", re.I)
+
+
+def report(programs, data_files, readme_texts, hits, rel):
+    """programs: {Path: program text}; rel(p): path relative to the package root."""
+    reads, writes = analyse(programs, rel)
     provided = defaultdict(list)
     for p in data_files:
-        provided[p.stem.lower()].append(rel(p, root))
-    wkeys, pkeys = list(writes), list(provided)
+        provided[p.stem.lower()].append(rel(p))
+    written, given, read = Names(writes), Names(provided), Names(reads)
 
-    missing = [k for k in reads if not matches(k, wkeys) and not matches(k, pkeys)]
+    missing = [k for k in reads if k not in written and k not in given]
     hits("inputs read by the code that are NOT in the package and NOT created by any program (where read)",
          [f"{k}  [{', '.join(reads[k][:3])}]" for k in sorted(missing)])
-    raw = [k for k in reads if not matches(k, wkeys) and matches(k, pkeys)]
+    raw = [k for k in reads if k not in written and k in given]
     flagged = sorted(raw, key=lambda k: (not PROCESSED.search(k), k))
     hits("inputs provided in the package that NO program creates (names suggesting processed data first)",
          [f"{'PROCESSED? ' if PROCESSED.search(k) else ''}{', '.join(provided.get(k, [k])[:2])}  [read at {reads[k][0]}]" for k in flagged])
-    outdir = re.compile(r"(^|/)(outputs?|results?|figures?|tables?|logs?|graphs?|plots?)(/|$)", re.I)
-    unread = [k for k in pkeys if not matches(k, list(reads)) and not matches(k, wkeys)
-              and not all(outdir.search(f) for f in provided[k])]
+    unread = [k for k in provided if k not in read and k not in written and not all(OUTPUT_DIR.search(f) for f in provided[k])]
     hits("data files in the package that no program reads or writes", [", ".join(provided[k][:2]) for k in sorted(unread)])
 
     hits("MATLAB functions called but defined neither in the package nor in common MATLAB (missing helper, toolbox, or variable: check)",
-         matlab_unknown_functions(programs, root, rel))
+         matlab_unknown_functions(programs, rel))
 
-    called, in_readme = called_programs(programs, root, readme_texts)
-    entry = [p for p in programs if main_re.match(p.name)]
-    # installed packages (ado/, stata_packages/, site-packages, renv), package markers and the skill's own files are not orphans
-    orphans = [p for p in programs if p not in called and p not in entry and p.suffix.lower() in PROG_EXT
-               and p.suffix.lower() != ".ado" and p.name != "__init__.py" and not DEP_DIR.search(rel(p, root))]
+    called, in_readme = called_programs(programs, rel, readme_texts)
+    # installed packages, package markers and ado programs (called by name) are not orphans
+    orphans = [p for p in programs if p not in called and not MAIN_RX.search(p.name) and p.suffix.lower() in PROG_EXT
+               and p.suffix.lower() != ".ado" and p.name != "__init__.py" and not DEP_DIR.search(rel(p))]
     hits("programs that no other program calls (listed in README? / not mentioned)",
-         [f"{rel(p, root)}  ({'in README' if p in in_readme else 'NOT in README'})" for p in sorted(orphans, key=lambda p: (p in in_readme, str(p)))])
-    return reads, writes
+         [f"{rel(p)}  ({'in README' if p in in_readme else 'NOT in README'})" for p in sorted(orphans, key=lambda p: (p in in_readme, str(p)))])
 
 
 # Common MATLAB functions (base MATLAB and frequently used toolboxes); anything else that is
@@ -307,9 +315,14 @@ nonzeros spfun full issparse sprand sprandn
 """.split())
 
 
-def matlab_unknown_functions(programs, root, rel):
+ASSIGN = re.compile(r"(?<![\w.])(\w+)\s*(?:\([^)=]*\))?\s*=(?!=)")
+TOOLBOX = re.compile(r"^((gam|beta|norm|logn|exp|unif|bino|pois|chi2|t|f|wbl|ev|gev|gp|nbin|geo|hyge|rayl|ncx2|nct|ncf|mvn|mvt)(pdf|cdf|inv|rnd|stat|fit|like)|"
+                     r"(read|write)(table|matrix|cell|timetable|struct|lines)|import\w*|export\w*|str\w+|is\w+|num\w+|fit\w*|plot\w*)$", re.I)
+
+
+def matlab_unknown_functions(programs, rel):
     """Names called like functions in .m files that the package does not define and MATLAB does not provide (heuristic)."""
-    mfiles = {p: program_text(p, t) for p, t in programs.items() if p.suffix.lower() == ".m"}
+    mfiles = {p: t for p, t in programs.items() if p.suffix.lower() == ".m"}
     if not mfiles:
         return []
     defined = {p.stem.lower() for p in programs}
@@ -317,15 +330,13 @@ def matlab_unknown_functions(programs, root, rel):
         defined |= {m.lower() for m in re.findall(r"^\s*function\s+(?:\[?[^=\n]*\]?\s*=\s*)?(\w+)", t, re.M)}
     shared = set()                     # scripts share one workspace: variables set or loaded anywhere
     for t in mfiles.values():
-        shared |= {m.lower() for m in re.findall(r"(?<![\w.])(\w+)\s*(?:\([^)=]*\))?\s*=(?!=)", t)}
+        shared |= {m.lower() for m in ASSIGN.findall(t)}
         shared |= {w.lower() for ln in re.findall(r"^\s*(?:load|global)\s+([^\n;%(]*)", t, re.M) for w in ln.split()}
         shared |= {Path(s).stem.lower() for s in re.findall(r"load\s*\(\s*'([^']+)'", t)}
-    toolbox = re.compile(r"^((gam|beta|norm|logn|exp|unif|bino|pois|chi2|t|f|wbl|ev|gev|gp|nbin|geo|hyge|rayl|ncx2|nct|ncf|mvn|mvt)(pdf|cdf|inv|rnd|stat|fit|like)|"
-                         r"(read|write)(table|matrix|cell|timetable|struct|lines)|import\w*|export\w*|str\w+|is\w+|num\w+|fit\w*|plot\w*)$", re.I)
     unknown = defaultdict(list)
     for p, t in mfiles.items():
         code = "\n".join(re.sub(r"%.*$", "", re.sub(r"'[^'\n]*'", "''", ln)) for ln in t.splitlines())
-        local = {m.lower() for m in re.findall(r"(?<![\w.])(\w+)\s*(?:\([^)=]*\))?\s*=(?!=)", code)}
+        local = {m.lower() for m in ASSIGN.findall(code)}
         local |= {m.lower() for m in re.findall(r"^\s*for\s+(\w+)", code, re.M)}
         for fl in re.findall(r"^\s*function\s+(.*)$", code, re.M):
             local |= {w.lower() for w in re.findall(r"\w+", fl)}
@@ -336,10 +347,11 @@ def matlab_unknown_functions(programs, root, rel):
         local |= {w.lower() for ln in re.findall(r"^\s*(?:load|global)\s+([^\n;(]*)", code, re.M) for w in ln.split()[1:]}
         calls = re.findall(r"(?<![\w.'])([A-Za-z]\w*)\s*\(", code)
         calls += re.findall(r"^\s*([A-Za-z]\w*)\s*;?\s*$", code, re.M)        # command-form call of a script
+        where = rel(p)
         for c in calls:
             k = c.lower()
-            if k not in defined and k not in local and k not in MATLAB_BUILTIN and c not in unknown or (c in unknown and rel(p, root) not in unknown[c]):
-                if k in defined or k in local or k in shared or k in MATLAB_BUILTIN or toolbox.match(k):
-                    continue
-                unknown[c].append(rel(p, root))
+            if k in defined or k in local or k in shared or k in MATLAB_BUILTIN or TOOLBOX.match(k):
+                continue
+            if where not in unknown[c]:
+                unknown[c].append(where)
     return [f"{c}  [{', '.join(sorted(set(w))[:3])}]" for c, w in sorted(unknown.items())]

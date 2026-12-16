@@ -19,7 +19,6 @@ import os
 import re
 import shutil
 import sys
-import zipfile
 from pathlib import Path
 
 WEBSITE = Path(__file__).resolve().parent.parent
@@ -124,15 +123,14 @@ def convert_link(target, current_ref):
     if re.match(r"^[a-z]+:", target) or target.startswith("#"):
         return target
     path, _, anchor = target.partition("#")
-    page = path.lstrip("/").removesuffix(".qmd").removesuffix(".html")
+    page = re.sub(r"\.(qmd|html)$", "", path.lstrip("/"))
     if page.startswith("images/") or "." in Path(page).name:
         return SITE + path.lstrip("/")
+    frag = f"#{anchor}" if anchor else ""
     ref = PAGE_TO_REF.get(page)
     if ref:
-        if ref != current_ref:
-            return ref + (f"#{anchor}" if anchor else "")
-        return f"#{anchor}" if anchor else "#"
-    return SITE + page + ".html" + (f"#{anchor}" if anchor else "")
+        return ref + frag if ref != current_ref else frag or "#"
+    return SITE + page + ".html" + frag
 
 
 def qmd_to_md(text, current_ref):
@@ -266,14 +264,11 @@ def main():
 
     out = os.environ.get("QUARTO_PROJECT_OUTPUT_DIR")
     if out:
-        dest = (WEBSITE / out / "agents" / SKILL_NAME) if not Path(out).is_absolute() else Path(out) / "agents" / SKILL_NAME
+        dest = WEBSITE / out / "agents" / SKILL_NAME      # an absolute `out` replaces WEBSITE
         if dest.exists():
             shutil.rmtree(dest)
-        shutil.copytree(SKILL, dest)
-        with zipfile.ZipFile(dest.parent / f"{SKILL_NAME}.zip", "w", zipfile.ZIP_DEFLATED) as z:
-            for p in sorted(SKILL.rglob("*")):
-                if p.is_file():
-                    z.write(p, Path(SKILL_NAME) / p.relative_to(SKILL))
+        shutil.copytree(SKILL, dest, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        shutil.make_archive(str(dest.parent / SKILL_NAME), "zip", root_dir=dest.parent, base_dir=SKILL_NAME)
         print(f"published skill to {dest} and {dest.parent / (SKILL_NAME + '.zip')}")
 
 
