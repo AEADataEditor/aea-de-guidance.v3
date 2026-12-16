@@ -10,6 +10,7 @@ The details are in the sections below.
 
 - One README at the root, in PDF, TXT, or Markdown (a DOCX, RTF, or LaTeX source may accompany it, not replace it); no README information delegated to separate documents (additional documents only add detail, and the README summarizes them); no unfinished notes. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
 - Every required element of the template README is present and specific (software versions, hardware, runtime, storage, seeds). (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
+- The software requirements list every package, library, and toolbox the code uses, with versions where possible, and name the program that installs them (see Step 3: Dependencies). (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
 - Instructions match what the package can do: if some results need data that are not provided, the README says which results can be reproduced, from what. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
 - Expected numerical discrepancies (randomness, solver tolerance, hardware) are documented. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
 - The list of tables and programs covers every table, figure, and in-text number not taken from a table, and names programs that exist. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
@@ -54,6 +55,7 @@ Some more information is provided below, a full discussion is available at the [
 - The README must be in a format that is easily readable online: **PDF, plain text (TXT), or Markdown**. You can additionally provide a Word, RTF, or LaTeX source for the README, but these do not replace the PDF, TXT, or Markdown version.
 - All the required information goes **into the README itself**. Do not distribute it across separate documents (for instance, a separate "Data Availability Statement" file); if you have such documents, merge them into the README.
 - **Additional documents are the exception**: they may give more detail than the README needs, or detail that is too long to include (a complex access procedure, a codebook). The README must still summarize what matters and name the document. See Additional documents next to the README.
+- The software requirements list **every package, library, and toolbox** your code uses, with versions where possible, and say which program installs them (see [Step 3: Dependencies](dependencies.md)).
 - The README describes the final package. Remove notes to yourself or co-authors, and placeholders.
 
 ### If some data are not provided

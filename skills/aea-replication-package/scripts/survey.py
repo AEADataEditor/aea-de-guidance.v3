@@ -37,6 +37,9 @@ ARCHIVE_EXT = {".zip", ".7z", ".tar", ".gz", ".tgz", ".rar", ".bz2", ".xz"}
 LOG_EXT = {".log", ".smcl", ".rout"}
 DEP_DIRS = re.compile(r"(^|/)(ado|plus|personal|stata_packages|site-packages|renv|venv|node_modules)(/|$)", re.I)
 SKIP_DIRS = {".git", ".svn", ".hg"}
+# compiled, platform-specific files (package plugins, shared libraries, MATLAB mex, Python extensions)
+BINARY_RX = re.compile(r"\.(plugin|dll|so(\.\d+)*|dylib|mex\w*|pyd|o|a|lib|jnilib|exe)$", re.I)
+MANUSCRIPT_RX = re.compile(r"(paper|manuscript|draft|article|submission|revision|accepted|main|appendix|online.?appendix)", re.I)
 
 RX = {
     "drive": re.compile(r"(^|[^A-Za-z0-9])[A-Za-z]:(\\|/[^/])|/Users/|/home/|[\"' ]~/"),
@@ -87,6 +90,16 @@ def read_text(p, limit=20_000_000):
         return p.read_text(encoding="utf-8", errors="ignore")
     except OSError:
         return ""
+
+
+def is_executable(p):
+    """Compiled program (ELF, Windows, Mach-O), recognised by its first bytes."""
+    try:
+        with open(p, "rb") as fh:
+            head = fh.read(4)
+    except OSError:
+        return False
+    return head == b"\x7fELF" or head[:2] == b"MZ" or head in (b"\xcf\xfa\xed\xfe", b"\xce\xfa\xed\xfe", b"\xca\xfe\xba\xbe")
 
 
 def human(n):
@@ -178,6 +191,8 @@ def main():
 
     section("Layout")
     out(f"files: {len(files)}   size: {human(sum(sizes.values()))}   folder: {root}")
+    if len(files) > 1000:
+        out(f"    NOTE: more than 1,000 files ({len(files)}): openICPSR deposits are limited to 1,000 files")
     dirs = sorted({rel(p.parent, root) for p in files if len(p.relative_to(root).parts) <= 3})
     for d in dirs[:40]:
         out(f"    {d}/")
@@ -200,6 +215,24 @@ def main():
     hits("SIVACOR artifacts", [rel(p, root) for p in files if p.name == ".sivacorignore" or p.name.startswith(("stdout-", "stderr-")) or "tro" in p.relative_to(root).parts[:1]])
     hits("replicator artifacts", [rel(p, root) for p in files if p.name in ("REPLICATION.md", "config.do") or "logs_replicator" in p.parts])
     hits("LICENSE files", [rel(p, root) for p in files if p.name.lower().startswith("licen") and len(p.relative_to(root).parts) <= 2])
+
+    pdfs = [p for p in files if ext(p) in {".pdf", ".tex", ".docx"} and p not in readmes and MANUSCRIPT_RX.search(p.stem)
+            and not DEP_DIRS.search(rel(p, root)) and not any(part.startswith(".") for part in p.relative_to(root).parts)]
+    pdfs += [p for p in files if ext(p) == ".tex" and p not in pdfs and "\\documentclass" in read_text(p, 200_000)[:20_000]]
+    hits("possible manuscript or appendix files (read only with the author's permission)", [f"{rel(p, root)} ({human(sizes[p])})" for p in pdfs])
+
+    section("Packages and libraries")
+    dep = [p for p in files if DEP_DIRS.search(rel(p, root))]
+    dep_dirs = Counter()
+    for p in dep:
+        parts = rel(p, root).split("/")
+        i = next(i for i, part in enumerate(parts) if DEP_DIRS.search("/" + part + "/"))
+        dep_dirs["/".join(parts[:i + 1])] += 1
+    hits("package folders included in the package (count folder)", [f"{n:6d} {d}/" for d, n in dep_dirs.most_common()])
+    hits("compiled, platform-specific files (of packages: do not include, the setup program installs them; of own code: source and build instructions required)",
+         [f"{rel(p, root)} ({human(sizes[p])})" for p in files if BINARY_RX.search(p.name) or (not p.suffix and is_executable(p))])
+    if dep and len(dep) * 5 > len(files):
+        out(f"    NOTE: {len(dep)} of {len(files)} files are in package folders")
 
     section("Code")
     hits("main-file candidates", [rel(p, root) for p in files if ext(p) not in LOG_EXT and ext(p) in CODE_EXT | {".mk", ""} and re.search(r"(^0+_|main|master|run_?all|runall|^make|^run\b)", p.name, re.I)])

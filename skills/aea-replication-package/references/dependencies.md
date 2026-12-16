@@ -4,10 +4,28 @@
 
 Step 3: project-local Stata packages (ado folder), R renv, Python environments; custom software.
 
+## What to check
+
+The details are in the sections below.
+
+- Every package, library, toolbox, or other add-on the code uses is listed in the README's software requirements, with its version where possible. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/preparing-replication-package-step3.html>)
+- A setup program (or a section of the main program) installs every package, names where it comes from, and the version where possible; this holds even when the packages are already included in the replication package. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/preparing-replication-package-step3.html>)
+- No compiled, platform-specific files of packages (Stata plugins, `.dll`, `.so`, `.dylib`, MATLAB `.mex*`, `renv/library`, virtual environments, `site-packages`); they inflate the file count toward the 1,000-file limit and work on one platform only. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/preparing-replication-package-step3.html>)
+- Packages from standard locations (SSC, Stata Journal, CRAN, Bioconductor, PyPI, conda-forge, the Julia General registry) need no source code in the package; packages from anywhere else (personal websites, files received from colleagues) are included as source code, with their origin noted. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/preparing-replication-package-step3.html>)
+
 
 ## Step 3: Dependencies
 
 Source: <https://aeadataeditor.github.io/aea-de-guidance.v3/preparing-replication-package-step3.html>
+
+### Rules for all packages and libraries
+
+These rules apply to every language: Stata packages and `.ado` files, R packages, Python modules, Julia packages, MATLAB toolboxes, and any other add-on your code uses.
+
+1. **List them in the README.** The README's [software requirements](https://social-science-data-editors.github.io/template_README/template-README.html#software-requirements) name every package, with the version you used where possible.
+2. **Install them with a program.** A setup program (or a clearly marked section of the main program) installs every package. It shows where each package comes from and, where possible, which version. This is required **even if you include copies of the packages in the replication package** (for instance, a Stata `ado` folder): the program documents where the packages came from, and lets a replicator recreate them.
+3. **Do not include compiled versions.** Some packages contain compiled, platform-specific files: Stata plugins, `.dll`, `.so`, or `.dylib` files, MATLAB `.mex` files, an R `renv/library` folder, a Python virtual environment or `site-packages` folder. These work on one platform only, and can easily push the replication package beyond the [limit of 1,000 files](package-structure.md). Let the setup program install them instead.
+4. **Source code only where needed.** Packages from **standard locations** (SSC and the Stata Journal for Stata; CRAN and Bioconductor for R; PyPI and conda-forge for Python; the Julia General registry) do not need to be included: the setup program installs them. Packages that come from anywhere else (a personal website, a file received from a colleague, code you modified) may disappear: include their source code (if the license allows), and note in the setup program and the README where they came from.
 
 ### Stata packages
 
@@ -106,11 +124,13 @@ When Stata packages include Mata libraries, the (separate) Mata index of such fi
 
 ***Adding to replication package***
 
-The following files should be included in your replication package:
+You may include the project-local `ado` folder in your replication package:
 
 ```bash
 code/ado/*
 ```
+
+Even then, keep the install code above in your main or setup program, so that the source of each package is documented. Leave out compiled plugins (files ending in `.plugin`, `.dll`, `.so`, or `.dylib`, as installed by packages such as `gtools`): they differ by platform, and the install code recreates them.
 
 ### R packages
 
@@ -137,6 +157,12 @@ renv/settings.json
 ```
 
 Do not include the entire `renv` directory, in particular not the `renv/library` subdirectory, as it is platform-specific (of no use to other platforms), and can be very large.
+
+### Python, Julia, and MATLAB
+
+- **Python**: create an environment (`venv` or `conda`) for the project, and include a `requirements.txt` (for `pip`) or `environment.yml` (for `conda`) that lists the packages you installed, with versions (for instance, `numpy==1.26.4`). Do not include the environment folder itself.
+- **Julia**: include the project's `Project.toml` and `Manifest.toml`; the replicator runs `Pkg.instantiate()`.
+- **MATLAB**: toolboxes cannot be installed by code. List each toolbox the code uses in the README, with its version (the MATLAB command `ver` lists them). Functions from the MATLAB File Exchange or other websites are included as source code (`.m` files), with their origin noted.
 
 ---
 
