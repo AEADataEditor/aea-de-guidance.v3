@@ -202,7 +202,7 @@ def main():
     hits("LICENSE files", [rel(p, root) for p in files if p.name.lower().startswith("licen") and len(p.relative_to(root).parts) <= 2])
 
     section("Code")
-    hits("main-file candidates", [rel(p, root) for p in files if ext(p) not in LOG_EXT and re.match(r"(main|master|run_?all|00_)", p.name, re.I)])
+    hits("main-file candidates", [rel(p, root) for p in files if ext(p) not in LOG_EXT and ext(p) in CODE_EXT | {".mk", ""} and re.search(r"(^0+_|main|master|run_?all|runall|^make|^run\b)", p.name, re.I)])
     hits("empty or whitespace-only code files", [rel(p, root) for p in code if not texts[p].strip()])
     per_file = lambda rx, excl=None: [f"{n:6d} {rel(p, root)}" for p, n in sorted(
         ((p, sum(1 for ln in texts[p].splitlines() if rx.search(ln) and not (excl and excl.search(ln)))) for p in code),
@@ -217,10 +217,29 @@ def main():
                     yield f"{rel(p, root)}:{i}: {ln.strip()[:140]}"
     hits("cd / setwd / chdir", lines_matching(RX["cd"]))
     hits("install steps (also commented out)", lines_matching(RX["install"]))
-    hits("shell-outs (shell, !, system)", lines_matching(RX["shell"]))
+    shell_rx = {".do": re.compile(r"^\s*(shell\s|!|winexec\s|rsource\b|python\s*:|python\s+script)", re.I),
+                ".ado": re.compile(r"^\s*(shell\s|!|winexec\s)", re.I)}
+    other_rx = re.compile(r"(\bsystem\s*\(|os\.system|subprocess\.|system2\s*\(|\bshell\.exec)")
+    shell_rx[".ipynb"] = re.compile(r"(os\.system|subprocess\.|^\s*!\w|^\s*%run)")
+    def shellouts():
+        for p in code:
+            rx = shell_rx.get(ext(p), other_rx if ext(p) in {".r", ".rmd", ".py", ".ipynb", ".m", ".jl"} else None)
+            if rx is None:
+                continue
+            for i, ln in enumerate(texts[p].splitlines(), 1):
+                if rx.search(ln):
+                    yield f"{rel(p, root)}:{i}: {ln.strip()[:140]}"
+    hits("shell-outs to other software (shell, !, system, subprocess)", shellouts())
     hits("lock / environment files", [rel(p, root) for p in files if p.name in ("renv.lock", "environment.yml", "Project.toml", "Makefile", "DESCRIPTION", "pyproject.toml") or p.name.startswith("requirements")] +
          sorted({rel(p.parent, root) + "/" for p in files if p.parent.name == "ado"}))
-    hits("files using cloud platforms / APIs / downloads", [rel(p, root) for p in code if RX["cloud"].search(texts[p])])
+    platforms = {"Google Earth Engine": r"ee\.Initialize|earthengine|ee\.ImageCollection", "Google Cloud / BigQuery": r"bigquery|google\.cloud|googleapis",
+                 "Amazon Web Services": r"boto3|s3://|\baws\s", "Web API (key)": r"api_?key", "Downloads from the web": r"requests\.get|httr::GET|download\.file|urlretrieve|copy\s+\"?https?:|wget\s|curl\s|import\s+delimited\s+(using\s+)?\"?https?:|use\s+\"?https?:"}
+    plat = []
+    for name, rx in platforms.items():
+        fl = [rel(p, root) for p in code if re.search(rx, texts[p], re.I)]
+        if fl:
+            plat.append(f"{name}: {', '.join(fl[:4])}{' ...' if len(fl) > 4 else ''}")
+    hits("cloud platforms, APIs and downloads used by the code (must be README requirements; platforms are not trusted archives)", plat)
 
     section("Data and hygiene")
     hits("files over 100 MB", [f"{rel(p, root)} ({human(sizes[p])})" for p in files if sizes[p] > 100 * 2**20])
@@ -271,7 +290,7 @@ def main():
                  and not any(part.startswith(".") for part in p.relative_to(root).parts)
                  and not p.name.startswith(("stdout-", "stderr-")) and p.relative_to(root).parts[0] != "tro"]
     dataflow.report({p: texts[p] for p in code}, root, data_like, list(docs.values()),
-                    re.compile(r"(main|master|run_?all|00_|runall|make)", re.I), hits, rel)
+                    re.compile(r"(^0+_|.*main|.*master|.*run_?all|.*runall|^make|^run\b)", re.I), hits, rel)
 
     urls = defaultdict(set)
     for p, t in list(docs.items()) + [(p, texts[p]) for p in code]:

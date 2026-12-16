@@ -50,6 +50,8 @@ It runs the mechanical checks below (layout, README candidates, paths, installs,
   - It is a file exactly as delivered by its provider (same file, same format): the README's dataset list must name it, with its source, citation, and access (load `references/data-citations.md`, and `references/restricted-data.md` if not provided).
   - It was made by the authors from other data (an extract, a merge, a cleaned or collapsed file, a conversion to another format, such as `.dta` files made from data the provider distributes as SAS or CSV, or files made in an enclave, by an online platform, or in other software): **the program that made it must be in the package**, even if it can only run where the confidential data are. If it is missing, that is "must fix".
   - Names that suggest processing (`clean`, `final`, `analysis`, `merged`, `panel`, `sample`, ...) are flagged by the survey: ask the author when you cannot tell.
+  - **Confidential data read inside an enclave** (CASD, RDC, a statistical office): the files the code reads are often not the provider's files but extracts or conversions (for instance Stata files made from data the enclave holds in SAS format). Do not stop at "the README must describe them": **ask the author, for each file, whether it is exactly what the provider delivers**. If not, or if they cannot say, report "the program that creates these files is missing (must fix, or confirm they are delivered in this form)".
+  - The survey also lists **MATLAB functions** the code calls that neither the package nor common MATLAB defines: a missing helper function is "must fix" (missing code); a toolbox function (e.g. `pca`, `skewness` from the Statistics Toolbox) must be listed in the README's requirements.
   - Report the result even when both lists are empty ("data provenance: checked, every input is provided or created by the code").
 
 **Code**
@@ -79,12 +81,12 @@ It runs the mechanical checks below (layout, README candidates, paths, installs,
 
 ## 2. Load references by condition
 
-Always load `references/code-checklist.md` (the AEA checklist), `references/readme.md` (README requirements), and `references/manuscript.md` (what the manuscript must contain). Load `references/template-readme.md` (the template README, with instructions and examples for each section) when you check README content in detail or draft README text. Then load only what applies. **Every reference starts with a "What to check" list: apply all of it**, and read the sections it points to before reporting on them.
+Always load `references/code-checklist.md` (the AEA checklist), `references/readme.md` (README requirements), and `references/manuscript.md` (what the manuscript must contain). Load `references/template-readme.md` (the template README, with instructions and examples for each section) when you check README content in detail or draft README text. Then load only what applies. **Every reference starts with a "What to check" list: apply all of it**, and read the sections it points to before reporting on them. Each reference starts with a **What to check** list: read that list in full, then the parts of the reference that apply to what you found.
 
 | If the survey shows ... | Load |
 |---|---|
 | Data the authors did not create; data citations or data availability statements missing or incomplete (in the README or the manuscript) | `references/data-citations.md` |
-| Missing code for some step (reading raw data, cleaning, figures, maps, surveys); manual or GUI steps; manual download or unzip; numbers or tables typed or edited by hand. (Restricted data that are not included are *not* missing code.) | `references/code-completeness.md` |
+| Missing code for some step (reading raw data, cleaning, figures, maps, surveys); manual or GUI steps; manual download or unzip; numbers or tables typed or edited by hand. Restricted data that are not included are not missing code, but the programs that processed them (even inside an enclave) are required. | `references/code-completeness.md` |
 | Unclear layout; data and code mixed; more than 1,000 files; ZIP files; duplicates; `__MACOSX` or other clutter | `references/package-structure.md` |
 | No single main file; several main scripts or languages; scripts run in an order only the README explains | `references/main-file.md` (and `references/testing.md` for multi-step runs on SIVACOR) |
 | Drive letters, home directories, backslashes, `cd`/`setwd` not derived from one root, case mismatches | `references/paths.md` (its `sed` fix for backslashes must not touch LaTeX strings) |

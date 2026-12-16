@@ -71,11 +71,53 @@ def first_arg_stata(rest):
     return tok or None
 
 
+def first_argument(rest):
+    """Text of the first argument of a call whose '(' was just consumed."""
+    depth, quote = 0, None
+    for i, ch in enumerate(rest[:400]):
+        if quote:
+            if ch == quote:
+                quote = None
+        elif ch in "\"'":
+            quote = ch
+        elif ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            if depth == 0:
+                return rest[:i]
+            depth -= 1
+        elif ch == "," and depth == 0:
+            return rest[:i]
+    return rest[:400]
+
+
+def as_pattern(arg):
+    """A file name built from pieces (paste0, file.path, [..], +, sprintf) as a pattern: literal pieces kept, the rest '*'."""
+    parts, pos = [], 0
+    for m in QUOTED.finditer(arg):
+        between = arg[pos:m.start()]
+        if between.strip().endswith(","):
+            parts.append("/")                 # file.path(dir, "x.csv"), fullfile(...), os.path.join(...)
+        elif re.search(r"[A-Za-z0-9_]", between.split("(")[-1] if "(" in between else between):
+            parts.append("*")
+        parts.append(next(g for g in m.groups() if g is not None))
+        pos = m.end()
+    if not parts:
+        return None
+    if re.search(r"[A-Za-z0-9_]", arg[pos:].replace(")", "").replace("]", "")):
+        parts.append("*")
+    return "".join(parts)
+
+
 def file_args(rest):
-    """R/Python/MATLAB/Julia: the quoted strings inside the call; prefer the last that looks like a file name."""
+    """R/Python/MATLAB/Julia: the file named by the call; the first argument if it holds a string, otherwise
+    the last quoted string on the line that looks like a file name."""
+    pat = as_pattern(first_argument(rest))
+    if pat and re.search(r"[A-Za-z0-9]", pat):
+        return pat
     strings = [next(g for g in m.groups() if g is not None) for m in QUOTED.finditer(rest[:400])]
     files = [s for s in strings if re.search(r"\.[A-Za-z0-9]{1,8}$", s) and not s.startswith("-")]
-    return (files or strings[-1:] or [None])[-1]
+    return (files or [None])[-1]
 
 
 def analyse(programs, root):
@@ -124,6 +166,12 @@ def analyse(programs, root):
                     found_w.append((file_args(line[m.end():]), ""))
                 for m in M_READ.finditer(line):
                     found_r.append((file_args(line[m.end():]), ""))
+                m = re.match(r"^\s*load\s+([^\s;(-][^\s;]*)", line)          # command syntax: load setup
+                if m:
+                    found_r.append((m.group(1), ".mat"))
+                m = re.match(r"^\s*save\s+([^\s;(-][^\s;]*)", line)
+                if m:
+                    found_w.append((m.group(1), ".mat"))
             elif ext == ".jl":
                 for m in JL_WRITE.finditer(line):
                     found_w.append((file_args(line[m.end():]), ""))
@@ -211,6 +259,9 @@ def report(programs, root, data_files, readme_texts, main_re, hits, rel):
               and not all(outdir.search(f) for f in provided[k])]
     hits("data files in the package that no program reads or writes", [", ".join(provided[k][:2]) for k in sorted(unread)])
 
+    hits("MATLAB functions called but defined neither in the package nor in common MATLAB (missing helper, toolbox, or variable: check)",
+         matlab_unknown_functions(programs, root, rel))
+
     called, in_readme = called_programs(programs, root, readme_texts)
     entry = [p for p in programs if main_re.match(p.name)]
     # installed packages (ado/, stata_packages/, site-packages, renv), package markers and the skill's own files are not orphans
@@ -219,3 +270,76 @@ def report(programs, root, data_files, readme_texts, main_re, hits, rel):
     hits("programs that no other program calls (listed in README? / not mentioned)",
          [f"{rel(p, root)}  ({'in README' if p in in_readme else 'NOT in README'})" for p in sorted(orphans, key=lambda p: (p in in_readme, str(p)))])
     return reads, writes
+
+
+# Common MATLAB functions (base MATLAB and frequently used toolboxes); anything else that is
+# called but not defined in the package is listed for checking.
+MATLAB_BUILTIN = set("""
+abs accumarray acos acosh addpath all and any arrayfun asin asinh assert atan atan2 atanh axes axis bar barh bitand blkdiag
+bsxfun cat ceil cell cell2mat cellfun char chol circshift class clc clear clf close colon colorbar colormap columns cond conj
+contains containers cos cosh cov cummax cummin cumprod cumsum datenum datestr datetime deal deblank det diag diff disp display
+double eig eps erf erfc erfinv error eval exist exp expm eye false fclose feof feval fflush fgetl fieldnames figure fileparts
+find fix fliplr flipud floor fmincon fminbnd fminsearch fminunc fopen fprintf fread fsolve fullfile function fwrite fzero gamma
+gammainc gammaln gca gcf get getfield grid gradient hist histc histcounts histogram hold horzcat ifelse imag ind2sub inf
+input int2str int8 int16 int32 int64 integral interp1 interp2 interpn intersect inv ipermute isa iscell ischar iscolumn isdeployed
+isempty isequal isfield isfinite isfolder isinf isinteger islogical ismember isnan isnumeric isreal isrow isscalar issorted
+isspace isstruct isvector kron legend length line linsolve linspace log log10 log1p log2 logical lower lsqnonlin lu max mean
+median meshgrid min mkdir mod mvnrnd nan nanmax nanmean nanmin nanstd nansum nargin nargout nchoosek ndgrid ndims nnz norm
+normcdf normest norminv normpdf not num2cell num2str numel ones optimoptions optimset or orth parfor pause permute pinv plot
+plot3 polyfit polyval power prctile prod qr quantile quad rand randi randn randperm rank rat rcond real regexp regexprep rem
+repmat reshape rethrow return rmfield rng round rows scatter set setdiff setfield sign sin single sinh size sort sortrows
+sparse speye spline sprintf sqrt squeeze std strcat strcmp strcmpi strfind string strjoin strrep strsplit strtrim struct
+structfun sub2ind subplot sum surf svd tan tanh text tic title toc trace transpose trapz tril triu true uint8 uint16 uint32
+uint64 union unique upper var vertcat warning while xlabel xlim ylabel ylim zeros zlabel zlim fminsearchbnd quadgk ode45 ode15s
+ode23 polyder roots fft ifft conv filter interp1q ksdensity mvnpdf mvncdf chi2inv chi2cdf tinv tcdf finv fcdf betainv betacdf
+gaminv gamcdf exprnd unifrnd normrnd binornd poissrnd randsample regress fitlm lsqcurvefit lsqlin quadprog linprog
+expint legendre besselj kmeans pdist tabulate table readtable writetable array2table cell2table table2array height width
+categorical datetime duration seconds minutes hours days years calendarDuration print saveas exportgraphics drawnow axis
+box shading view camlight lighting patch fill area errorbar semilogx semilogy loglog yyaxis xticks yticks xticklabels
+yticklabels xtickangle annotation suptitle sgtitle tiledlayout nexttile hline vline sum cumtrapz floor iscellstr validatestring
+inputParser varargin varargout nargchk narginchk nargoutchk isprop isobject methods properties exist which cd pwd dir ls delete
+rmdir movefile copyfile tempdir tempname getenv setenv system dos unix computer ver version verLessThan parpool gcp batch
+fetchOutputs distributed gather gpuArray containers keys values isKey remove try catch end if else elseif for switch case
+otherwise break continue global persistent clearvars who whos load save mat2str str2num str2double num2str int2str dec2bin
+bin2dec hex2dec dec2hex fix idivide mat2cell histc unique ismembertol uniquetol floor ceil max min cummax isdiag issymmetric
+null kron trace expm logm sqrtm funm lyap dlyap qz schur hess balance gsvd eigs svds lsqr pcg gmres bicgstab spalloc spones
+nonzeros spfun full issparse sprand sprandn
+""".split())
+
+
+def matlab_unknown_functions(programs, root, rel):
+    """Names called like functions in .m files that the package does not define and MATLAB does not provide (heuristic)."""
+    mfiles = {p: program_text(p, t) for p, t in programs.items() if p.suffix.lower() == ".m"}
+    if not mfiles:
+        return []
+    defined = {p.stem.lower() for p in programs}
+    for t in mfiles.values():
+        defined |= {m.lower() for m in re.findall(r"^\s*function\s+(?:\[?[^=\n]*\]?\s*=\s*)?(\w+)", t, re.M)}
+    shared = set()                     # scripts share one workspace: variables set or loaded anywhere
+    for t in mfiles.values():
+        shared |= {m.lower() for m in re.findall(r"(?<![\w.])(\w+)\s*(?:\([^)=]*\))?\s*=(?!=)", t)}
+        shared |= {w.lower() for ln in re.findall(r"^\s*(?:load|global)\s+([^\n;%(]*)", t, re.M) for w in ln.split()}
+        shared |= {Path(s).stem.lower() for s in re.findall(r"load\s*\(\s*'([^']+)'", t)}
+    toolbox = re.compile(r"^((gam|beta|norm|logn|exp|unif|bino|pois|chi2|t|f|wbl|ev|gev|gp|nbin|geo|hyge|rayl|ncx2|nct|ncf|mvn|mvt)(pdf|cdf|inv|rnd|stat|fit|like)|"
+                         r"(read|write)(table|matrix|cell|timetable|struct|lines)|import\w*|export\w*|str\w+|is\w+|num\w+|fit\w*|plot\w*)$", re.I)
+    unknown = defaultdict(list)
+    for p, t in mfiles.items():
+        code = "\n".join(re.sub(r"%.*$", "", re.sub(r"'[^'\n]*'", "''", ln)) for ln in t.splitlines())
+        local = {m.lower() for m in re.findall(r"(?<![\w.])(\w+)\s*(?:\([^)=]*\))?\s*=(?!=)", code)}
+        local |= {m.lower() for m in re.findall(r"^\s*for\s+(\w+)", code, re.M)}
+        for fl in re.findall(r"^\s*function\s+(.*)$", code, re.M):
+            local |= {w.lower() for w in re.findall(r"\w+", fl)}
+        for m in re.findall(r"@\s*\(([^)]*)\)", code):              # anonymous functions: @(x, y) ...
+            local |= {w.lower() for w in re.findall(r"\w+", m)}
+        for m in re.findall(r"\[([^\]=]*)\]\s*=(?!=)", code):      # [a, b] = ...
+            local |= {w.lower() for w in re.findall(r"\w+", m)}
+        local |= {w.lower() for ln in re.findall(r"^\s*(?:load|global)\s+([^\n;(]*)", code, re.M) for w in ln.split()[1:]}
+        calls = re.findall(r"(?<![\w.'])([A-Za-z]\w*)\s*\(", code)
+        calls += re.findall(r"^\s*([A-Za-z]\w*)\s*;?\s*$", code, re.M)        # command-form call of a script
+        for c in calls:
+            k = c.lower()
+            if k not in defined and k not in local and k not in MATLAB_BUILTIN and c not in unknown or (c in unknown and rel(p, root) not in unknown[c]):
+                if k in defined or k in local or k in shared or k in MATLAB_BUILTIN or toolbox.match(k):
+                    continue
+                unknown[c].append(rel(p, root))
+    return [f"{c}  [{', '.join(sorted(set(w))[:3])}]" for c, w in sorted(unknown.items())]

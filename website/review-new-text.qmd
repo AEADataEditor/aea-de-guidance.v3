@@ -109,6 +109,43 @@ Mentioning the approval only in a cover letter, or in the README, is not suffici
 - For randomized controlled trials, see [Aligning the AEA RCT Registry and the AEA Data and Code Repository](/faq/rct-registry-alignment.qmd).
 :::
 
+## Additional documents next to the README
+
+[`website/prepare-readme-auxiliary.qmd`](/prepare-readme-auxiliary.qmd)
+
+::: {.callout-note collapse="true" title="For agents: what to check (front matter `agent-checks`)"}
+- Exactly one README carries the required information. Other README files are only identical copies in another format (e.g. the Word source of the PDF), or READMEs in subfolders that add detail.
+- Documents that hold README information on their own (a separate data availability statement, a separate instructions file) are flagged: their core content must be in the README.
+- Each additional document is named in the README by file name, with a summary of what matters (for access: that an application is needed, to whom, approximate cost and time), and is in PDF, TXT, or Markdown.
+:::
+
+::: {.review-block}
+**The rule: one README.** A replicator, and the Data Editor, must find all the [required information](/prepare-readme.qmd) in a single README. This page describes the exception: additional documents that give **more detail** than the README needs, or detail **too long or complicated** to put in the README.
+
+#### When an additional document is appropriate
+
+- **Complex access procedures.** If obtaining the data takes two pages to explain (how to apply, what to write in the application, which forms to sign, how much to pay, how long it takes), put the full procedure in a separate document.
+- **Codebooks and data dictionaries**, survey instruments, and experimental instructions (see [When some data cannot be provided](/prepare-data-not-provided.qmd#codebook) and [Ethics and IRB approval](/prepare-ethics.qmd)).
+- **Detailed technical instructions** that only some replicators need: setting up a computing cluster or a secure environment, step-by-step instructions for software with a graphical interface, the construction of a complicated variable.
+- **READMEs in subfolders**, for instance describing the files of one data source, as long as the main README covers what the subfolder contains.
+
+#### What the README must still say
+
+The additional document adds detail; it does not replace any part of the README. The README must still contain every required element, **in summary**, and name the document by its file name. For example, in the data availability statement:
+
+> The tax records are confidential and held by the national statistical office. Access requires an application to the office's research data center, including a project description and a data security plan; approval takes about six months and there is a fee of about €2,000 per year. Access is only possible on site. The full procedure, with the application forms, is described in `docs/access-tax-records.pdf`.
+
+Not acceptable:
+
+- A README that only says "see `Data Availability Statement.docx`" for where the data come from: the data availability statement is part of the README. Merge it into the README.
+- Two READMEs with different content (for instance a `README.md` and a `README.pdf` that were updated separately, or a "Replication instructions" document next to the README). Keep one; if you provide a copy in another format, it must be identical.
+
+#### Format and location
+
+- Additional documents must also be readable online: **PDF, TXT, or Markdown** (a Word or LaTeX source may accompany them).
+- Put them in a clearly named folder, such as `docs/`, and list them in the README's description of the package contents.
+:::
+
 ## Step 3 - Submit
 
 [`website/step-3.qmd`](/step-3.qmd)
@@ -162,43 +199,6 @@ If you make changes to the manuscript other than to citations or the bibliograph
 #### At the proof stage
 
 When returning proofs, **confirm that all requested changes to the replication package**, as listed in the action items for the openICPSR deposit, **have been completed**. The DOI of your replication package is assigned when it is published; see [this FAQ](/faq/doi-openicpsr-deposit.qmd) for how to cite it before then.
-:::
-
-## Additional documents next to the README
-
-[`website/prepare-readme-auxiliary.qmd`](/prepare-readme-auxiliary.qmd)
-
-::: {.callout-note collapse="true" title="For agents: what to check (front matter `agent-checks`)"}
-- Exactly one README carries the required information. Other README files are only identical copies in another format (e.g. the Word source of the PDF), or READMEs in subfolders that add detail.
-- Documents that hold README information on their own (a separate data availability statement, a separate instructions file) are flagged: their core content must be in the README.
-- Each additional document is named in the README by file name, with a summary of what matters (for access: that an application is needed, to whom, approximate cost and time), and is in PDF, TXT, or Markdown.
-:::
-
-::: {.review-block}
-**The rule: one README.** A replicator, and the Data Editor, must find all the [required information](/prepare-readme.qmd) in a single README. This page describes the exception: additional documents that give **more detail** than the README needs, or detail **too long or complicated** to put in the README.
-
-#### When an additional document is appropriate
-
-- **Complex access procedures.** If obtaining the data takes two pages to explain (how to apply, what to write in the application, which forms to sign, how much to pay, how long it takes), put the full procedure in a separate document.
-- **Codebooks and data dictionaries**, survey instruments, and experimental instructions (see [When some data cannot be provided](/prepare-data-not-provided.qmd#codebook) and [Ethics and IRB approval](/prepare-ethics.qmd)).
-- **Detailed technical instructions** that only some replicators need: setting up a computing cluster or a secure environment, step-by-step instructions for software with a graphical interface, the construction of a complicated variable.
-- **READMEs in subfolders**, for instance describing the files of one data source, as long as the main README covers what the subfolder contains.
-
-#### What the README must still say
-
-The additional document adds detail; it does not replace any part of the README. The README must still contain every required element, **in summary**, and name the document by its file name. For example, in the data availability statement:
-
-> The tax records are confidential and held by the national statistical office. Access requires an application to the office's research data center, including a project description and a data security plan; approval takes about six months and there is a fee of about €2,000 per year. Access is only possible on site. The full procedure, with the application forms, is described in `docs/access-tax-records.pdf`.
-
-Not acceptable:
-
-- A README that only says "see `Data Availability Statement.docx`" for where the data come from: the data availability statement is part of the README. Merge it into the README.
-- Two READMEs with different content (for instance a `README.md` and a `README.pdf` that were updated separately, or a "Replication instructions" document next to the README). Keep one; if you provide a copy in another format, it must be identical.
-
-#### Format and location
-
-- Additional documents must also be readable online: **PDF, TXT, or Markdown** (a Word or LaTeX source may accompany them).
-- Put them in a clearly named folder, such as `docs/`, and list them in the README's description of the package contents.
 :::
 
 # Text added to existing pages
@@ -352,6 +352,8 @@ It runs the mechanical checks below (layout, README candidates, paths, installs,
   - It is a file exactly as delivered by its provider (same file, same format): the README's dataset list must name it, with its source, citation, and access (load `references/data-citations.md`, and `references/restricted-data.md` if not provided).
   - It was made by the authors from other data (an extract, a merge, a cleaned or collapsed file, a conversion to another format, such as `.dta` files made from data the provider distributes as SAS or CSV, or files made in an enclave, by an online platform, or in other software): **the program that made it must be in the package**, even if it can only run where the confidential data are. If it is missing, that is "must fix".
   - Names that suggest processing (`clean`, `final`, `analysis`, `merged`, `panel`, `sample`, ...) are flagged by the survey: ask the author when you cannot tell.
+  - **Confidential data read inside an enclave** (CASD, RDC, a statistical office): the files the code reads are often not the provider's files but extracts or conversions (for instance Stata files made from data the enclave holds in SAS format). Do not stop at "the README must describe them": **ask the author, for each file, whether it is exactly what the provider delivers**. If not, or if they cannot say, report "the program that creates these files is missing (must fix, or confirm they are delivered in this form)".
+  - The survey also lists **MATLAB functions** the code calls that neither the package nor common MATLAB defines: a missing helper function is "must fix" (missing code); a toolbox function (e.g. `pca`, `skewness` from the Statistics Toolbox) must be listed in the README's requirements.
   - Report the result even when both lists are empty ("data provenance: checked, every input is provided or created by the code").
 - Compiled code (Fortran, C, C++): source, compiler and version, build instructions or `Makefile`.
 - Steps run on cloud platforms or web services (Google Earth Engine, cloud notebooks, APIs, survey platforms): listed as requirements? their code included? their outputs deposited?
@@ -361,7 +363,8 @@ It runs the mechanical checks below (layout, README candidates, paths, installs,
 - **Links**: the survey counts the URLs and DOIs in the documentation (README, data availability statements in `.docx`/`.pdf`/`.md`/`.txt`) and the code. Dead links to data sources are a frequent finding. Checking them contacts each site, so **ask the author first**: show the list (`python scripts/survey.py <root> --list-links`), then, if they agree, run `--check-links`, which uses only Python and installs nothing. It reports failed links (with the file that cites them), links that refuse automated checks (open those by hand), and links redirected to another site. If the author prefers a dedicated link checker, use one that is already installed (check with `command -v` or, on Windows, `where`): `lychee` (single program; `lychee --no-progress README.md`), `markdown-link-check` (Node.js, Markdown only; `npx markdown-link-check README.md`), or `linkchecker` (Python 3.10+, for HTML). Install one only with the author's permission, and only for the user, not system-wide: `winget install --id lycheeverse.lychee`, `scoop install lychee`, `brew install lychee`, `cargo install lychee`, or `pipx install linkchecker`.
 - Data on people (surveys, experiments, interviews, field work, individual-level records): ethics/IRB approval must be in the manuscript's title-page footnote.
 - Possible personal information (PII) in data the authors will publish: check only variable names (the header line of CSV files; variable lists in codebooks or code) for names, addresses, birth dates, IDs, phone numbers, e-mails, exact coordinates. Do not read data rows. If the data are not present, report PII as "cannot tell", not as "none found".
-Always load `references/code-checklist.md` (the AEA checklist), `references/readme.md` (README requirements), and `references/manuscript.md` (what the manuscript must contain). Load `references/template-readme.md` (the template README, with instructions and examples for each section) when you check README content in detail or draft README text. Then load only what applies. **Every reference starts with a "What to check" list: apply all of it**, and read the sections it points to before reporting on them.
+Always load `references/code-checklist.md` (the AEA checklist), `references/readme.md` (README requirements), and `references/manuscript.md` (what the manuscript must contain). Load `references/template-readme.md` (the template README, with instructions and examples for each section) when you check README content in detail or draft README text. Then load only what applies. **Every reference starts with a "What to check" list: apply all of it**, and read the sections it points to before reporting on them. Each reference starts with a **What to check** list: read that list in full, then the parts of the reference that apply to what you found.
+| Missing code for some step (reading raw data, cleaning, figures, maps, surveys); manual or GUI steps; manual download or unzip; numbers or tables typed or edited by hand. Restricted data that are not included are not missing code, but the programs that processed them (even inside an enclave) are required. | `references/code-completeness.md` |
 | Data not in the package: restricted, confidential, licensed, proprietary, too large, on a server or in an enclave, or withheld via `.sivacorignore` | `references/restricted-data.md` (access, preservation, affirmation of support, codebook) and `references/package-structure.md` |
 **Links**: cite only URLs that appear in the references (the `Source:` lines and the links in the text). Never build a URL from a reference file name: `paths.md` does not correspond to a page `paths.html`.
 
