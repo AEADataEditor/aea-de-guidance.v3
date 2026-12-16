@@ -1,0 +1,77 @@
+---
+title: "Code to include"
+description: "All code, from raw data to tables and figures, in native form, with no manual steps."
+agent-checks:
+  - "Code for every step: reading raw data, cleaning, analysis, every table and figure, maps, surveys and experiments, data anonymization."
+  - "Every function or module called is included or installed; every input file read is provided or created by included code (including code run in an enclave or in other software)."
+  - "Compiled code (Fortran, C, C++, CUDA) has its source code and a Makefile or build script that compiles it (compiler and version, flags, libraries such as LAPACK, OpenMP, MPI); no compiled executables or object files are included."
+  - "Steps run on cloud platforms or web services: platform listed in the README, code included, outputs deposited."
+  - "No manual steps beyond setting a root path; no numbers or tables entered or edited by hand."
+---
+
+[◀ Back to What goes into a replication package](/preparing-for-data-deposit.qmd)
+
+
+It should be obvious that your replication package should contain all code used to generate the results in your manuscript.
+
+::: {#code-to-include .callout-note collapse="true" icon=false title="Code to include"}
+This includes 
+
+- [ ] code to read in raw data,
+- [ ] code to clean and process data, 
+- [ ] code to analyze data and estimate models, and
+- [ ] code to generate tables and figures.
+
+This applies even to
+
+- [ ] maps and other complex visualizations ([guidance](https://social-science-data-editors.github.io/guidance/guidance-reproducible-gis-analysis.html))
+- [ ] web scraping code
+- [ ] code that processes confidential data (see [Structure in the presence of confidential data](/prepare-structure.qmd#structure-in-the-presence-of-confidential-unpublished-data))
+- [ ] code that anonymizes data
+- [ ] code that prepares surveys and runs experiments ([guidance](https://www.aeaweb.org/journals/data/policy-experimental-surveys))
+
+In all cases, it is possible that "code" is not a program, but human-readable instructions on how to perform a manipulation. 
+
+- For instance, despite the [availability of scriptable GIS software](https://social-science-data-editors.github.io/guidance/guidance-reproducible-gis-analysis.html), many economists prefer to use GUI-based GIS software, and manually construct maps.
+- For instance, many websites providing data have only an interactive process to acquire or request data, and no single download link. In such cases, detailed instructions on how to acquire the data may be necessary (see [https://doi.org/10.5281/zenodo.10983009](https://doi.org/10.5281/zenodo.10983009) for an example). We do encourage authors to use APIs where available.
+:::
+
+::: {#how-to-include .callout-note collapse="true" icon=false title="How to include"}
+Code should be included in its "native" form, i.e., the format that the software expects to read it in. For instance, Stata code should be in `.do` files, R code in `.R` files, Qualtrics surveys in `.qsf` files, etc.
+:::
+
+::: {#no-manual-modifications .callout-note collapse="true" icon=false title="No manual modifications"}
+The replication package should reproduce the tables and figures, as well as any in-text numbers, by **running code without manual intervention**. 
+
+> The only exception to this rule is a single change to set a small number of program and data directory paths.
+
+While running a small number of distinct programs separately  is acceptable (in some cases even desirable), it is **not acceptable** to require replicators to manually enter numbers, or configure parameter files, in order to reproduce the tables and figures in the paper. Nevertheless, it should be clear from the manuscript and the code how a replicator might deviate from the tables and figures in the paper. 
+:::
+
+::: {#complete-runnable-code .callout-note collapse="true" icon=false title="Complete, runnable code"}
+The code must run as provided, on another computer. Before depositing, check that
+
+- [ ] every **function, script, or module that your code calls** is included or installed by the code: MATLAB functions in their own `.m` files, R helper scripts that are `source()`d, Python modules, Stata programs in `.ado` files;
+- [ ] every **input file that your code reads is either provided or created by code in the package**. If an intermediate file (for instance a `.dta`, `.mat`, or `.csv` file) was created by a program that is not in the package, add that program, including programs that were run inside a secure enclave or in a different software (for instance, SAS code that creates Stata files from confidential data);
+- [ ] **compiled code** (Fortran, C, C++, ...) comes with its source code and a **`Makefile` or build script** (see *Compiled code* below);
+- [ ] the code runs from start to finish **without errors** in a fresh environment (see [Considering the replicator](/prepare-replicator.qmd#re-run-your-replication-package)).
+:::
+
+::: {#compiled-code .callout-note collapse="true" icon=false title="Compiled code (Fortran, C, C++)"}
+If part of your code is compiled (Fortran, C, C++, CUDA, ...), the replicator must be able to build it from source. Provide
+
+- the **source code** of every program and module, including code you obtained from others;
+- a **`Makefile`** (or a build script, such as `build.sh` or `build.bat`) that compiles everything, in the right order, with the options you used: compiler and version (for instance, `gfortran` 13.2 or Intel `ifx` 2024.1), compilation flags (optimization level, `-fopenmp`), and the libraries it links (LAPACK, BLAS, MPI, ...). Compiling by hand from instructions in the README is error-prone, and in Fortran the order of modules matters;
+- in the README, the compiler, the libraries, and how to run the build (the main program can run the build itself).
+
+Do **not** include compiled executables, object files (`.o`, `.mod`), or libraries: they work on one platform only. See also [Considering the replicator](/prepare-replicator.qmd) on free compilers.
+:::
+
+::: {#cloud-platforms .callout-note collapse="true" icon=false title="Code run on cloud platforms or web services"}
+Some steps may be run on platforms that are not part of the package: Google Earth Engine, cloud notebooks, web APIs, or online survey tools. These platforms change, and may disappear. Therefore
+
+- [ ] list each such platform in the README's **computational requirements**, including any account, registration, or cost needed to use it;
+- [ ] include **all code that was run on the platform** in the replication package (for instance, Earth Engine scripts), even if it cannot be run elsewhere;
+- [ ] deposit the **outputs** of those steps (the data your other code reads) in a trusted repository, so that the remaining steps can be reproduced without the platform (see [Where the data must be](/prepare-structure.qmd#where-the-data-must-be));
+- [ ] say in the README which results can be reproduced without the platform (see [Partial reproduction](/prepare-readme.qmd#partial-reproduction)).
+:::

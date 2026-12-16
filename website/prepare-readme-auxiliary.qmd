@@ -1,0 +1,35 @@
+---
+title: "Additional documents next to the README"
+description: "When detail may go into a separate document, and what the README must still say."
+agent-checks:
+  - "Exactly one README carries the required information. Other README files are only identical copies in another format (e.g. the Word source of the PDF), or READMEs in subfolders that add detail."
+  - "Documents that hold README information on their own (a separate data availability statement, a separate instructions file) are flagged: their core content must be in the README."
+  - "Each additional document is named in the README by file name, with a summary of what matters (for access: that an application is needed, to whom, approximate cost and time), and is in PDF, TXT, or Markdown."
+---
+
+[◀ Back to Writing the README](/prepare-readme.qmd)
+
+**The rule: one README.** A replicator, and the Data Editor, must find all the [required information](/prepare-readme.qmd) in a single README. This page describes the exception: additional documents that give **more detail** than the README needs, or detail **too long or complicated** to put in the README.
+
+## When an additional document is appropriate
+
+- **Complex access procedures.** If obtaining the data takes two pages to explain (how to apply, what to write in the application, which forms to sign, how much to pay, how long it takes), put the full procedure in a separate document.
+- **Codebooks and data dictionaries**, survey instruments, and experimental instructions (see [When some data cannot be provided](/prepare-data-not-provided.qmd#codebook) and [Ethics and IRB approval](/prepare-ethics.qmd)).
+- **Detailed technical instructions** that only some replicators need: setting up a computing cluster or a secure environment, step-by-step instructions for software with a graphical interface, the construction of a complicated variable.
+- **READMEs in subfolders**, for instance describing the files of one data source, as long as the main README covers what the subfolder contains.
+
+## What the README must still say
+
+The additional document adds detail; it does not replace any part of the README. The README must still contain every required element, **in summary**, and name the document by its file name. For example, in the data availability statement:
+
+> The tax records are confidential and held by the national statistical office. Access requires an application to the office's research data center, including a project description and a data security plan; approval takes about six months and there is a fee of about €2,000 per year. Access is only possible on site. The full procedure, with the application forms, is described in `docs/access-tax-records.pdf`.
+
+Not acceptable:
+
+- A README that only says "see `Data Availability Statement.docx`" for where the data come from: the data availability statement is part of the README. Merge it into the README.
+- Two READMEs with different content (for instance a `README.md` and a `README.pdf` that were updated separately, or a "Replication instructions" document next to the README). Keep one; if you provide a copy in another format, it must be identical.
+
+## Format and location
+
+- Additional documents must also be readable online: **PDF, TXT, or Markdown** (a Word or LaTeX source may accompany them).
+- Put them in a clearly named folder, such as `docs/`, and list them in the README's description of the package contents.

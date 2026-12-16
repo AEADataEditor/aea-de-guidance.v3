@@ -17,10 +17,10 @@ On the right, under "Change status", choose "Recall submission"
 
 You should then be able to upload and make changes.
 
-Once you are done, choose "[Re-submit](/data-deposit-aea.qmd#submitting-to-the-data-editor)" from the same menu.
+Once you are done, choose "[Re-submit](/deposit-aea-submit.qmd#submitting-to-the-data-editor)" from the same menu.
 
 ### The Data Editor staff can request revisions
 
 If you received a notice via the openICPSR communication log requesting revisions, you should be able to make modifications as outlined in the request. You should be all set.
 
-Again, once you are done, choose "[Re-submit](/data-deposit-aea.qmd#submitting-to-the-data-editor)" from the same menu as above.
+Again, once you are done, choose "[Re-submit](/deposit-aea-submit.qmd#submitting-to-the-data-editor)" from the same menu as above.

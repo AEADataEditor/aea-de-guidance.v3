@@ -13,7 +13,7 @@ From the [output from SIVACOR](https://docs.sivacor.org/docs/step4-download/), y
 
 - use the `Replicated Package` ZIP file, and **replace the entire content** of your draft openICPSR deposit. 
 - not remove any files from the ZIP file.
-- upload the ZIP file using the ["Import"](/data-deposit-aea.qmd#importing-zip-files) function in your draft openICPSR deposit.
+- upload the ZIP file using the ["Import"](/deposit-aea-upload.qmd#importing-zip-files) function in your draft openICPSR deposit.
 
 The ZIP file contains your entire upload (minus any explicitly deleted files!), plus any generated output and log files, as well as the **certificate** which documents that you ran this replication package through SIVACOR.
 
