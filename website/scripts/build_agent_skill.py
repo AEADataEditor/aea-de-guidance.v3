@@ -231,15 +231,16 @@ def build_references():
 
 
 def check_skill_md():
-    """Every references/*.md that SKILL.md names must exist."""
-    skill_md = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-    named = set(re.findall(r"references/([\w\-]+\.md)", skill_md))
+    """Every references/*.md and checks/*.md that SKILL.md or a check module names must exist."""
+    text = "\n".join(p.read_text(encoding="utf-8") for p in [SKILL / "SKILL.md", *sorted((SKILL / "checks").glob("*.md"))])
+    named = set(re.findall(r"references/([\w\-]+\.md)", text))
     missing = sorted(n for n in named if n not in REFERENCES and n not in ("README.md", TEMPLATE_REF))
+    missing += sorted(f"checks/{n}" for n in set(re.findall(r"checks/([\w\-]+\.md)", text)) if not (SKILL / "checks" / n).exists())
     unused = sorted(r for r in REFERENCES if r not in named)
     if missing:
-        sys.exit(f"SKILL.md names reference files that are not generated: {missing}")
+        sys.exit(f"SKILL.md or checks/ name files that do not exist: {missing}")
     if unused:
-        print(f"note: reference files not named in SKILL.md: {unused}", file=sys.stderr)
+        print(f"note: reference files not named in SKILL.md or checks/: {unused}", file=sys.stderr)
 
 
 def main():

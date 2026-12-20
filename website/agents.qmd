@@ -44,9 +44,11 @@ and load its reference files only as it directs.
 
 | File | Used when |
 |---|---|
-| `SKILL.md` | Always: ground rules, how to survey the package, which references to load, how to report. |
-| `scripts/survey.py` (with `dataflow.py`) | Always, first: a read-only Python script (Windows, macOS, Linux; no installation) that runs the mechanical checks and prints a count for each: layout, README, paths, installs, hidden, duplicate, and large files; the **data flow** (inputs that no program creates and that are not provided, programs nothing calls); and the links found. With the author's permission, `--check-links` checks the links. |
-| `references/code-checklist.md`, `readme.md`, `manuscript.md` | Always: the [checklist for preparing code](/preparing-replication-package.qmd), [README requirements](/prepare-readme.qmd), and [what the manuscript must contain](/step-3.qmd). |
+| `SKILL.md` | Always: a short core with the ground rules, the survey, and which check modules to load. |
+| `scripts/survey.py` (with `dataflow.py`) | Always, first: a read-only Python script (Windows, macOS, Linux; no installation) that runs the mechanical checks and prints a count for each: layout, README, packages and compiled code, paths, installs, hidden, duplicate, and large files; the **data flow** (inputs that no program creates and that are not provided, programs nothing calls); and the links found. With the author's permission, `--check-links` checks the links. |
+| `checks/readme.md`, `data-provenance.md`, `report.md` | Always: how to check the README and where every input comes from, and how to write the report. |
+| `checks/packages.md`, `compiled-code.md`, `code-structure.md`, `hygiene.md`, `restricted-data.md`, `links.md`, `manuscript.md`, `folder-type.md`, `fixing.md` | Only when the survey shows the condition (for instance, compiled source code, data not in the package, links), or when the author asks for fixes. Each module names the guidance files below that go with it. |
+| `references/code-checklist.md`, `readme.md`, `manuscript.md` | With the README and manuscript checks: the [checklist for preparing code](/preparing-replication-package.qmd), [README requirements](/prepare-readme.qmd), and [what the manuscript must contain](/step-3.qmd). |
 | `references/template-readme.md` | When checking or drafting README text: a bundled copy of the [template README](https://social-science-data-editors.github.io/template_README/) (CC BY-NC 4.0). |
 | `references/data-citations.md`, `code-completeness.md`, `package-structure.md` | Data citations, missing code, or layout need work ([What goes into a replication package](/preparing-for-data-deposit.qmd)). |
 | `references/main-file.md`, `paths.md`, `dependencies.md`, `displays.md`, `testing.md` | The corresponding [checklist step](/preparing-replication-package.qmd) needs work. |
