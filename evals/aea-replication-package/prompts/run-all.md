@@ -19,11 +19,11 @@ Settings:
 
 Steps:
 1. Read README.md and run_eval.py. Check that the agent CLI is installed (<agent> --version) and that python3 is available.
-2. Back up earlier results: in each aearep-* folder that has SKILL-REVIEW.md, SKILL-COMPARISON.md, SKILL-SURVEY.txt or SKILL-SUMMARY.json, move them into a subfolder skill-eval-<previous model or "previous">/ unless that subfolder exists. Change nothing else in those folders.
+2. Every command below gets --tag TAG: all files of this run are named SKILL-*-TAG.*, so earlier runs with other tags are not touched.
 3. Check disk space (df -h on the deposits folder). If deposits are missing, run run_eval.py with --download --dry-run first, and only download if at least 40 GB would remain free.
-4. Run a test on one small package: python3 -I run_eval.py --repos ... --packages ... --agent AGENT [--model MODEL] --only aearep-10461 --force. Check that the four SKILL-* files were written and that SKILL-SUMMARY.json is valid JSON. If not, read the log in <deposits>/logs/aearep-10461.log, fix the agent command (AGENTS in run_eval.py, or --command), and repeat.
+4. Run a test on one small package: python3 -I run_eval.py --repos ... --packages ... --agent AGENT [--model MODEL] --tag TAG --only aearep-10461 --force. Check that the four SKILL-*-TAG files were written and that SKILL-SUMMARY-TAG.json is valid JSON. If not, read the log in <deposits>/logs/aearep-10461-TAG.log, fix the agent command (AGENTS in run_eval.py, or --command), and repeat.
 5. Run all packages: same command without --only, with --jobs 4. It skips packages that already have all outputs, so if it stops (usage limit, timeout), run it again later.
-6. Run python3 -I aggregate.py --repos ... --out summary-TAG.md.
+6. Run python3 -I aggregate.py --repos ... --tag TAG (it writes summary-TAG.md next to the repositories, with the harness, version and model at the top).
 7. Report: the totals table, packages that failed or have invalid JSON, the most frequent reasons the skill missed report items, and the documentation gaps.
 
 Rules: do not run any package's code, do not print data contents, do not check package URLs over the network, do not commit anything in the aearep-* repositories.
@@ -42,9 +42,11 @@ Settings:
 - Skill: ../../skills/aea-replication-package (absolute path: resolve it first)
 
 For each package:
-1. Skip it if the repository already has SKILL-REVIEW.md, SKILL-COMPARISON.md and SKILL-SUMMARY.json.
-2. Read prompts/review.md in this folder, replace {REPO}, {ID}, {SKILL}, {PACKAGE}, {REPODIR} and {REPORT} (REPLICATION.md), and follow those instructions exactly, including the blind review before reading the report.
+1. Choose a tag for this run, such as <harness>-<model> (TAG below). Skip the package if the repository already has SKILL-REVIEW-TAG.md, SKILL-COMPARISON-TAG.md and SKILL-SUMMARY-TAG.json.
+2. Read prompts/review.md in this folder, replace {REPO}, {ID}, {SKILL}, {PACKAGE}, {REPODIR}, {REPORT} (REPLICATION.md) and {TAG}, and follow those instructions exactly, including the blind review before reading the report.
 3. Before moving to the next package, forget that package's details: do not carry findings from one package into the next review.
 
-At the end, run python3 -I aggregate.py --repos ~/Workspace/Bitbucket/TODAY --out summary.md and report the totals.
+After each package, add to SKILL-SUMMARY-TAG.json an "agent" entry: {"tag": TAG, "harness": <your harness>, "harness_version": <its --version>, "model": <exact model name>, "date": <today>, "tokens": <if you know them, else null>}.
+
+At the end, run python3 -I aggregate.py --repos ~/Workspace/Bitbucket/TODAY --tag TAG and report the totals.
 ```

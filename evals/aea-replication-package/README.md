@@ -4,9 +4,11 @@ This folder re-runs the evaluation used to test the [agent skill](../../skills/a
 
 For each Data Editor repository (`aearep-NNNN`), one agent:
 
-1. **Reviews the deposited package blind**, with the skill, as an author's assistant would, and writes `SKILL-REVIEW.md`. It may read the manuscript PDF in the repository, as if the author had allowed it, but not the Data Editor's report.
-2. **Compares** its review with the Data Editor's report (`REPLICATION.md` by default) and writes `SKILL-COMPARISON.md`: items both found, items only the skill found (with file and line evidence), report items the skill missed (with the reason), disagreements, documentation gaps, and problems with the skill.
-3. Writes **`SKILL-SUMMARY.json`**, which `aggregate.py` adds up across packages. `run_eval.py` adds an `agent` entry to it: the harness, the model, and the date. Token counts are added where the harness reports them (the first run's counts come from the Claude Code transcripts; see `agent.tokens` in its summaries).
+1. **Reviews the deposited package blind**, with the skill, as an author's assistant would, and writes `SKILL-REVIEW-<tag>.md`. It may read the manuscript PDF in the repository, as if the author had allowed it, but not the Data Editor's report.
+2. **Compares** its review with the Data Editor's report (`REPLICATION.md` by default) and writes `SKILL-COMPARISON-<tag>.md`: items both found, items only the skill found (with file and line evidence), report items the skill missed (with the reason), disagreements, documentation gaps, and problems with the skill.
+3. Writes **`SKILL-SUMMARY-<tag>.json`**, which `aggregate.py` adds up into `summary-<tag>.md`. `run_eval.py` adds an `agent` entry to it: the tag, the harness and its version, the model, the date, and the command. Token counts are added where the harness reports them (the first run's counts come from the Claude Code transcripts).
+
+Every run has a **tag**, which is part of all its file names, so runs with different harnesses or models sit side by side in the same repository and never overwrite each other. The tag defaults to `<agent>-<model>` (for example `codex-astra`), or set it with `--tag`. The first run is tagged `claude-opus-5-5`.
 
 The files are written into each repository and left untracked. The agent is told not to run the package's code, not to quote data contents, and not to check links over the network.
 
@@ -16,7 +18,7 @@ The files are written into each repository and left untracked. The agent is told
 |---|---|
 | `prompts/review.md` | The instructions each agent receives. Placeholders (`{REPO}`, `{PACKAGE}`, ...) are filled in by `run_eval.py`. Usable on its own with any agent. |
 | `run_eval.py` | Runs one agent per repository, in parallel, and skips repositories already done (so it can be re-run after an interruption or a usage limit). Optionally downloads the deposits first. Python 3.8+, standard library only. |
-| `aggregate.py` | Adds up the `SKILL-SUMMARY.json` files into a Markdown summary. |
+| `aggregate.py` | Adds up each run's `SKILL-SUMMARY-<tag>.json` files into `summary-<tag>.md`, with the harness, version and model at the top. |
 | `prompts/run-all.md` | Prompts to paste into Codex or Oh My Pi to run the whole evaluation from one session. |
 
 ## Requirements
@@ -38,10 +40,10 @@ python3 -I run_eval.py --repos ~/Workspace/Bitbucket/TODAY --packages ~/Workspac
 python3 -I run_eval.py --repos ~/Workspace/Bitbucket/TODAY --packages ~/Workspace/aea-skill-review/zips --agent codex --jobs 4
 
 # 3. Add up the results
-python3 -I aggregate.py --repos ~/Workspace/Bitbucket/TODAY --out summary.md
+python3 -I aggregate.py --repos ~/Workspace/Bitbucket/TODAY     # writes summary-<tag>.md for every run, into the --repos folder
 ```
 
-Use `--only aearep-10021 aearep-9126` to run a few packages, `--force` to redo packages that are done, `--report <file>` to compare with another report file, `--timeout` (minutes per package, default 60). Logs go to `<packages>/logs/<repo>.log`.
+Use `--tag` to name the run, `--only aearep-10021 aearep-9126` to run a few packages, `--force` to redo packages that already have this tag's files, `--report <file>` to compare with another report file, `--timeout` (minutes per package, default 60). Logs go to `<packages>/logs/<repo>-<tag>.log`. The summaries describe authors' packages: keep them out of this public repository (`aggregate.py` writes them next to the repositories by default).
 
 ### Agents
 
@@ -62,9 +64,9 @@ Without the driver, fill the placeholders in `prompts/review.md` and give the te
 
 ## Notes for open-weights models
 
-- The review needs a long context: the skill's core file, two to ten check modules, their references, the survey output, the README, and the report. A context window of at least 128k tokens is advisable. The prompt sends the survey output to `SKILL-SURVEY.txt` so the agent can read it in parts.
+- The review needs a long context: the skill's core file, two to ten check modules, their references, the survey output, the README, and the report. A context window of at least 128k tokens is advisable. The prompt sends the survey output to `SKILL-SURVEY-<tag>.txt` so the agent can read it in parts.
 - Smaller models tend to skip the comparison or write invalid JSON. `aggregate.py` lists unreadable summaries at the end; re-run those packages with `--force --only ...`.
-- Compare models on the same packages: run with `--only`, keep each model's outputs (rename the files or copy the repositories), and compare the summaries.
+- Compare models on the same packages: give each run its own tag and compare the `summary-<tag>.md` files.
 
 ## Variant: packages as originally received
 

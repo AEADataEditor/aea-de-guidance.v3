@@ -28,7 +28,15 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SKILL = (HERE / ".." / ".." / "skills" / "aea-replication-package").resolve()
-OUTPUTS = ("SKILL-REVIEW.md", "SKILL-COMPARISON.md", "SKILL-SUMMARY.json")
+OUTPUTS = ("SKILL-REVIEW-{TAG}.md", "SKILL-COMPARISON-{TAG}.md", "SKILL-SUMMARY-{TAG}.json")
+
+
+def slug(text):
+    return re.sub(r"[^A-Za-z0-9.]+", "-", text).strip("-").lower()
+
+
+def outputs(tag):
+    return [o.replace("{TAG}", tag) for o in OUTPUTS]
 
 # Each agent: argument list, and whether the prompt goes on stdin ({PROMPT} is replaced
 # otherwise). {REPODIR}, {PACKAGE}, {SKILL}, {MODEL} are filled in. Check `--help` of
@@ -89,15 +97,26 @@ def build_command(agent, model, prompt, repodir, package, custom):
     return out, (prompt if stdin else None)
 
 
-def record_agent(summary: Path, a):
-    """Add the harness, model and date to the agent's summary. Token counts are not
-    reported uniformly by agent CLIs; add them by hand (or from the log) when known."""
+def harness_version(a):
+    exe = shlex.split(a.command)[0] if a.command else AGENTS[a.agent][0][0]
+    try:
+        r = subprocess.run([exe, "--version"], capture_output=True, text=True, timeout=30)
+        return (r.stdout or r.stderr).strip().splitlines()[0]
+    except (OSError, subprocess.SubprocessError, IndexError):
+        return None
+
+
+def record_agent(summary: Path, a, cmd):
+    """Add the tag, harness (with version), model, date and command to the agent's summary.
+    Token counts are not reported uniformly by agent CLIs; add them when known."""
     try:
         s = json.loads(summary.read_text())
     except (OSError, json.JSONDecodeError):
         return
-    s["agent"] = {"harness": a.command or a.agent, "model": a.model or "default of the harness",
-                  "date": datetime.date.today().isoformat(), "tokens": s.get("agent", {}).get("tokens")}
+    s["agent"] = {"tag": a.tag, "harness": a.command or a.agent, "harness_version": a.version,
+                  "model": a.model or "default of the harness", "date": datetime.date.today().isoformat(),
+                  "command": " ".join(c if len(c) < 120 else "<prompt>" for c in cmd),
+                  "tokens": (s.get("agent") or {}).get("tokens")}
     summary.write_text(json.dumps(s, indent=1, ensure_ascii=False))
 
 
@@ -105,8 +124,8 @@ def run_one(repo: Path, a):
     name = repo.name
     logdir = Path(a.packages).expanduser() / "logs"
     logdir.mkdir(parents=True, exist_ok=True)
-    log = logdir / f"{name}.log"
-    if not a.force and all((repo / f).exists() for f in OUTPUTS):
+    log = logdir / f"{name}-{a.tag}.log"
+    if not a.force and all((repo / f).exists() for f in outputs(a.tag)):
         return name, "done earlier"
     pid = project_id(repo)
     if not pid:
@@ -119,7 +138,7 @@ def run_one(repo: Path, a):
         return name, f"package missing: {package} (use --download)"
     prompt = (HERE / "prompts" / "review.md").read_text()
     for k, v in {"{REPO}": name, "{ID}": pid, "{SKILL}": str(SKILL), "{PACKAGE}": str(package),
-                 "{REPODIR}": str(repo), "{REPORT}": a.report}.items():
+                 "{REPODIR}": str(repo), "{REPORT}": a.report, "{TAG}": a.tag}.items():
         prompt = prompt.replace(k, v)
     cmd, stdin = build_command(a.agent, a.model, prompt, repo, package, a.command)
     if a.dry_run:
@@ -131,8 +150,8 @@ def run_one(repo: Path, a):
                                stderr=subprocess.STDOUT, timeout=a.timeout * 60)
         except subprocess.TimeoutExpired:
             return name, "timeout"
-    record_agent(repo / "SKILL-SUMMARY.json", a)
-    missing = [f for f in OUTPUTS if not (repo / f).exists()]
+    record_agent(repo / f"SKILL-SUMMARY-{a.tag}.json", a, cmd)
+    missing = [f for f in outputs(a.tag) if not (repo / f).exists()]
     return name, f"exit {r.returncode}" + (f", missing {', '.join(missing)}" if missing else ", ok")
 
 
@@ -142,6 +161,7 @@ def main():
     p.add_argument("--packages", required=True, help="folder for downloaded deposits (<repo>/<project id>/) and logs")
     p.add_argument("--agent", choices=sorted(AGENTS), default="codex")
     p.add_argument("--model", help="model name passed to the agent")
+    p.add_argument("--tag", help="suffix of this run's files, e.g. codex-astra (default: agent-model)")
     p.add_argument("--command", help="custom agent command; {PROMPT} on the command line, or the prompt goes on stdin")
     p.add_argument("--only", nargs="*", help="repository names to run")
     p.add_argument("--report", default="REPLICATION.md", help="report file to compare with")
@@ -152,6 +172,8 @@ def main():
     p.add_argument("--force", action="store_true", help="re-run packages that already have all outputs")
     p.add_argument("--dry-run", action="store_true", help="show what would run")
     a = p.parse_args()
+    a.tag = slug(a.tag or "-".join(x for x in (a.agent if not a.command else "custom", a.model) if x))
+    a.version = None if a.dry_run else harness_version(a)
 
     repos = sorted(d for d in Path(a.repos).expanduser().glob("aearep-*") if d.is_dir())
     if a.only:
