@@ -4,3 +4,9 @@ _site/
 *_files/
 .venv
 .DS_Store
+extras/
+
+# Hard-linked working tree for bwrap
+/TODAY/
+# Deposits and logs for the skill evaluation (large, authors' material)
+aea-skill-review/

@@ -24,7 +24,8 @@ The files are written into each repository and left untracked. The agent is told
 ## Requirements
 
 - One folder holding the `aearep-*` repositories. Each has `config.yml` with `openicpsr: <project id>`, the report to compare with, and `tools/download_openicpsr-private.py`.
-- A folder with enough disk space for the deposits. Deposits include the data and can be large: the 32 packages of the first run took 137 GB.
+- Enough disk space for the deposits, in `aea-skill-review/zips/` at the top of this repository (the default of `--packages`; the folder is ignored by git). Keeping them inside the repository lets an agent started here (for instance Codex in its sandbox) read them without asking for permission each time.
+- Deposits include the data and can be large: the 32 packages of the first run took 137 GB.
 - For `--download`: openICPSR credentials in `ICPSR_EMAIL` and `ICPSR_PASS` (and `ICPSR_TOKEN` if needed), and Python with `requests` and `pyyaml` for the downloader.
 - The agent CLI, logged in or configured with a model.
 
@@ -34,16 +35,16 @@ The files are written into each repository and left untracked. The agent is told
 cd evals/aea-replication-package
 
 # 1. Download the deposits (one at a time; stops when less than 40 GB would remain free)
-python3 -I run_eval.py --repos ~/Workspace/Bitbucket/TODAY --packages ~/Workspace/aea-skill-review/zips --download --dry-run
+python3 -I run_eval.py --repos ~/Workspace/Bitbucket/TODAY --download --dry-run
 
 # 2. Run the agents (here: Codex, 4 at a time)
-python3 -I run_eval.py --repos ~/Workspace/Bitbucket/TODAY --packages ~/Workspace/aea-skill-review/zips --agent codex --jobs 4
+python3 -I run_eval.py --repos ~/Workspace/Bitbucket/TODAY --agent codex --jobs 4
 
 # 3. Add up the results
 python3 -I aggregate.py --repos ~/Workspace/Bitbucket/TODAY     # writes summary-<tag>.md for every run, into the --repos folder
 ```
 
-Use `--tag` to name the run, `--only aearep-10021 aearep-9126` to run a few packages, `--force` to redo packages that already have this tag's files, `--report <file>` to compare with another report file, `--timeout` (minutes per package, default 60). Logs go to `<packages>/logs/<repo>-<tag>.log`. The summaries describe authors' packages: keep them out of this public repository (`aggregate.py` writes them next to the repositories by default).
+Use `--tag` to name the run, `--only aearep-10021 aearep-9126` to run a few packages, `--force` to redo packages that already have this tag's files, `--report <file>` to compare with another report file, `--timeout` (minutes per package, default 60). Logs go to `aea-skill-review/zips/logs/<repo>-<tag>.log`; the download logs are in `aea-skill-review/logs/`. The summaries describe authors' packages: keep them out of this public repository (`aggregate.py` writes them next to the repositories by default).
 
 ### Agents
 

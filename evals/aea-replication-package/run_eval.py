@@ -10,7 +10,7 @@ SKILL-SUMMARY.json into the repository (untracked); aggregate.py adds them up.
 Standard library only (Python 3.8+). See README.md for the agent commands.
 
 Examples:
-  python3 -I run_eval.py --repos ~/Workspace/Bitbucket/TODAY --packages ~/Workspace/aea-skill-review/zips --agent codex
+  python3 -I run_eval.py --repos ~/Workspace/Bitbucket/TODAY --agent codex
   python3 -I run_eval.py --repos ... --packages ... --agent opencode --model ollama/qwen3-coder --jobs 2
   python3 -I run_eval.py --repos ... --packages ... --agent claude --only aearep-10021 aearep-9126
 """
@@ -27,7 +27,9 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SKILL = (HERE / ".." / ".." / "skills" / "aea-replication-package").resolve()
+ROOT = (HERE / ".." / "..").resolve()
+SKILL = ROOT / "skills" / "aea-replication-package"
+PACKAGES = ROOT / "aea-skill-review" / "zips"   # ignored by git; inside the repository so sandboxed agents can read it
 OUTPUTS = ("SKILL-REVIEW-{TAG}.md", "SKILL-COMPARISON-{TAG}.md", "SKILL-SUMMARY-{TAG}.json")
 
 
@@ -158,7 +160,7 @@ def run_one(repo: Path, a):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--repos", required=True, help="folder holding aearep-* repositories")
-    p.add_argument("--packages", required=True, help="folder for downloaded deposits (<repo>/<project id>/) and logs")
+    p.add_argument("--packages", default=str(PACKAGES), help=f"folder for downloaded deposits (<repo>/<project id>/) and logs (default: {PACKAGES})")
     p.add_argument("--agent", choices=sorted(AGENTS), default="codex")
     p.add_argument("--model", help="model name passed to the agent")
     p.add_argument("--tag", help="suffix of this run's files, e.g. codex-astra (default: agent-model)")
