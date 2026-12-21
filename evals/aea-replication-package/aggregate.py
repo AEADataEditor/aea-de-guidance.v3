@@ -3,7 +3,8 @@
 
   python3 -I aggregate.py --repos ~/Workspace/Bitbucket/TODAY [--out summary.md]
 
-Prints a per-package table and totals, the reasons for missed report items, the
+Prints a per-package table and totals (tokens: the total includes cached input
+re-read on every turn, which dominates; output tokens in parentheses), the reasons for missed report items, the
 documentation gaps, and the problems with the skill, all as Markdown.
 """
 import argparse
@@ -32,8 +33,8 @@ def main():
         sys.exit("no SKILL-SUMMARY.json found")
 
     out = ["# Skill evaluation summary", "",
-           "| Package | Report items | Also raised by skill | Skill only (confirmed) | Report only |",
-           "|---|---|---|---|---|"]
+           "| Package | Agent (model) | Tokens: total (output) | Report items | Also raised by skill | Skill only (confirmed) | Report only |",
+           "|---|---|---|---|---|---|---|"]
     tot = collections.Counter()
     reasons = collections.Counter()
     for r in rows:
@@ -43,10 +44,15 @@ def main():
             reasons[x.get("reason", "other")] += 1
         tot.update(items=r.get("draft_action_items", 0), agreed=r.get("agreed", 0),
                    so=len(so), conf=conf, do=len(do))
-        out.append(f"| {r.get('repo')} | {r.get('draft_action_items', 0)} | {r.get('agreed', 0)} | "
+        ag = r.get("agent") or {}
+        tk = ag.get("tokens") or {}
+        fr = (tk.get("final_run") or {}) if isinstance(tk, dict) else {}
+        total, outp = fr.get("total"), fr.get("output")
+        tot.update(tokens=total or 0, out_tokens=outp or 0)
+        out.append(f"| {r.get('repo')} | {ag.get('model', '?')} | {f'{total:,} ({outp:,})' if total else '-'} | {r.get('draft_action_items', 0)} | {r.get('agreed', 0)} | "
                    f"{len(so)} ({conf}) | {len(do)} |")
     share = f" ({100 * tot['agreed'] // tot['items']}%)" if tot["items"] else ""
-    out.append(f"| **{len(rows)} packages** | {tot['items']} | {tot['agreed']}{share} | "
+    out.append(f"| **{len(rows)} packages** | | {tot['tokens']:,} ({tot['out_tokens']:,}) | {tot['items']} | {tot['agreed']}{share} | "
                f"{tot['so']} ({tot['conf']}) | {tot['do']} |")
     out += ["", "## Why the skill did not raise report items", ""]
     out += [f"- {k}: {reasons[k]}" for k in REASONS if reasons[k]]

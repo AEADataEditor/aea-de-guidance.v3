@@ -16,6 +16,8 @@ Examples:
 """
 import argparse
 import concurrent.futures as cf
+import datetime
+import json
 import os
 import re
 import shlex
@@ -85,6 +87,18 @@ def build_command(agent, model, prompt, repodir, package, custom):
     return out, (prompt if stdin else None)
 
 
+def record_agent(summary: Path, a):
+    """Add the harness, model and date to the agent's summary. Token counts are not
+    reported uniformly by agent CLIs; add them by hand (or from the log) when known."""
+    try:
+        s = json.loads(summary.read_text())
+    except (OSError, json.JSONDecodeError):
+        return
+    s["agent"] = {"harness": a.command or a.agent, "model": a.model or "default of the harness",
+                  "date": datetime.date.today().isoformat(), "tokens": s.get("agent", {}).get("tokens")}
+    summary.write_text(json.dumps(s, indent=1, ensure_ascii=False))
+
+
 def run_one(repo: Path, a):
     name = repo.name
     logdir = Path(a.packages).expanduser() / "logs"
@@ -115,6 +129,7 @@ def run_one(repo: Path, a):
                                stderr=subprocess.STDOUT, timeout=a.timeout * 60)
         except subprocess.TimeoutExpired:
             return name, "timeout"
+    record_agent(repo / "SKILL-SUMMARY.json", a)
     missing = [f for f in OUTPUTS if not (repo / f).exists()]
     return name, f"exit {r.returncode}" + (f", missing {', '.join(missing)}" if missing else ", ok")
 

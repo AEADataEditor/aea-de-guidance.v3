@@ -6,7 +6,7 @@ For each Data Editor repository (`aearep-NNNN`), one agent:
 
 1. **Reviews the deposited package blind**, with the skill, as an author's assistant would, and writes `SKILL-REVIEW.md`. It may read the manuscript PDF in the repository, as if the author had allowed it, but not the Data Editor's report.
 2. **Compares** its review with the Data Editor's report (`REPLICATION.md` by default) and writes `SKILL-COMPARISON.md`: items both found, items only the skill found (with file and line evidence), report items the skill missed (with the reason), disagreements, documentation gaps, and problems with the skill.
-3. Writes **`SKILL-SUMMARY.json`**, which `aggregate.py` adds up across packages.
+3. Writes **`SKILL-SUMMARY.json`**, which `aggregate.py` adds up across packages. `run_eval.py` adds an `agent` entry to it: the harness, the model, and the date. Token counts are added where the harness reports them (the first run's counts come from the Claude Code transcripts; see `agent.tokens` in its summaries).
 
 The files are written into each repository and left untracked. The agent is told not to run the package's code, not to quote data contents, and not to check links over the network.
 
