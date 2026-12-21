@@ -5,6 +5,7 @@ agent-checks:
   - "The Data and Code Availability Form is submitted with the manuscript files."
   - "The manuscript cites all data in its reference list, and cites the replication package in the text (needs the manuscript)."
   - "If the paper uses data on people: ethics/IRB approval or exemption in the title-page footnote (needs the manuscript)."
+  - "If the paper reports a registered trial: registration identifier in the title-page footnote and the registration cited in the reference list (needs the manuscript)."
 ---
 
 Once your replication package is deposited, submit the manuscript native files together with the [Data and Code Availability Form](https://www.aeaweb.org/journals/forms/data-code-availability), as instructed by your journal (for example, the [AER guidelines](https://www.aeaweb.org/journals/aer/submissions/accepted-articles/styleguide)). Verification checks start only once these materials have been received by the editorial office.
@@ -16,6 +17,7 @@ The Data Editor also checks the manuscript. Before submitting, make sure that
 - [ ] **all data are cited** in the manuscript's reference list, not only in the README: see [Data citations](/prepare-data-citations.qmd);
 - [ ] your **replication package is cited** in the text, ideally where you first mention the data you collected: see [Citing your deposit](/deposit-aea-submit.qmd#citing-your-deposit);
 - [ ] if the paper uses data on people, the **ethics/IRB approval** (board, home institution, protocol number) or exemption is stated **in the title-page footnote**: see [Ethics and IRB approval](/prepare-ethics.qmd).
+- [ ] if the paper reports a randomized controlled trial or another registered study, the **registration** is given in the title-page footnote and cited in the reference list: see [Registered trials](/prepare-ethics.qmd#registered-trials).
 
 ## After you submit
 

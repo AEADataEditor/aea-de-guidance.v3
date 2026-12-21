@@ -11,6 +11,7 @@ The details are in the sections below.
 - Data and code in separate folders; confidential and public data in separate folders. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-structure.html>)
 - No ZIP files in the deposit unless there are more than 1,000 files; no clutter (__MACOSX, .DS_Store, .Rhistory, editor or tool files). (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-structure.html>)
 - Data provided or to be downloaded are in a trusted repository, not on personal websites, Dropbox, Google Drive, or computing platforms; links work. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-structure.html>)
+- All data the authors may redistribute, including public data that can also be downloaded, are in the package; data left out are either not redistributable or very large and preserved in a trusted repository with a persistent identifier, and the README says why. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-structure.html>)
 
 
 ## Structure of a replication package
@@ -129,6 +130,8 @@ In situations where the data has a different license, or where the data you incl
  - [Special case: confidential data](https://social-science-data-editors.github.io/guidance/Requested_information_hosting.html#challenges-in-hosting-of-data-and-code-at-restricted-access-data-centers)
 
 **Where the data must be**
+
+**Include all data you are allowed to redistribute**, including public data, even if they can also be downloaded: providers change and remove files. Data may be left out only if their license does not allow redistribution, or if they are very large and already preserved in a trusted repository with a persistent identifier. Say in the README why any data are left out.
 
 Data that you provide, or that replicators are told to download, must be **preserved in a trusted repository**: your replication package itself, a separate deposit in a [trusted repository](https://social-science-data-editors.github.io/guidance/Requested_information_hosting.html), or the archive of the original data provider.
 

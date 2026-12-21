@@ -6,7 +6,7 @@ Read the README in full. PDF or DOCX: `pdftotext -layout`, `pandoc -t plain`, or
 
 ## Sections
 
-- Present at the root? Which required sections are present: data availability and provenance (with a statement about rights), dataset list, computational requirements (software and versions, packages, controlled randomness, memory, storage, runtime), description of programs, instructions to replicators, list of tables and programs, references.
+- Present at the root? Which required sections are present: data availability and provenance (with a statement about rights in two parts: right to use, and right to publish the data provided), dataset list, computational requirements (software and versions, packages, controlled randomness, memory, storage, runtime), description of programs, instructions to replicators, list of tables and programs, references.
 - A section that is present but thin counts as missing: runtime without hardware, "any modern Stata", a dataset list without file names.
 - Do the instructions claim more than the package can do ("run main to reproduce all results" when some data are not provided)? Are expected numerical discrepancies documented?
 

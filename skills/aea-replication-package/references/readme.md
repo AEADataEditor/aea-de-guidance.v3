@@ -13,7 +13,12 @@ The details are in the sections below.
 - The software requirements list every package, library, and toolbox the code uses, with versions where possible, and name the program that installs them (see Step 3: Dependencies). (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
 - Instructions match what the package can do: if some results need data that are not provided, the README says which results can be reproduced, from what. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
 - Expected numerical discrepancies (randomness, solver tolerance, hardware) are documented. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
-- The list of tables and programs covers every table, figure, and in-text number not taken from a table, and names programs that exist. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
+- The list of tables and programs covers every table, figure, and in-text number not taken from a table, and names programs that exist. Exhibits not produced by code (diagrams, theoretical illustrations) are listed with how they were made; whether a theoretical illustration needs code is a question for the author, not a finding. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
+- The Statement about Rights has both parts: (1) the right to use the data, and (2) the right to publish (redistribute) the data provided in the package, naming the license or terms that grant it. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
+- Data obtained from query systems or extract tools (IPUMS, CDC WONDER, FAOSTAT, USITC DataWeb, Voteview, ...) are described precisely enough to obtain the same file: tool, database version or date, and the variables, years, geography, and options selected. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
+- Every data file in the package that has no other documentation has a codebook or data dictionary (intermediate files excepted); every dataset not provided has one. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
+- Software versions are the versions the code was run and tested with (not ranges such as 'Stata 16 or later'), with the operating system, and any known version limitations. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
+- Every dataset listed in the README is used by a program, or the README says why it is there. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme.html>)
 - Exactly one README carries the required information. Other README files are only identical copies in another format (e.g. the Word source of the PDF), or READMEs in subfolders that add detail. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme-auxiliary.html>)
 - Documents that hold README information on their own (a separate data availability statement, a separate instructions file) are flagged: their core content must be in the README. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme-auxiliary.html>)
 - Each additional document is named in the README by file name, with a summary of what matters (for access: that an application is needed, to whom, approximate cost and time), and is in PDF, TXT, or Markdown. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-readme-auxiliary.html>)
@@ -56,7 +61,54 @@ Some more information is provided below, a full discussion is available at the [
 - All the required information goes **into the README itself**. Do not distribute it across separate documents (for instance, a separate "Data Availability Statement" file); if you have such documents, merge them into the README.
 - **Additional documents are the exception**: they may give more detail than the README needs, or detail that is too long to include (a complex access procedure, a codebook). The README must still summarize what matters and name the document. See Additional documents next to the README.
 - The software requirements list **every package, library, and toolbox** your code uses, with versions where possible, and say which program installs them (see [Step 3: Dependencies](dependencies.md)).
+- Every dataset listed in the README is used by a program in the package. Remove datasets you no longer use, or say why they are listed (for instance, to document a step that was dropped).
 - The README describes the final package. Remove notes to yourself or co-authors, and placeholders.
+
+<a id="statement-about-rights"></a>
+
+### Statement about Rights
+
+The Statement about Rights has **two parts**. State both:
+
+1. you have legitimate access to the data used in the paper, and permission to use them; and
+2. you have permission to **publish** (redistribute) the data that are provided in the replication package, including under the license you choose for them.
+
+For data you did not create, name the license or the terms of use that grant the right to publish them. If no such right exists, the data cannot be in the package (see [When some data cannot be provided](restricted-data.md)). The [template README](https://social-science-data-editors.github.io/template_README/template-README.html#data-availability-and-provenance-statements) has both statements as checkboxes.
+
+<a id="query-systems"></a>
+
+### Data from query systems and extract tools
+
+Many data providers do not offer a file to download, but a query system or extract tool: IPUMS, CDC WONDER, the USITC DataWeb, FAOSTAT, Voteview, or a statistical office's table builder. For data obtained this way, the README must let someone obtain **the same file**:
+
+- the name of the tool, and the version of the database or the date of the extract;
+- the variables (or series), years, geography, and units selected;
+- any other option chosen (weights, filters, aggregation, file format).
+
+For IPUMS, include the extract's codebook (`.cbk`) and the syntax file IPUMS generates, or the API request (see the code guidance on [using APIs](code-completeness.md#code-to-include)). Long procedures can go in an additional document, summarized in the README. The data must also be cited, like any other data (see [Data citations](data-citations.md)).
+
+<a id="codebooks"></a>
+
+### Codebooks and data documentation
+
+Provide a **codebook** or data dictionary (variable names, labels, units, and the meaning of values):
+
+- for **all data that are not provided** (see [When some data cannot be provided](restricted-data.md#codebook)), and
+- for **data that are provided but have no other documentation**: data you collected or assembled, or data whose variable names do not explain themselves (for instance, survey data with variables named `v23d`).
+
+Data documented by their provider can point to the provider's documentation. Intermediate files created by your code do not need a separate codebook.
+
+<a id="software-versions"></a>
+
+### Software versions
+
+The software requirements give the **versions the code was run and tested with**: for instance "Stata/MP 18.0" or "R 4.4.1", not "Stata 16 or later". Name the **operating system** used. If you know of version limitations, say so (for instance, "does not run with Stata 15 or earlier", or "fails with pandas 2.0 or later"). List the system tools the code needs besides the main software, such as a compiler, or Git Bash or WSL to run shell scripts on Windows.
+
+<a id="every-exhibit"></a>
+
+### Every table, figure, and number
+
+The list of tables and programs covers **every table, figure, and in-text number** of the paper and its appendices. For exhibits that are not produced by code, say how they were made: for instance, "Figure 1: diagram, drawn by hand"; "Figure 4: theoretical illustration of equation (5), drawn in TikZ". Every numerical result requires code, including results reported only in the text or in footnotes (see [Complete, runnable code](code-completeness.md#complete-runnable-code)).
 
 ### If some data are not provided
 

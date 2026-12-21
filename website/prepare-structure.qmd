@@ -5,6 +5,7 @@ agent-checks:
   - "Data and code in separate folders; confidential and public data in separate folders."
   - "No ZIP files in the deposit unless there are more than 1,000 files; no clutter (__MACOSX, .DS_Store, .Rhistory, editor or tool files)."
   - "Data provided or to be downloaded are in a trusted repository, not on personal websites, Dropbox, Google Drive, or computing platforms; links work."
+  - "All data the authors may redistribute, including public data that can also be downloaded, are in the package; data left out are either not redistributable or very large and preserved in a trusted repository with a persistent identifier, and the README says why."
 ---
 
 [◀ Back to What goes into a replication package](/preparing-for-data-deposit.qmd)
@@ -123,6 +124,8 @@ In situations where the data has a different license, or where the data you incl
 :::
 
 ::: {#where-the-data-must-be .callout-note collapse="true" icon=false title="Where the data must be"}
+**Include all data you are allowed to redistribute**, including public data, even if they can also be downloaded: providers change and remove files. Data may be left out only if their license does not allow redistribution, or if they are very large and already preserved in a trusted repository with a persistent identifier. Say in the README why any data are left out.
+
 Data that you provide, or that replicators are told to download, must be **preserved in a trusted repository**: your replication package itself, a separate deposit in a [trusted repository](https://social-science-data-editors.github.io/guidance/Requested_information_hosting.html), or the archive of the original data provider.
 
 - Personal or lab websites, Dropbox, Google Drive, OneDrive, GitHub repositories (without an archived release), and computing platforms such as Google Earth Engine are **not** trusted repositories: their content can change or disappear. Data you obtained or created there must be deposited in a trusted repository, if the license allows it (see [Creating a separate data deposit](/creating-separate-data-deposit.qmd)).

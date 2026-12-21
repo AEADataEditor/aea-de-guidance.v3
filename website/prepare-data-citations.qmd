@@ -12,6 +12,8 @@ manuscript.
 ::: {#what-to-cite .callout-note collapse="true" icon=false title="What to cite"}
 All datasets actively used in your replication package that are not your own must be cited. Just as with any other literature, this serves to properly identify the provenance of the information you use, and attribution of credit to the original creator. Data you **created** should also be cited, either by pointing to a data deposit you made elsewhere, or by pointing to your own (forthcoming) data deposit at the AEA. Data you **collected** should be cited with the original location where you obtained the data, even if you provide a copy in your data deposit.
 
+Data **extracted from query systems** or extract tools (IPUMS, CDC WONDER, FAOSTAT, a statistical office's table builder) must also be cited. In addition, the README must describe the extraction precisely enough to obtain the same file: see [Data from query systems and extract tools](/prepare-readme.qmd#query-systems).
+
 - [AEA Sample References](https://www.aeaweb.org/journals/policies/sample-references)
 - [Guidance for data citations](https://social-science-data-editors.github.io/guidance/addtl-data-citation-guidance.html)
 - [Guidance on how to cite the data you collected](/deposit-aea-submit.qmd#citing-your-deposit)

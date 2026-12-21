@@ -12,6 +12,9 @@ The details are in the sections below.
 - Every function or module called is included or installed; every input file read is provided or created by included code (including code run in an enclave or in other software). (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-code.html>)
 - Compiled code (Fortran, C, C++, CUDA) has its source code and a Makefile or build script that compiles it (compiler and version, flags, libraries such as LAPACK, OpenMP, MPI); no compiled executables or object files are included. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-code.html>)
 - Steps run on cloud platforms or web services: platform listed in the README, code included, outputs deposited. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-code.html>)
+- Every numerical result has code, including results reported only in the text or footnotes ('not shown'); 'available upon request' is not acceptable. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-code.html>)
+- Extractions from query systems are ideally done by code through an API (IPUMS, FRED, World Bank), even if first done by hand (recommended). (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-code.html>)
+- Data constructed with large language models: model name and exact version, provider, dates, parameters (temperature, seed), prompts, the input documents with persistent identifiers, and the outputs are documented and provided; non-determinism is addressed. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-code.html>)
 - No manual steps beyond setting a root path; no numbers or tables entered or edited by hand. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-code.html>)
 
 
@@ -41,7 +44,8 @@ This applies even to
 In all cases, it is possible that "code" is not a program, but human-readable instructions on how to perform a manipulation. 
 
 - For instance, despite the [availability of scriptable GIS software](https://social-science-data-editors.github.io/guidance/guidance-reproducible-gis-analysis.html), many economists prefer to use GUI-based GIS software, and manually construct maps.
-- For instance, many websites providing data have only an interactive process to acquire or request data, and no single download link. In such cases, detailed instructions on how to acquire the data may be necessary (see [https://doi.org/10.5281/zenodo.10983009](https://doi.org/10.5281/zenodo.10983009) for an example). We do encourage authors to use APIs where available.
+- For instance, many websites providing data have only an interactive process to acquire or request data, and no single download link. In such cases, detailed instructions on how to acquire the data may be necessary (see [https://doi.org/10.5281/zenodo.10983009](https://doi.org/10.5281/zenodo.10983009) for an example), and the README must describe the selections made (see [Data from query systems and extract tools](readme.md#query-systems)).
+- **Ideally, extractions from query systems are driven by code**, through the provider's API, even if you originally extracted the data by hand: code records exactly what was selected, and can be re-run. Examples are the [IPUMS API](https://developer.ipums.org/), the [FRED API](https://fred.stlouisfed.org/docs/api/fred/), and the [World Bank API](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392) (also available through packages such as `wbopendata` for Stata or `WDI` for R).
 
 **How to include**
 
@@ -62,6 +66,7 @@ The code must run as provided, on another computer. Before depositing, check tha
 - [ ] every **function, script, or module that your code calls** is included or installed by the code: MATLAB functions in their own `.m` files, R helper scripts that are `source()`d, Python modules, Stata programs in `.ado` files;
 - [ ] every **input file that your code reads is either provided or created by code in the package**. If an intermediate file (for instance a `.dta`, `.mat`, or `.csv` file) was created by a program that is not in the package, add that program, including programs that were run inside a secure enclave or in a different software (for instance, SAS code that creates Stata files from confidential data);
 - [ ] **compiled code** (Fortran, C, C++, ...) comes with its source code and a **`Makefile` or build script** (see *Compiled code* below);
+- [ ] **every numerical result** in the paper and its appendices is produced by code in the package, including results reported only in the text or in footnotes ("not shown", "results available upon request"). Results "available upon request" are not acceptable: include the code that produces them;
 - [ ] the code runs from start to finish **without errors** in a fresh environment (see [Considering the replicator](#re-run-your-replication-package)).
 
 **Compiled code (Fortran, C, C++)**
@@ -73,6 +78,19 @@ If part of your code is compiled (Fortran, C, C++, CUDA, ...), the replicator mu
 - in the README, the compiler, the libraries, and how to run the build (the main program can run the build itself).
 
 Do **not** include compiled executables, object files (`.o`, `.mod`), or libraries: they work on one platform only. See also Considering the replicator on free compilers.
+
+**Data constructed with large language models**
+
+If you used a large language model (LLM) to construct data (for instance, to classify or code text, extract information from documents, or generate responses), the outputs can differ between runs, model versions, and dates, even with the same prompts. Document and provide:
+
+- the **model**: name and exact version, the provider or the source of the weights, and the dates on which it was run;
+- the **parameters**: temperature, seed, maximum length, and any other setting, and how text was split into excerpts;
+- the **prompts**, and the code that sent them;
+- the **input documents**, or, if they cannot be provided, a list with a persistent identifier (such as a DOI) for each;
+- the **outputs** as received from the model, so that the remaining steps can be reproduced exactly;
+- how you assessed the variability of the results (for instance, by repeated runs).
+
+See Coqueret, Llull, Oswald, Pérignon, Scheuch, and Vilhuber (2026), [Randomness in large language models: What researchers need to know (and report)](https://arxiv.org/abs/2607.24372), and the guidance of the [Social Science Data Editors](https://social-science-data-editors.github.io/guidance/).
 
 **Code run on cloud platforms or web services**
 

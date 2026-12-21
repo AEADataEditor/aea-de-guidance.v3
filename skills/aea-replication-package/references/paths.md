@@ -4,6 +4,14 @@
 
 Step 2: relative paths from one root directory, and file-name case.
 
+## What to check
+
+The details are in the sections below.
+
+- No backslashes in path names; file names match the case used in the code. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/preparing-replication-package-step2.html>)
+- Paths and variables in shell scripts are quoted so folders with spaces work. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/preparing-replication-package-step2.html>)
+- No operating-system commands inside Stata, R, or MATLAB (`!rm`, `shell`, `system()`) and no system folders such as `/tmp`; the language's own commands and folders inside the package are used instead. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/preparing-replication-package-step2.html>)
+
 
 ## Step 2: Path names and case
 
@@ -46,6 +54,13 @@ data <- read.csv(file.path(rootdir, "data", "analysis", "combined_data.csv"))
 ```
 
 and similarly for other languages.
+
+### Spaces in paths and shell commands
+
+Code often runs in a folder whose name contains spaces (`C:/Users/Jane Doe/Downloads/replication package`). Two further rules make code portable:
+
+- **Quote paths and variables in scripts**, so that folders with spaces work: `"$STATA" -b do main.do`, not `$STATA -b do main.do`; in Stata, `cd "${rootdir}"`.
+- **Avoid operating-system commands inside Stata, R, or MATLAB**, such as `!rm`, `!touch`, `shell`, or `system()`, and system folders such as `/tmp`: they work on one operating system only. Use the language's own commands (`erase` and `mkdir` in Stata, `file.remove()` and `dir.create()` in R, `delete` and `mkdir` in MATLAB) and folders inside the replication package.
 
 ### Implementing
 

@@ -1,0 +1,73 @@
+# Evaluating the `aea-replication-package` skill
+
+This folder re-runs the evaluation used to test the [agent skill](../../skills/aea-replication-package/) against Data Editor reports. It works with Claude Code, OpenAI Codex, OpenCode, or any agent that can be started from the command line, including agents running open-weights models.
+
+For each Data Editor repository (`aearep-NNNN`), one agent:
+
+1. **Reviews the deposited package blind**, with the skill, as an author's assistant would, and writes `SKILL-REVIEW.md`. It may read the manuscript PDF in the repository, as if the author had allowed it, but not the Data Editor's report.
+2. **Compares** its review with the Data Editor's report (`REPLICATION.md` by default) and writes `SKILL-COMPARISON.md`: items both found, items only the skill found (with file and line evidence), report items the skill missed (with the reason), disagreements, documentation gaps, and problems with the skill.
+3. Writes **`SKILL-SUMMARY.json`**, which `aggregate.py` adds up across packages.
+
+The files are written into each repository and left untracked. The agent is told not to run the package's code, not to quote data contents, and not to check links over the network.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `prompts/review.md` | The instructions each agent receives. Placeholders (`{REPO}`, `{PACKAGE}`, ...) are filled in by `run_eval.py`. Usable on its own with any agent. |
+| `run_eval.py` | Runs one agent per repository, in parallel, and skips repositories already done (so it can be re-run after an interruption or a usage limit). Optionally downloads the deposits first. Python 3.8+, standard library only. |
+| `aggregate.py` | Adds up the `SKILL-SUMMARY.json` files into a Markdown summary. |
+
+## Requirements
+
+- One folder holding the `aearep-*` repositories. Each has `config.yml` with `openicpsr: <project id>`, the report to compare with, and `tools/download_openicpsr-private.py`.
+- A folder with enough disk space for the deposits. Deposits include the data and can be large: the 32 packages of the first run took 137 GB.
+- For `--download`: openICPSR credentials in `ICPSR_EMAIL` and `ICPSR_PASS` (and `ICPSR_TOKEN` if needed), and Python with `requests` and `pyyaml` for the downloader.
+- The agent CLI, logged in or configured with a model.
+
+## Running
+
+```bash
+cd evals/aea-replication-package
+
+# 1. Download the deposits (one at a time; stops when less than 40 GB would remain free)
+python3 -I run_eval.py --repos ~/Workspace/Bitbucket/TODAY --packages ~/Workspace/aea-skill-review/zips --download --dry-run
+
+# 2. Run the agents (here: Codex, 4 at a time)
+python3 -I run_eval.py --repos ~/Workspace/Bitbucket/TODAY --packages ~/Workspace/aea-skill-review/zips --agent codex --jobs 4
+
+# 3. Add up the results
+python3 -I aggregate.py --repos ~/Workspace/Bitbucket/TODAY --out summary.md
+```
+
+Use `--only aearep-10021 aearep-9126` to run a few packages, `--force` to redo packages that are done, `--report <file>` to compare with another report file, `--timeout` (minutes per package, default 60). Logs go to `<packages>/logs/<repo>.log`.
+
+### Agents
+
+| `--agent` | Command run (prompt on stdin unless noted) | Notes |
+|---|---|---|
+| `claude` | `claude -p --add-dir <package> --add-dir <skill> --allowedTools ...` | Allows only reading, writing, and the shell commands the review needs. |
+| `codex` | `codex exec -s workspace-write --skip-git-repo-check -C <repo> -` | The sandbox lets the agent write only in the repository; it can read the package and the skill. |
+| `codex-oss` | `codex exec --oss ...` | Codex with a local open-weights model (Ollama or LM Studio); choose it with `--model`, for example `--model gpt-oss:120b`. |
+| `opencode` | `opencode run --model <provider/model> "<prompt>"` | Prompt passed as an argument. Any model OpenCode supports, for example `--model ollama/qwen3-coder`. |
+| custom | `--command "mytool run --cwd {REPODIR} {PROMPT}"` | `{REPODIR}`, `{PACKAGE}`, `{SKILL}` and `{PROMPT}` are filled in; without `{PROMPT}`, the prompt goes on stdin. |
+
+Flags change between releases: check `<agent> --help` for your installed version and adjust `AGENTS` in `run_eval.py` if needed.
+
+### Running by hand
+
+Without the driver, fill the placeholders in `prompts/review.md` and give the text to any agent, started in the repository folder. The agent needs to read the skill folder and the package, run `python3 -I <skill>/scripts/survey.py <package>`, read PDFs (`pdftotext`), and write four files into the repository.
+
+## Notes for open-weights models
+
+- The review needs a long context: the skill's core file, two to ten check modules, their references, the survey output, the README, and the report. A context window of at least 128k tokens is advisable. The prompt sends the survey output to `SKILL-SURVEY.txt` so the agent can read it in parts.
+- Smaller models tend to skip the comparison or write invalid JSON. `aggregate.py` lists unreadable summaries at the end; re-run those packages with `--force --only ...`.
+- Compare models on the same packages: run with `--only`, keep each model's outputs (rename the files or copy the repositories), and compare the summaries.
+
+## Variant: packages as originally received
+
+The first tests used repositories whose report had been signed off, and recovered the package as originally received from the repository's history (the commit "Adding code from <project id>"), so that the review saw what the Data Editor first saw. To do the same, check out that commit's package folder into `<packages>/<repo>/<project id>/` (for instance with `git archive <commit> <project id> | tar -x -C <packages>/<repo>/`) and point `--report` to the final report.
+
+## Results of the first run (December 2026, Claude Opus 5.5, 32 packages)
+
+The skill raised 282 of the 370 action items in the draft reports (76%), and found 348 confirmed issues the drafts did not mention. Of the 164 report items it did not raise, 47 were visible in the package (skill missed), 14 were not in the guidance, 35 needed the code to be run, 26 needed the deposit's metadata, 2 needed the manuscript, and 40 had other reasons (standard report text, or a different version of the package). The gaps found led to changes in the guidance and the skill.

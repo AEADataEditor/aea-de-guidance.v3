@@ -11,10 +11,12 @@ The details are in the sections below.
 - The Data and Code Availability Form is submitted with the manuscript files. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/step-3.html>)
 - The manuscript cites all data in its reference list, and cites the replication package in the text (needs the manuscript). (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/step-3.html>)
 - If the paper uses data on people: ethics/IRB approval or exemption in the title-page footnote (needs the manuscript). (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/step-3.html>)
+- If the paper reports a registered trial: registration identifier in the title-page footnote and the registration cited in the reference list (needs the manuscript). (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/step-3.html>)
 - Signals that the paper uses data on people: surveys, experiments, interviews (including qualitative), field work, individual-level administrative or employment records, scraped personal data, PII-like variable names. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-ethics.html>)
 - If so: the manuscript's title-page footnote names the ethics board/IRB, its home institution, and the protocol number, or states that the study was determined to be exempt (needs the manuscript). (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-ethics.html>)
 - The README is consistent with the approval: consent and IRB terms that restrict sharing are reflected in the data availability statement. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-ethics.html>)
 - No unauthorized personal information in the files to be published. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-ethics.html>)
+- Registered trials: the registration identifier is in the title-page footnote, and the registration is cited in the reference list (needs the manuscript). (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-ethics.html>)
 - Every action item in the Data Editor's report is addressed in the deposit or the manuscript. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/submit-revisions.html>)
 - Changes to the manuscript (other than citations or bibliography) are described in a response letter to the Editor and the Data Editor, with their impact on key estimates. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/submit-revisions.html>)
 - The updated deposit is re-submitted on openICPSR. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/submit-revisions.html>)
@@ -33,6 +35,7 @@ The Data Editor also checks the manuscript. Before submitting, make sure that
 - [ ] **all data are cited** in the manuscript's reference list, not only in the README: see [Data citations](data-citations.md);
 - [ ] your **replication package is cited** in the text, ideally where you first mention the data you collected: see [Citing your deposit](deposit-openicpsr.md#citing-your-deposit);
 - [ ] if the paper uses data on people, the **ethics/IRB approval** (board, home institution, protocol number) or exemption is stated **in the title-page footnote**: see Ethics and IRB approval.
+- [ ] if the paper reports a randomized controlled trial or another registered study, the **registration** is given in the title-page footnote and cited in the reference list: see [Registered trials](#registered-trials).
 
 ### After you submit
 
@@ -65,6 +68,16 @@ Mentioning the approval only in a cover letter, or in the README, is not suffici
 - Do not include personal information (PII) that your approval does not allow you to publish. Before uploading, scan your data for PII (see the [caveats on uploading](deposit-openicpsr.md#some-important-caveats-and-tips)).
 - For experiments and surveys, include the instruments: questionnaires, instructions, stimuli, and the code that runs the experiment (see [Code to include](code-completeness.md)).
 - For randomized controlled trials, see [Aligning the AEA RCT Registry and the AEA Data and Code Repository](deposit-openicpsr.md).
+
+### Registered trials
+
+If the paper reports a randomized controlled trial or another registered study, give the **registration in the title-page footnote**, and cite the registration in the reference list, following the [AEA's sample references for registered trials](https://www.aeaweb.org/journals/data/references). For example, the title-page footnote might say:
+
+> This study was registered in the AEA RCT Registry under the unique identifying number AEARCTR-0007010 (Gaduh, Hanna, and Olken 2021).
+
+with the reference list entry:
+
+> Gaduh, Arya, Rema Hanna, and Benjamin Olken. 2021. "Government Employee and Beneficiary Preferences about Redistribution." AEA RCT Registry. https://doi.org/10.1257/rct.7010-2.0.
 
 
 ## Revisions after the Data Editor's report

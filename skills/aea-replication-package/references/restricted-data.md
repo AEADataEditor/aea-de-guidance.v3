@@ -12,6 +12,9 @@ The details are in the sections below.
 - How long the data will be preserved in the restricted-access location, by whom, and the provider's preservation policy if known. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-data-not-provided.html>)
 - An affirmation that the authors will preserve data and code for at least five years after publication and provide reasonable assistance for replication checks. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-data-not-provided.html>)
 - A codebook or data dictionary for the data that are not provided. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-data-not-provided.html>)
+- Where a disclosure-compliant version of restricted data can be published (e.g. an aggregate with small cells suppressed), it is provided; the restricted data are still made available to the Data Editor for the reproducibility check where possible. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-data-not-provided.html>)
+- Data licensed to ICPSR members only, or obtained under a subscription, are not redistributed in the package. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-data-not-provided.html>)
+- Signed data use agreements are not published; their terms (who may access, where, for how long) are described in the README. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-data-not-provided.html>)
 - Code that reads and processes the data that are not provided is included. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-data-not-provided.html>)
 - The README says which results can be reproduced without these data, and from what. (source: <https://aeadataeditor.github.io/aea-de-guidance.v3/prepare-data-not-provided.html>)
 
@@ -56,6 +59,12 @@ The README must affirm your commitment to support replication. The [AEA Data and
 ### Codebook
 
 Provide a **codebook** (data dictionary) for the data that are not provided: variable names, labels, and the meaning of values, as used by your code. You can include it in the package (list the file name in the README) or point to a public codebook. This matters most for data that cannot be distributed, because it is the only way for others to see what your code works with. See [sample codebooks](https://social-science-data-editors.github.io/guidance/Samples/sample-codebooks-for-data.html).
+
+### Publishing what you can
+
+- If a **disclosure-compliant version** of a restricted file can be published (for instance, an aggregate from which small cells have been removed, as the provider's rules require), provide it, instead of withholding the whole file. Say in the README how it was derived, and which results can be reproduced from it. This does not replace giving the Data Editor access to the restricted data for the reproducibility check, where possible: see Privately sharing restricted-access data with the AEA Data Editor.
+- Data **licensed to ICPSR members only**, or obtained under a **subscription** or license that does not allow redistribution, may not be included in the package. Cite them, and describe how others can obtain them.
+- Do **not publish signed data use agreements** (DUAs). Describe their relevant terms in the README instead: who may access the data, where, and for how long (for instance, "access only from within the US; data must be destroyed after two years"). If the terms conflict with the preservation requirements below, say so.
 
 ### Code and structure
 
