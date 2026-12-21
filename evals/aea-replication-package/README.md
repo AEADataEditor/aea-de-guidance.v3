@@ -17,6 +17,7 @@ The files are written into each repository and left untracked. The agent is told
 | `prompts/review.md` | The instructions each agent receives. Placeholders (`{REPO}`, `{PACKAGE}`, ...) are filled in by `run_eval.py`. Usable on its own with any agent. |
 | `run_eval.py` | Runs one agent per repository, in parallel, and skips repositories already done (so it can be re-run after an interruption or a usage limit). Optionally downloads the deposits first. Python 3.8+, standard library only. |
 | `aggregate.py` | Adds up the `SKILL-SUMMARY.json` files into a Markdown summary. |
+| `prompts/run-all.md` | Prompts to paste into Codex or Oh My Pi to run the whole evaluation from one session. |
 
 ## Requirements
 
