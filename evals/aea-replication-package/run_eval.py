@@ -42,8 +42,10 @@ AGENTS = {
     "codex-oss": (["codex", "exec", "--oss", "-s", "workspace-write", "--skip-git-repo-check",
                    "-C", "{REPODIR}", "{MODEL_FLAG}", "-"], True),
     "opencode": (["opencode", "run", "{MODEL_FLAG}", "{PROMPT}"], False),
+    "omp": (["omp", "-p", "--cwd", "{REPODIR}", "--add-dir", "{PACKAGE}", "--add-dir", "{SKILL}",
+             "--skill", "{SKILL}", "--no-session", "--auto-approve", "{MODEL_FLAG}", "{PROMPT}"], False),
 }
-MODEL_FLAGS = {"claude": "--model", "codex": "-m", "codex-oss": "-m", "opencode": "--model"}
+MODEL_FLAGS = {"claude": "--model", "codex": "-m", "codex-oss": "-m", "opencode": "--model", "omp": "--model"}
 
 
 def project_id(repo: Path):

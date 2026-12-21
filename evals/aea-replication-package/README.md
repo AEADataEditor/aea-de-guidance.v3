@@ -50,6 +50,7 @@ Use `--only aearep-10021 aearep-9126` to run a few packages, `--force` to redo p
 | `codex` | `codex exec -s workspace-write --skip-git-repo-check -C <repo> -` | The sandbox lets the agent write only in the repository; it can read the package and the skill. |
 | `codex-oss` | `codex exec --oss ...` | Codex with a local open-weights model (Ollama or LM Studio); choose it with `--model`, for example `--model gpt-oss:120b`. |
 | `opencode` | `opencode run --model <provider/model> "<prompt>"` | Prompt passed as an argument. Any model OpenCode supports, for example `--model ollama/qwen3-coder`. |
+| `omp` | `omp -p --cwd <repo> --add-dir <package> --add-dir <skill> --skill <skill> --no-session --auto-approve "<prompt>"` | Oh My Pi. Any model it is configured for, for example `--model openai/gpt-5.2` or a local model. `--auto-approve` lets it run the survey without prompts; unlike Codex, there is no sandbox, so the prompt's rules are the only limit on writes. |
 | custom | `--command "mytool run --cwd {REPODIR} {PROMPT}"` | `{REPODIR}`, `{PACKAGE}`, `{SKILL}` and `{PROMPT}` are filled in; without `{PROMPT}`, the prompt goes on stdin. |
 
 Flags change between releases: check `<agent> --help` for your installed version and adjust `AGENTS` in `run_eval.py` if needed.
