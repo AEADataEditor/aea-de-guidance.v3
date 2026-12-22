@@ -122,6 +122,28 @@ def record_agent(summary: Path, a, cmd):
     summary.write_text(json.dumps(s, indent=1, ensure_ascii=False))
 
 
+def unload_models(server, log=print):
+    """Unload every model loaded on a llama.cpp router (llama-server in router mode):
+    GET {server}/models, then POST {server}/models/unload for each one with status "loaded"."""
+    import urllib.request
+    base = re.sub(r"/v1/?$", "", server.rstrip("/"))
+    try:
+        with urllib.request.urlopen(base + "/models", timeout=30) as r:
+            models = json.load(r).get("data", [])
+    except (OSError, ValueError, AttributeError) as e:   # unreachable, not a llama.cpp router, or no network (sandbox)
+        log(f"unload: cannot list models on {base}: {e}")
+        return
+    for m in models:
+        if (m.get("status") or {}).get("value") in ("loaded", "loading"):
+            req = urllib.request.Request(base + "/models/unload", data=json.dumps({"model": m["id"]}).encode(),
+                                         headers={"Content-Type": "application/json"}, method="POST")
+            try:
+                urllib.request.urlopen(req, timeout=120).read()
+                log(f"unloaded {m['id']} on {base}")
+            except (OSError, ValueError) as e:
+                log(f"unload of {m['id']} failed: {e}")
+
+
 def run_one(repo: Path, a):
     name = repo.name
     logdir = Path(a.packages).expanduser() / "logs"
@@ -173,6 +195,8 @@ def main():
     p.add_argument("--min-free-gb", type=int, default=40, help="do not download below this much free disk")
     p.add_argument("--force", action="store_true", help="re-run packages that already have all outputs")
     p.add_argument("--dry-run", action="store_true", help="show what would run")
+    p.add_argument("--unload-server", metavar="URL",
+                   help="llama.cpp router (e.g. http://cv-ai:11434): unload all its models before and after this run")
     a = p.parse_args()
     a.tag = slug(a.tag or "-".join(x for x in (a.agent if not a.command else "custom", a.model) if x))
     a.version = None if a.dry_run else harness_version(a)
@@ -198,9 +222,15 @@ def main():
                 print(f"{d.name:24} downloaded", flush=True)
             except (subprocess.CalledProcessError, RuntimeError) as e:
                 print(f"{d.name:24} download failed: {e}", flush=True)
-    with cf.ThreadPoolExecutor(max_workers=a.jobs) as ex:
-        for name, status in ex.map(lambda d: run_one(d, a), repos):
-            print(f"{name:24} {status}", flush=True)
+    if a.unload_server and not a.dry_run:
+        unload_models(a.unload_server)
+    try:
+        with cf.ThreadPoolExecutor(max_workers=a.jobs) as ex:
+            for name, status in ex.map(lambda d: run_one(d, a), repos):
+                print(f"{name:24} {status}", flush=True)
+    finally:
+        if a.unload_server and not a.dry_run:
+            unload_models(a.unload_server)
 
 
 if __name__ == "__main__":

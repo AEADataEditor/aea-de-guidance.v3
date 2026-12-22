@@ -85,6 +85,18 @@ Each run counts a report's action items its own way, so counts alone don't say w
 
 The agent writes `SKILL-MATCH.json` into each repository; it doesn't open the deposits. When new runs are added, re-run `--match --force` (the summary lists packages matched before a run existed). Only packages that every compared run has are compared.
 
+## Local models on a llama.cpp server
+
+With omp (or `codex-oss`) against a remote llama.cpp server in router mode, `--unload-server URL` unloads every model loaded on that server before the run starts and again when it ends, so the next run starts with free GPU memory. It is only needed for such a server; without it nothing is unloaded. It unloads models other people or sessions may be using. If the server can't be reached or isn't a llama.cpp router, the run goes on and the log says so.
+
+```bash
+R=~/Workspace/Bitbucket/TODAY
+python3 -I evals/aea-replication-package/run_eval.py --repos $R --agent omp --model cv-ai/gemma4-e4b --jobs 4 --unload-server http://cv-ai:11434
+python3 -I evals/aea-replication-package/run_eval.py --repos $R --agent omp --model cv-ai/gemma4-26b-a4b-it-qat-ctx256k --jobs 1 --unload-server http://cv-ai:11434
+```
+
+Check the context size the server loads each model with (`GET <server>/models`, the `--ctx-size` argument). A review needs well over 32k tokens of context; a model loaded with 32k will run out partway through.
+
 ## Notes for open-weights models
 
 - The review needs a long context: the skill's core file, two to ten check modules, their references, the survey output, the README, and the report. A context window of at least 128k tokens is advisable. The prompt sends the survey output to `SKILL-SURVEY-<tag>.txt` so the agent can read it in parts.
