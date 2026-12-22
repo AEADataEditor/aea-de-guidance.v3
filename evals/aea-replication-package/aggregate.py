@@ -35,7 +35,9 @@ def agent_lines(rows):
     seen = collections.Counter()
     dates = sorted({(r.get("agent") or {}).get("date") for r in rows} - {None})
     for r in rows:
-        ag = r.get("agent") or {}
+        ag = dict(r.get("agent") or {})
+        if ag.get("command") and r.get("repo"):   # the same command, run in each package's folder
+            ag["command"] = re.sub(r"\S*" + re.escape(r["repo"]) + r"\S*", "<repo>", ag["command"])
         seen[tuple(ag.get(k) for k in keys)] += 1
     out = []
     for vals, n in seen.most_common():

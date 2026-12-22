@@ -19,6 +19,7 @@ The files are written into each repository and left untracked. The agent is told
 | `prompts/review.md` | The instructions each agent receives. Placeholders (`{REPO}`, `{PACKAGE}`, ...) are filled in by `run_eval.py`. Usable on its own with any agent. |
 | `run_eval.py` | Runs one agent per repository, in parallel, and skips repositories already done (so it can be re-run after an interruption or a usage limit). Optionally downloads the deposits first. Python 3.8+, standard library only. |
 | `aggregate.py` | Adds up each run's `SKILL-SUMMARY-<tag>.json` files into `summary-<tag>.md`, with the harness, version and model at the top. |
+| `compare.py`, `prompts/match.md` | Compare runs (tags) on the same packages: counts side by side without agents; then one matching agent per package lines up the report's action items with each run (`SKILL-MATCH.json`), and the summary ranks skill fixes, documentation-gap candidates and disagreements. Writes `summary-compare.md` next to the repositories. |
 | `prompts/run-all.md` | Prompts to paste into Codex or Oh My Pi to run the whole evaluation from one session. |
 
 ## Requirements
@@ -62,6 +63,27 @@ Flags change between releases: check `<agent> --help` for your installed version
 ### Running by hand
 
 Without the driver, fill the placeholders in `prompts/review.md` and give the text to any agent, started in the repository folder. The agent needs to read the skill folder and the package, run `python3 -I <skill>/scripts/survey.py <package>`, read PDFs (`pdftotext`), and write four files into the repository.
+
+## Comparing runs
+
+```bash
+python3 -I compare.py --repos ~/Workspace/Bitbucket/TODAY                     # counts of every run, side by side
+python3 -I compare.py --repos ~/Workspace/Bitbucket/TODAY --tags claude-opus-5-5,codex-gpt63-astra
+python3 -I compare.py --repos ~/Workspace/Bitbucket/TODAY --match --agent claude --model claude-opus-5-5 --jobs 4
+python3 -I compare.py --repos ~/Workspace/Bitbucket/TODAY                     # again: now with the matched items
+```
+
+Each run counts a report's action items its own way, so counts alone don't say which items every run missed. The matching step (`--match`, prompt in `prompts/match.md`) has one agent per package list the report's items once, judge from each run's review whether it raised them, and sort each item into a category:
+
+| Category | Meaning | Goes to |
+|---|---|---|
+| ok | every run raised it | nothing |
+| skill | the guidance covers it, a run missed it | the skill's `checks/` files |
+| docs | the guidance doesn't cover it | a proposed change to a website page |
+| out-of-scope | needs a code run, the deposit page, or the manuscript | the author's checklists |
+| disagreement | the guidance and the report point different ways | a decision by the Data Editor |
+
+The agent writes `SKILL-MATCH.json` into each repository; it doesn't open the deposits. When new runs are added, re-run `--match --force` (the summary lists packages matched before a run existed). Only packages that every compared run has are compared.
 
 ## Notes for open-weights models
 
