@@ -1,0 +1,74 @@
+---
+title: "Submitting to the Data Editor and citing your deposit"
+description: "Change the status, answer the submission questions, and cite the deposit in your manuscript."
+---
+
+[◀ Back to Depositing at the AEA Data and Code Repository](/data-deposit-aea.qmd)
+
+## Submitting to the Data Editor
+
+Once you are satisfied that all (publishable) data files are present, are complete, and all metadata is satisfactory, including all required elements filled out, you should **submit** the deposit, by changing the **status** of the deposit:
+
+![submit project](/images/project-submit.png)
+
+Choose "Submit to AEA" (or "Resubmit") under "Change Status".
+
+::: {#submission-questions .callout-note collapse="true" icon=false title="Submission questions"}
+You will be presented with a page to confirm that you are going through with the submission. You will then be presented with a page, asking various questions. 
+
+> You should answer these questions in regards to the **data in the deposit** you are submitting. The answer should NOT consider any other data that may have been used as part of the manuscript's analysis, but that are not present in this particular deposit. 
+
+Contact the Data Editor if you have any questions or concerns.
+
+**Can individuals be identified?**
+
+![Identification question 1](/images/icpsr-submit-q1.png)
+
+The normal answer to this question is "No." If you would answer "Yes" to this question, go back to [Restricted-Access data](/deposit-aea-upload.qmd#restricted-access-data), or contact the Data Editor for clarification.
+
+**Are the data sensitive?**
+
+![Sensitivity question 2](/images/icpsr-submit-q2.png)
+
+The normal answer to this question is "No." If you would answer "Yes" to this question, go back to [Restricted-Access data](/deposit-aea-upload.qmd#restricted-access-data), or contact the Data Editor for clarification.
+
+**Distribution question**
+
+![Distribution question](/images/icpsr-submit-q3.png)
+
+You should answer this one as a function of the earlier answers. "Public download" means users will be registered users of openICPSR and consent to the license (next question), without further controls. "Restricted access" means that data will be distributed through ICPSR's [Restricted Data Access Mechanism](https://www.icpsr.umich.edu/web/pages/ICPSR/access/restricted/). Every replication package must have AT LEAST ONE deposit that is unrestricted. If you are uncertain, go back to [Restricted-Access data](/deposit-aea-upload.qmd#restricted-access-data), or contact the Data Editor for clarification.
+:::
+
+::: {#choose-a-license .callout-note collapse="true" icon=false title="Choose a license"}
+![License question](/images/icpsr-submit-q4-license.png)
+
+You should choose a license from the drop-down menu, or, if you have a custom license as part of the deposit, select "Other". See our [Licensing Guidance](/Licensing_guidance.qmd).
+:::
+
+::: {#finalizing .callout-note collapse="true" icon=false title="Finalizing"}
+Press "submit." Should you have forgotten something, you can "recall" the submission, fix the issue, and re-submit. 
+:::
+
+## Citing Your Deposit
+
+At present (2020), the openICPSR repository does not display the Digital Object Identifier (DOI) that will be associated with your deposit. However, it can be deduced easily.
+
+- Each openICPSR project has a number (e.g., "109622"), that might show up on the right panel:
+
+ ![Image of number](/images/project-number.png) 
+
+- if the openICPSR project has not been published, then the DOI will be "http://doi.org/10.3886/E" + number + "V1" (e.g. **http://doi.org/10.3886/E109622V1**)
+- if the project has already been published before, and you are updating it, then the "V1" will be incremented. See [our FAQ](/faq.qmd)
+- You should then cite your deposit as follows (see [AEA Sample References](https://www.aeaweb.org/journals/policies/sample-references)):
+
+|                                                                                                                |
+|----------------------------------------------------------------------------------------------------------------|
+| **Romer, Christina D., and David H. Romer**. 2010. "Replication data for: The Macroeconomic Effects of Tax Changes: Estimates Based on a New Measure of Fiscal Shocks." *American Economic Association* [publisher], Inter-university Consortium for Political and Social Research [distributor]. https://doi.org/10.3886/E112357V1. |
+|                                                                                                                |
+
+- Note that the DOI **will not work** until (at the very end of the review process) the deposit is published. This is **normal**.
+- You do **not** need to add your replication package citation to the manuscript's **list of references**, as it will be added automatically. However, you do need to add the in-text citation, ideally the first time you mention the data, in particular the data you collected.
+
+::: {#give-it-a-try .callout-note collapse="true" icon=false title="Give it a try"}
+An interactive calculator that composes the DOI and a draft citation from your project number is available on the [original guidance page](https://aeadataeditor.github.io/aea-de-guidance/data-deposit-aea.html#citing-your-deposit).
+:::

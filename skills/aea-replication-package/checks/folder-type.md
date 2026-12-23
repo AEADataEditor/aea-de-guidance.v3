@@ -1,0 +1,5 @@
+# Check: what kind of folder this is
+
+- **SIVACOR output** (`tro/` with `.jsonld`/`.sig`/`.tsr`, `stdout-*`, `stderr-*`, `.sivacorignore`): the author's package is the project folder inside. Filled output folders and logs are expected here, not a defect. Read `stdout`/`stderr` and the logs for errors (`r(`, `Error`, `cannot open`; Stata's `(file ... not found)` just before a file is first saved is normal). Files listed in `.sivacorignore` were withheld: treat them as restricted data (`checks/restricted-data.md`). A certified run is evidence that the code runs: findings on dependencies and displays rank as "recommended". Questions about SIVACOR or testing: `references/testing.md`.
+- **Already processed by a replicator** (`REPLICATION.md`, `logs_replicator/`, comments mentioning a replicator, a `config.do` from the AEA template): tell the author, and review the author's own material.
+- **Incomplete**: code files that are empty or hold only whitespace (check for old-Mac `\r` line endings: `tr '\r' '\n'`), folders the README names but that are absent. Ask whether files are missing; report "cannot tell" for what you cannot see.

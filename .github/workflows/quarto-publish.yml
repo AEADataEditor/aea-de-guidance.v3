@@ -57,6 +57,11 @@ jobs:
           sed -i "s#^\(\s*site-url:\).*#\1 https://pr-${PR_NUMBER}.${PREVIEW_PROJECT}.pages.dev/#" website/_quarto.yml
           grep site-url website/_quarto.yml
 
+      - name: Check that the agent skill is up to date
+        # The skill's reference files are generated from the pages and
+        # committed; fail if a page changed without regenerating them.
+        run: python3 website/scripts/build_agent_skill.py --check
+
       - name: Render site
         run: quarto render website
 

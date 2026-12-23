@@ -1,0 +1,89 @@
+---
+title: "Publishing and updating deposits at other repositories"
+description: "Sharing before publication, what to do after publication, and updating a pre-existing deposit."
+---
+
+[◀ Back to Display Guidelines for Trusted Repositories (other than AEA Data and Code Repository)](/guidelines-other-repositories.qmd)
+
+## Publishing, saving, and sharing
+
+Some repositories offer the ability to share the contents of the deposit prior to publishing it. Authors are encouraged to avail themselves of this opportunity.
+
+Otherwise, authors must publish the repository, and communicate the DOI to the AEA Data Editor as part of the [Data and Code Availability Form](https://www.aeaweb.org/journals/forms/data-code-availability).
+
+- Zenodo: see [link sharing](https://help.zenodo.org/docs/share/link-sharing/) or [submit for review](https://help.zenodo.org/docs/share/submit-for-review/)
+- Dataverse: See [Private URL to Review Unpublished Dataset](https://guides.dataverse.org/en/5.12/user/dataset-management.html#)
+- Codeocean: Invite the AEA Data Editor as a [collaborator to the capsule](https://help.codeocean.com/en/articles/1052886-sharing-capsules).
+
+## After publication of the manuscript
+
+Once the AEA has published your manuscript, the manuscript DOI will be locked in place. At this time, there is one final small step that needs to be done: The author should     adjust the "backlink" to the published manuscript (the link pointing from the deposit to the manuscript). While the AEA publication staff handle the "forward link" (from the manuscript to the replication package), and handle the backlink for any deposit in the AEA Data and Code Repository, they are unable to do so for any other trusted repository (including PSID and similar non-AEA repositories at ICPSR).
+
+Here are some guidelines on how to do that update:
+
+::: {#adding-manuscript-doi-to-codeocean-capsule .callout-note collapse="true" icon=false title="Adding manuscript DOI to CodeOcean capsule"}
+Authors will need to email Codeocean support ([support@codeocean.com](mailto:support@codeocean.com)), providing them with the capsule number and the DOI to be linked from the capsule. Support will update the capsule metadata. 
+
+Normally, this should not generate a new version (`V2`), but rather, a `V1.1`. The DOI of the deposit should not change. 
+
+![Updated CodeOcean after adding manuscript DOI](/images/codeocean-update-link-doi.png)
+:::
+::: {#adding-manuscript-doi-to-other-openicpsr-repositories .callout-note collapse="true" icon=false title="Adding manuscript DOI to other openICPSR repositories"}
+Authors will need to edit the metadata under the "Related Publications" heading:
+
+- Log in to openICPSR 
+- Navigate to your deposits, and select the right one.
+- Do NOT create a new version!
+- Scroll down to the "Related publications" section.
+
+![related publications](/images/openicpsr-metadata-related-publications.png)
+
+- In the modal, select "`Import via DOI`":
+
+![import via DOI](/images/project-related-icpsr-modal1.png)
+
+- Enter the DOI as per instructions
+
+![enter the DOI](/images/project-related-icpsr-modal2.png)
+
+- From the relationship dropdown, select "`is supplemented by`":
+
+![Select relationship](/images/project-related-icpsr-modal3.png)
+
+- Select `Save and Apply`. The change will take effect immediately, there is no need to go through the publication process.
+:::
+::: {#adding-related-manuscript-to-dataverse .callout-note collapse="true" icon=false title="Adding related manuscript to Dataverse"}
+This should be applicable to any Dataverse instance.
+
+- Log in to your Dataverse account
+- Under profile name, click on "`My Data`", wait for information to load
+- Then click on the correct dataset / code / replication package
+- Click on `Edit Data > Metadata`
+- scroll down to "`Related publication`"
+- choose DOI under "`Identifier Type`"
+- paste the DOI provided
+- You may need to remove an older (obsolete) entry
+- Save and then don't forget to publish 
+
+> Contributed by Charlotte Cavaillé.
+:::
+::: {#adding-related-manuscript-to-zenodo .callout-note collapse="true" icon=false title="Adding related manuscript to Zenodo"}
+- See [Edit published records](https://help.zenodo.org/docs/deposit/manage-records/#edit) for details on how to edit the metadata of a deposit (a "record")
+- Go to [My Uploads](https://zenodo.org/me/uploads) and find the record.
+- Click `Edit`
+- Scroll down to `Related works`
+- Choose "`Add related work`" 
+- Then 
+  - Choose `is supplement to` as `Relation`. 
+  - Enter the DOI of the published article into the field `Identifier`
+  - Choose `DOI` as `Scheme`
+  - Choose "Publication/Journal article" as `Resource type`
+- Optionally choose `Preview`, then `Publish`. 
+
+This does NOT create a new version. Do not change any files.
+:::
+## Updating a Pre-Existing Deposit
+
+If your pre-existing deposit does not satisfy all of these rules, you can generally create a new version of the existing deposit. Such a new version is preferable to depositing at the AEA repository, but is your choice. In some cases, a new DOI is assigned (e.g., Zenodo or ICPSR), and you must communicate the DOI of the updated deposit to the AEA Data Editor in a timely fashion.
+
+> NOTE: Unless the chosen repository can be shared prior to publication (Dataverse), all such changes are public and visible to others.

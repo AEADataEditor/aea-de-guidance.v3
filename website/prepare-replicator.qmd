@@ -1,0 +1,51 @@
+---
+title: "Considering the replicator"
+description: "What you can and cannot assume about the person running your code, and re-running it yourself."
+---
+
+[◀ Back to What goes into a replication package](/preparing-for-data-deposit.qmd)
+
+## Considering the replicator
+
+The replicator of your package is likely to be less qualified than you are. After all, you are publishing something novel.
+
+::: {#you-should-assume .callout-note collapse="true" icon=false title="You should assume"}
+- that the replicator has basic knowledge in how to run your software package, if the software is commonly used in economics
+  - Stata, Matlab, some others are commonly used
+  - Compiled or new computer languages are much less likely to be widely used, even if they are used in your subdiscipline
+
+![software usage](/images/figure_software_years_pct.png)
+:::
+
+::: {#you-can-assume .callout-note collapse="true" icon=false title="You can assume"}
+- that the replicator can manipulate a top-level configuration file 
+  - for instance, to set a base directory
+  - but not setting a base directory at the top of 25 different files
+:::
+
+::: {#you-should-not-assume .callout-note collapse="true" icon=false title="You should NOT assume"}
+- that the replicator will use the same type of operating system
+  - describe any *hard* requirements, but do not impose any *fake* requirements
+  - most Stata, Matlab, SAS, R, Python, etc. can run on any operating system, unless you hard-code platform-specific commands into your code 
+- that the replicator has any of your packages/modules/etc. installed
+  - provide a setup program to install these (not manual instructions). 
+  - provide copies of such packages/modules when the package repository does not allow you to specify a version 
+  - provide a container/ Docker image/ VM that comprises all the necessary software and libraries
+- that the replicator will run the software the same way you do
+  - some software can be run in different ways (interactive, batch, etc.) and may behave differently depending on how it s run. 
+  - For instance, Stata will change the working directory to that of the program being run in batch mode, but not if running interactively
+  - For instance, running R code using Rstudio may behave differently than running it with `rscript`
+:::
+
+For less frequently used software, provide a URL where the software can be obtained. 
+
+  - essentially, if not listed in the figure above, provide information on how to obtain software
+  - if using commercial compilers, we also suggest to compile your code using open-source or free compilers (including any free performance packages, such as Intel MKL), even if the resulting code is not the most efficient.
+  - as of 2021, the AEA Data Editor has access to the software on [this list](https://socialsciences.cornell.edu/computing-and-data/software), and any open-source (free) software that can be installed on Windows, Linux, and macOS.
+
+
+## Re-run your replication package
+
+Ideally, once you have prepared your replication package, **you should re-run the code again**, in a clean environment, possibly a fresh computer, to ensure that (a) the package is, in fact, reproducible with minimal interaction (b) the results are numerically identical. 
+
+- Wherever possible, we strongly encourage running in batch (non-interactive) mode.

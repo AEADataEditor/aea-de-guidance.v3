@@ -1,5 +1,9 @@
 ---
 title: "Step 2: Path names and case"
+agent-checks:
+  - "No backslashes in path names; file names match the case used in the code."
+  - "Paths and variables in shell scripts are quoted so folders with spaces work."
+  - "No operating-system commands inside Stata, R, or MATLAB (`!rm`, `shell`, `system()`) and no system folders such as `/tmp`; the language's own commands and folders inside the package are used instead."
 ---
 
 [◀ Back to Checklist](/preparing-replication-package.qmd) | [Back to Details](/preparing-replication-package-details.qmd) | [◀ Previous: Step 1](/preparing-replication-package-step1.qmd) | [Next: Step 3 ▶](/preparing-replication-package-step3.qmd)
@@ -41,6 +45,13 @@ data <- read.csv(file.path(rootdir, "data", "analysis", "combined_data.csv"))
 ```
 
 and similarly for other languages.
+
+## Spaces in paths and shell commands
+
+Code often runs in a folder whose name contains spaces (`C:/Users/Jane Doe/Downloads/replication package`). Two further rules make code portable:
+
+- **Quote paths and variables in scripts**, so that folders with spaces work: `"$STATA" -b do main.do`, not `$STATA -b do main.do`; in Stata, `cd "${rootdir}"`.
+- **Avoid operating-system commands inside Stata, R, or MATLAB**, such as `!rm`, `!touch`, `shell`, or `system()`, and system folders such as `/tmp`: they work on one operating system only. Use the language's own commands (`erase` and `mkdir` in Stata, `file.remove()` and `dir.create()` in R, `delete` and `mkdir` in MATLAB) and folders inside the replication package.
 
 ## Implementing
 
