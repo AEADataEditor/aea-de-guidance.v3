@@ -19,7 +19,7 @@ The files are written into each repository and left untracked. The agent is told
 | `prompts/review.md` | The instructions each agent receives. Placeholders (`{REPO}`, `{PACKAGE}`, ...) are filled in by `run_eval.py`. Usable on its own with any agent. |
 | `run_eval.py` | Runs one agent per repository, in parallel, and skips repositories already done (so it can be re-run after an interruption or a usage limit). Optionally downloads the deposits first. Python 3.8+, standard library only. |
 | `aggregate.py` | Adds up each run's `SKILL-SUMMARY-<tag>.json` files into `summary-<tag>.md`, with the harness, version and model at the top. |
-| `compare.py`, `prompts/match.md` | Compare runs (tags) on the same packages: counts side by side without agents; then one matching agent per package lines up the report's action items with each run (`SKILL-MATCH.json`), and the summary ranks skill fixes, documentation-gap candidates and disagreements. Writes `summary-compare.md` next to the repositories. |
+| `compare.py`, `prompts/match.md`, `prompts/match-add.md` | Compare runs (tags) on the same packages: counts side by side without agents; then one matching agent per package lines up the report's action items with each run (`SKILL-MATCH.json`), and the summary ranks skill fixes, documentation-gap candidates and disagreements. Writes `summary-compare.md` next to the repositories. |
 | `prompts/run-all.md` | Prompts to paste into Codex or Oh My Pi to run the whole evaluation from one session. |
 
 ## Requirements
@@ -83,7 +83,7 @@ Each run counts a report's action items its own way, so counts alone don't say w
 | out-of-scope | needs a code run, the deposit page, or the manuscript | the author's checklists |
 | disagreement | the guidance and the report point different ways | a decision by the Data Editor |
 
-The agent writes `SKILL-MATCH.json` into each repository; it doesn't open the deposits. When new runs are added, re-run `--match --force` (the summary lists packages matched before a run existed). Only packages that every compared run has are compared.
+The agent writes `SKILL-MATCH.json` into each repository; it doesn't open the deposits. Each package is matched against the runs it has at the time. When a run finishes later or a new run is added, run `--match` again: for each package it adds only the runs not yet matched (`prompts/match-add.md`), keeping the existing list of report items, so earlier judgments stay comparable. The summary lists the runs still to be added. `--force` re-matches from scratch. `--emit-prompts DIR` writes the prompts and a `jobs.json` instead of running agents, for use with another orchestrator. The counts in the first part of the summary cover only packages that every compared run has.
 
 ## Local models on a llama.cpp server
 
